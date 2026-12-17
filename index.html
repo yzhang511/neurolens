@@ -53,6 +53,22 @@
     </figure>
   </section>
 
+  <section id="leaderboard">
+    <h2>FALCON benchmark</h2>
+    <p class="lead">
+      Held-out decoding on the <a href="https://snel-repo.github.io/falcon/">FALCON</a> M2 track: 2-D finger velocity from Utah-array spiking
+      in a monkey across 13 sessions over 8 days, with 4 held-in days for training and 4 held-out days for evaluation.
+      NeuroLens is the only non-ensemble method evaluated in all three cross-day adaptation settings, and it ranks first among
+      non-ensemble methods in each: zero-shot, few-shot unsupervised (gradient-free adaptation) and few-shot supervised.
+    </p>
+    <div id="falcon-leaderboard" aria-live="polite"></div>
+    <p class="lb-source">
+      Numbers are Table 1 of the paper (<a href="https://arxiv.org/abs/2610.02864">arXiv:2610.02864</a>): held-out R², mean ± std over the 4 held-out days.
+      Every method calibrates on the first 10% of each held-out session, except the oracle reference, which uses private labels from 60%.
+      Latency is wall-clock decoding time divided by recording duration; values below 1 support real-time use.
+    </p>
+  </section>
+
   <section id="abstract">
     <h2>Abstract</h2>
     <p>
@@ -120,5 +136,6 @@
   </div>
 </footer>
 
+<script src="static/leaderboard.js" defer></script>
 </body>
 </html>
