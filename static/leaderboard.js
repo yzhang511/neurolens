@@ -1,7 +1,7 @@
 /* FALCON M2 leaderboard — data from Table 1 of arXiv:2610.02864 (NeuroLens).
    Held-out R² (mean ± std over the 4 held-out days); latency = wall-clock decoding
    time / recording duration. All methods calibrate on 10% of each held-out session,
-   except the oracle reference (60% private labels). */
+   (the ensemble and oracle rows of the paper table are omitted). */
 (function () {
   "use strict";
 
@@ -11,7 +11,7 @@
     { key: "fss", short: "Few-shot supervised",   long: "Few-shot supervised (FSS)",   desc: "Calibration neural activity and behavioral labels." }
   ];
 
-  // group: "main" = 10% calibration; "oracle" = 60% private labels. (The paper's ensemble entry is omitted.)
+  // All rows: 10% calibration. (The paper's ensemble and 60%-label oracle entries are omitted.)
   // gf: adaptation is gradient-free (per setting list); ref: publication, null = no associated publication (†).
   var ROWS = [
     { name: "RNN",            group: "main", ref: null,                       zs: [-0.07, 0.23], fsu: null,         fss: null,         lat: "0.01" },
@@ -26,18 +26,16 @@
     { name: "NDT3",           group: "main", ref: "Ye et al., 2026",          zs: null,          fsu: null,         fss: [0.48, 0.06], lat: "0.07" },
     { name: "TaskFuse",       group: "main", ref: null,                       zs: null,          fsu: null,         fss: [0.50, 0.11], lat: "0.03" },
     { name: "PAR",            group: "main", ref: null,                       zs: null,          fsu: null,         fss: [0.53, 0.10], lat: "0.32" },
-    { name: "NeuroLens",      group: "main", ref: "ours",                     zs: [0.16, 0.16],  fsu: [0.44, 0.10], fss: [0.53, 0.08], lat: "0.26–0.30", gf: ["fsu"], ours: true },
-    { name: "NDT2 Multi (oracle)", group: "oracle", ref: "Ye et al., 2023",   zs: null,          fsu: null,         fss: [0.58, 0.04], lat: "0.10" }
+    { name: "NeuroLens",      group: "main", ref: "ours",                     zs: [0.16, 0.16],  fsu: [0.44, 0.10], fss: [0.53, 0.08], lat: "0.26–0.30", gf: ["fsu"], ours: true }
   ];
 
-  var GROUP_LABEL = { oracle: "60% private labels" };
-  var DOMAIN = { min: -0.15, max: 0.70 };      // shared across settings so bars are comparable between tabs
+    var DOMAIN = { min: -0.15, max: 0.70 };      // shared across settings so bars are comparable between tabs
   var TICKS = [-0.1, 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6];
 
   var root = document.getElementById("falcon-leaderboard");
   if (!root) return;
 
-  var state = { view: "fss", showOracle: true };
+  var state = { view: "fss" };
 
   function pct(v) { return ((v - DOMAIN.min) / (DOMAIN.max - DOMAIN.min)) * 100; }
   function fmt(v) { return (v < 0 ? "−" : "") + Math.abs(v).toFixed(2); }
@@ -47,17 +45,14 @@
     if (text != null) e.textContent = text;
     return e;
   }
-  function visible(r) {
-    if (r.group === "oracle" && !state.showOracle) return false;
-    return true;
-  }
+  function visible(r) { return true; }
   function isGF(r, key) { return !!(r.gf && r.gf.indexOf(key) >= 0); }
   function adaptText(r, key) {
     if (key === "zs") return "no adaptation";
     return isGF(r, key) ? "gradient-free update" : "gradient update on calibration data";
   }
   function calibText(r) {
-    return r.group === "oracle" ? "60% of each held-out session (private labels)" : "10% of each held-out session";
+    return "10% of each held-out session";
   }
   function refText(r) {
     if (r.ours) return "This paper";
@@ -80,19 +75,6 @@
   });
   controls.appendChild(seg);
 
-  var toggles = el("div", "lb-toggles");
-  function toggle(label, prop) {
-    var lab = el("label", "lb-check");
-    var cb = document.createElement("input");
-    cb.type = "checkbox";
-    cb.checked = state[prop];
-    cb.addEventListener("change", function () { state[prop] = cb.checked; render(); });
-    lab.appendChild(cb);
-    lab.appendChild(document.createTextNode(label));
-    return lab;
-  }
-  toggles.appendChild(toggle("Show 60%-label oracle", "showOracle"));
-  controls.appendChild(toggles);
   root.appendChild(controls);
 
   var caption = el("p", "lb-caption");
@@ -126,7 +108,7 @@
   /* ---------- ranked bars ---------- */
   function renderBars(key) {
     var setting = SETTINGS.filter(function (s) { return s.key === key; })[0];
-    caption.textContent = setting.long + " — " + setting.desc + " Bars show held-out R²; the faint band spans ± 1 std over the 4 held-out days. Rank is among methods with 10% calibration.";
+    caption.textContent = setting.long + " — " + setting.desc + " Bars show held-out R²; the faint band spans ± 1 std over the 4 held-out days. All methods calibrate on 10% of each held-out session.";
 
     var rows = ROWS.filter(function (r) { return r[key] && visible(r); })
       .sort(function (a, b) { return (b[key][0] - a[key][0]) || (a[key][1] - b[key][1]); });
@@ -161,7 +143,6 @@
       nm.appendChild(strong);
       if (r.ours) nm.appendChild(el("span", "lb-chip lb-chip-ours", "ours"));
       if (isGF(r, key)) nm.appendChild(el("span", "lb-chip", "gradient-free"));
-      if (r.group !== "main") nm.appendChild(el("span", "lb-chip", GROUP_LABEL[r.group]));
       row.appendChild(nm);
 
       var track = el("div", "lb-track");
