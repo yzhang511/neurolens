@@ -77,9 +77,6 @@
 
   root.appendChild(controls);
 
-  var caption = el("p", "lb-caption");
-  root.appendChild(caption);
-
   var body = el("div", "lb-body");
   root.appendChild(body);
 
@@ -108,7 +105,6 @@
   /* ---------- ranked bars ---------- */
   function renderBars(key) {
     var setting = SETTINGS.filter(function (s) { return s.key === key; })[0];
-    caption.textContent = setting.long + " — " + setting.desc + " Bars show held-out R²; the faint band spans ± 1 std over the 4 held-out days. All methods calibrate on 10% of each held-out session.";
 
     var rows = ROWS.filter(function (r) { return r[key] && visible(r); })
       .sort(function (a, b) { return (b[key][0] - a[key][0]) || (a[key][1] - b[key][1]); });
@@ -206,7 +202,7 @@
       tk.style.left = pct(t) + "%";
       at.appendChild(tk);
     });
-    var title = el("span", "lb-axis-title", "held-out R²");
+    var title = el("span", "lb-axis-title", "held-out R² · mean, band ± 1 std over 4 held-out days");
     at.appendChild(title);
     axis.appendChild(at);
     chart.appendChild(axis);
