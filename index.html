@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeuroLens</title>
+  <meta name="description" content="NeuroLens: self-supervised latent tracking of neural representations and behavior across months of chronic recordings.">
+  <meta property="og:title" content="NeuroLens">
+  <meta property="og:description" content="Self-supervised latent tracking of neural representations and behavior across months of chronic recordings.">
+  <meta property="og:image" content="https://yzhang511.github.io/neurolens/static/images/overview.png">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="venue">Preprint, 2026 <span class="todo">TODO: venue</span></div>
+    <h1>NeuroLens</h1>
+    <p class="subtitle">Self-supervised latent tracking of neural representations and behavior across months of chronic recordings</p>
+
+    <p class="authors">
+      <a href="#">Yizi Zhang</a><sup>1</sup>,
+      <a href="#">Author Two</a><sup>1</sup>,
+      <a href="#">Author Three</a><sup>2</sup>
+      <span class="todo">TODO: author list</span>
+    </p>
+    <p class="affils"><sup>1</sup>Stanford University &nbsp; <sup>2</sup>Affiliation Two</p>
+
+    <div class="links">
+      <a class="btn" href="#"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 2.5L18.5 9H14zM8 13h8v2H8zm0 4h8v2H8zm0-8h3v2H8z"/></svg>Paper</a>
+      <a class="btn" href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.84c.85 0 1.71.11 2.5.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2"/></svg>Code</a>
+      <a class="btn secondary" href="#"><svg viewBox="0 0 24 24"><path d="M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4m0 2c3.87 0 6 1.5 6 2s-2.13 2-6 2-6-1.5-6-2 2.13-2 6-2m6 12c0 .5-2.13 2-6 2s-6-1.5-6-2v-2.23C7.61 15.55 9.72 16 12 16s4.39-.45 6-1.23zm0-5c0 .5-2.13 2-6 2s-6-1.5-6-2V9.77C7.61 10.55 9.72 11 12 11s4.39-.45 6-1.23z"/></svg>Data</a>
+      <a class="btn secondary" href="#bibtex">BibTeX</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="teaser">
+    <figure>
+      <img src="static/images/overview.png" alt="NeuroLens overview: a neural encoder, an autoregressive predictor of future latents, and a video autoencoder whose latents are decoded from the predicted neural state.">
+      <figcaption><strong>Overview.</strong> A neural encoder maps population activity into compact latents; an autoregressive predictor forecasts future latents from the past; behavior and video features are linearly decoded from the predicted neural state. <span class="todo">TODO: replace with the paper's Figure 1</span></figcaption>
+    </figure>
+  </section>
+
+  <section id="abstract">
+    <h2>Abstract</h2>
+    <p>
+      <span class="todo">TODO: paste the abstract.</span>
+      Chronic recordings follow the same neurons across weeks of learning, but the representations they contain
+      drift, grow, and reorganize. NeuroLens learns neural latents by predicting the next embedding of population activity
+      with a self-supervised objective, so that the same model tracks a population from its first session to expert
+      performance without behavioral labels. The latents linearly decode wheel speed, paw, whisker, lick and nose
+      kinematics as well as video features, transfer to held-out days, and preserve, rather than flatten, the
+      learning-related changes in task geometry present in the neural data.
+    </p>
+  </section>
+
+  <section id="method">
+    <h2>Method</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Permutation-invariant encoder</h3>
+        <p>A per-timestep cross-attention encoder with unit and brain-region embeddings; unit identities come from a leak-free activity signature, so unseen populations can be encoded without retraining.</p>
+      </div>
+      <div class="card">
+        <h3>Next-embedding prediction</h3>
+        <p>An autoregressive predictor forecasts future latents from a context window. A regularizer on the embedding distribution prevents collapse without negatives or stop-gradients.</p>
+      </div>
+      <div class="card">
+        <h3>Linear readouts</h3>
+        <p>Behavior, video latents and spike counts are read out of the predicted state with linear probes, so every comparison measures the representation and not the decoder.</p>
+      </div>
+    </div>
+    <p style="margin-top:16px"><span class="todo">TODO: tighten these three cards against the final method section.</span></p>
+  </section>
+
+  <section id="results">
+    <h2>Results</h2>
+    <h3>Decoding behavior within and across days</h3>
+    <p><span class="todo">TODO: figure + 2-3 sentences.</span></p>
+    <h3>Latent geometry tracks gradual learning</h3>
+    <p>
+      Across 34 pretraining days, one mouse progresses through <em>Debiasing</em>, <em>Novice</em> and <em>Expert</em>
+      states. Left- and right-choice dynamics decorrelate with learning in neural activity (0.52 to 0.43) and more
+      strongly in the latents (0.81 to 0.50); the cross-day similarity of task geometry shows the same neighbouring-session
+      stability and early-versus-late gap in both. <span class="todo">TODO: add learning_figure.png</span>
+    </p>
+  </section>
+
+  <section id="bibtex">
+    <h2>BibTeX</h2>
+<pre><code>@article{zhang2026neurolens,
+  title   = {NeuroLens: Self-Supervised Latent Tracking of Neural Representations and Behavior},
+  author  = {Zhang, Yizi and others},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</code></pre>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Page source on <a href="https://github.com/yzhang511/neurolens">GitHub</a>.
+  </div>
+</footer>
+
+</body>
+</html>
