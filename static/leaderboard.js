@@ -38,7 +38,7 @@
   var root = document.getElementById("falcon-leaderboard");
   if (!root) return;
 
-  var state = { view: "fss", showEnsemble: true, showOracle: true, sortKey: "fss", sortDir: -1 };
+  var state = { view: "fss", showEnsemble: true, showOracle: true };
 
   function pct(v) { return ((v - DOMAIN.min) / (DOMAIN.max - DOMAIN.min)) * 100; }
   function fmt(v) { return (v < 0 ? "−" : "") + Math.abs(v).toFixed(2); }
@@ -72,7 +72,6 @@
   seg.setAttribute("role", "tablist");
   seg.setAttribute("aria-label", "Adaptation setting");
   var tabs = SETTINGS.map(function (s) { return { key: s.key, label: s.short }; });
-  tabs.push({ key: "table", label: "Full table" });
   tabs.forEach(function (t) {
     var b = el("button", "lb-tab", t.label);
     b.type = "button";
@@ -130,13 +129,16 @@
   /* ---------- ranked bars ---------- */
   function renderBars(key) {
     var setting = SETTINGS.filter(function (s) { return s.key === key; })[0];
-    caption.textContent = setting.long + " — " + setting.desc + " Bars show held-out R², whiskers ± std over the 4 held-out days. Rank is among non-ensemble methods with 10% calibration.";
+    caption.textContent = setting.long + " — " + setting.desc + " Bars show held-out R²; the faint band spans ± 1 std over the 4 held-out days. Rank is among non-ensemble methods with 10% calibration.";
 
     var rows = ROWS.filter(function (r) { return r[key] && visible(r); })
       .sort(function (a, b) { return (b[key][0] - a[key][0]) || (a[key][1] - b[key][1]); });
 
     var chart = el("div", "lb-chart");
     chart.setAttribute("role", "list");
+    var pending = [];
+    var baselines = rows.filter(function (r) { return r.group === "main" && !r.ours; }).map(function (r) { return r[key][0]; });
+    var bestBaseline = baselines.length ? Math.max.apply(null, baselines) : null;
 
     // rank among main-group rows: competition ranking (ties share a rank)
     var rank = 0, seen = 0, prev = null;
@@ -172,21 +174,32 @@
         track.appendChild(g);
       });
       var m = r[key][0], s = r[key][1];
+      var band = el("div", "lb-band");
+      var b0 = Math.max(0, pct(m - s)), b1 = Math.min(100, pct(m + s));
+      band.style.left = b0 + "%";
+      band.style.width = (b1 - b0) + "%";
+      if (pct(m - s) < 0) band.style.borderRadius = "0 7px 7px 0";
+      if (pct(m + s) > 100) band.style.borderRadius = "7px 0 0 7px";
+      track.appendChild(band);
+
       var bar = el("div", "lb-bar");
       var x0 = pct(Math.min(0, m)), x1 = pct(Math.max(0, m));
-      bar.style.left = x0 + "%";
-      bar.style.width = (x1 - x0) + "%";
-      if (m < 0) bar.classList.add("is-neg");
+      if (m < 0) { bar.classList.add("is-neg"); bar.style.right = (100 - x1) + "%"; }
+      else bar.style.left = x0 + "%";
+      bar.style.width = "0%";
       track.appendChild(bar);
+      pending.push({ bar: bar, width: (x1 - x0) + "%" });
 
-      var wh = el("div", "lb-whisker");
-      wh.style.left = pct(m - s) + "%";
-      wh.style.width = (pct(m + s) - pct(m - s)) + "%";
-      track.appendChild(wh);
-
-      var lab = el("div", "lb-val", fmt(m) + " ± " + s.toFixed(2));
+      var lab = el("div", "lb-val");
+      var bb = el("b", null, fmt(m));
+      lab.appendChild(bb);
+      lab.appendChild(el("span", "sd", " ± " + s.toFixed(2)));
+      if (r.ours && bestBaseline !== null && m - bestBaseline > 0.005) {
+        lab.appendChild(el("span", "delta", "+" + (m - bestBaseline).toFixed(2) + " vs. best baseline"));
+      }
       lab.style.left = pct(Math.max(m + s, m)) + "%";
       track.appendChild(lab);
+      pending.push({ val: lab });
       row.appendChild(track);
 
       var lines = [
@@ -220,94 +233,14 @@
     axis.appendChild(at);
     chart.appendChild(axis);
     body.appendChild(chart);
-  }
-
-  /* ---------- full table ---------- */
-  function renderTable() {
-    caption.textContent = "All three settings and normalized decoding latency (lower is better; below 1 means faster than real time). Click a column header to sort. “–” means the method was not evaluated in that setting.";
-    var cols = [
-      { key: "name", label: "Method", num: false },
-      { key: "zs",  label: "Zero-shot", num: true },
-      { key: "fsu", label: "Few-shot unsup.", num: true },
-      { key: "fss", label: "Few-shot sup.", num: true },
-      { key: "lat", label: "Latency", num: true }
-    ];
-    var rows = ROWS.filter(visible).slice();
-    var k = state.sortKey, dir = state.sortDir;
-    function val(r) {
-      if (k === "name") return r.name.toLowerCase();
-      if (k === "lat") return parseFloat(r.lat);
-      return r[k] ? r[k][0] : null;
-    }
-    rows.sort(function (a, b) {
-      var va = val(a), vb = val(b);
-      if (va === null && vb === null) return 0;
-      if (va === null) return 1;           // missing values always sink
-      if (vb === null) return -1;
-      if (va < vb) return -1 * dir;
-      if (va > vb) return 1 * dir;
-      if (k !== "name" && k !== "lat") return (a[k][1] - b[k][1]); // tie-break: lower std first
-      return 0;
-    });
-
-    var wrap = el("div", "lb-table-wrap");
-    var table = el("table", "lb-table");
-    var thead = document.createElement("thead");
-    var trh = document.createElement("tr");
-    cols.forEach(function (c) {
-      var th = document.createElement("th");
-      th.scope = "col";
-      if (c.num) th.className = "num";
-      var b = el("button", "lb-sort", c.label);
-      b.type = "button";
-      var active = state.sortKey === c.key;
-      b.setAttribute("aria-sort", active ? (dir === -1 ? "descending" : "ascending") : "none");
-      if (active) b.appendChild(el("span", "lb-sort-arrow", dir === -1 ? "▾" : "▴"));
-      b.addEventListener("click", function () {
-        if (state.sortKey === c.key) state.sortDir = -state.sortDir;
-        else { state.sortKey = c.key; state.sortDir = c.key === "name" || c.key === "lat" ? 1 : -1; }
-        render();
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        pending.forEach(function (p, i) {
+          if (p.bar) { p.bar.style.transitionDelay = (i * 18) + "ms"; p.bar.style.width = p.width; }
+          if (p.val) p.val.classList.add("is-in");
+        });
       });
-      th.appendChild(b);
-      trh.appendChild(th);
     });
-    thead.appendChild(trh);
-    table.appendChild(thead);
-
-    var tbody = document.createElement("tbody");
-    rows.forEach(function (r) {
-      var tr = document.createElement("tr");
-      if (r.ours) tr.className = "is-ours";
-      if (r.group !== "main") tr.className += " is-ref";
-      var td = document.createElement("td");
-      var nm = el("span", "lb-name-text", r.name);
-      td.appendChild(nm);
-      if (r.ours) td.appendChild(el("span", "lb-chip lb-chip-ours", "ours"));
-      if (r.group !== "main") td.appendChild(el("span", "lb-chip", GROUP_LABEL[r.group]));
-      td.appendChild(el("span", "lb-ref", r.ours ? "" : (r.ref ? r.ref : "no associated publication")));
-      tr.appendChild(td);
-      SETTINGS.forEach(function (s) {
-        var c = document.createElement("td");
-        c.className = "num";
-        if (r[s.key]) {
-          c.textContent = fmt(r[s.key][0]) + " ± " + r[s.key][1].toFixed(2);
-          if (isGF(r, s.key)) c.appendChild(el("span", "lb-gf", "GF"));
-        } else {
-          c.textContent = "–";
-          c.classList.add("is-muted");
-        }
-        tr.appendChild(c);
-      });
-      var lt = document.createElement("td");
-      lt.className = "num";
-      lt.textContent = r.lat;
-      tr.appendChild(lt);
-      tbody.appendChild(tr);
-    });
-    table.appendChild(tbody);
-    wrap.appendChild(table);
-    body.appendChild(wrap);
-    body.appendChild(el("p", "lb-foot", "GF = gradient-free update from calibration data; every other adapted entry uses gradient updates. The oracle row calibrates on 60% of each held-out session with private labels; all other rows use 10%."));
   }
 
   function render() {
@@ -318,8 +251,7 @@
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
-    if (state.view === "table") renderTable();
-    else renderBars(state.view);
+    renderBars(state.view);
   }
 
   render();
