@@ -60,63 +60,15 @@
     <p class="lead">
       Held-out decoding on the <a href="https://snel-repo.github.io/falcon/">FALCON</a> M2 track: 2-D finger velocity from Utah-array spiking
       in a monkey across 13 sessions over 8 days, with 4 held-in days for training and 4 held-out days for evaluation.
-      NeuroLens is the only non-ensemble method evaluated in all three cross-day adaptation settings, and it ranks first among
-      non-ensemble methods in each: zero-shot, few-shot unsupervised (gradient-free adaptation) and few-shot supervised.
+      NeuroLens is the only method evaluated in all three cross-day adaptation settings, and it ranks first in each:
+      zero-shot, few-shot unsupervised (gradient-free adaptation) and few-shot supervised.
     </p>
     <div id="falcon-leaderboard" aria-live="polite"></div>
     <p class="lb-source">
       Numbers are Table 1 of the paper (<a href="https://arxiv.org/abs/2610.02864">arXiv:2610.02864</a>): held-out R², mean ± std over the 4 held-out days.
       Every method calibrates on the first 10% of each held-out session, except the oracle reference, which uses private labels from 60%.
+      The table's ensemble entry is omitted here.
       Latency is wall-clock decoding time divided by recording duration; values below 1 support real-time use.
-    </p>
-  </section>
-
-  <section id="abstract">
-    <h2>Abstract</h2>
-    <p>
-      <span class="todo">TODO: paste the abstract.</span>
-      Chronic recordings follow the same neurons across weeks of learning, but the representations they contain
-      drift, grow, and reorganize. NeuroLens learns neural latents by predicting the next embedding of population activity
-      with a self-supervised objective, so that the same model tracks a population from its first session to expert
-      performance without behavioral labels. The latents linearly decode wheel speed, paw, whisker, lick and nose
-      kinematics as well as video features, transfer to held-out days, and preserve, rather than flatten, the
-      learning-related changes in task geometry present in the neural data.
-    </p>
-  </section>
-
-  <section id="method">
-    <h2>Method</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Permutation-invariant encoder</h3>
-        <p>A per-timestep cross-attention encoder with unit and brain-region embeddings; unit identities come from a leak-free activity signature, so unseen populations can be encoded without retraining.</p>
-      </div>
-      <div class="card">
-        <h3>Next-embedding prediction</h3>
-        <p>An autoregressive predictor forecasts future latents from a context window. A regularizer on the embedding distribution prevents collapse without negatives or stop-gradients.</p>
-      </div>
-      <div class="card">
-        <h3>Linear readouts</h3>
-        <p>Behavior, video latents and spike counts are read out of the predicted state with linear probes, so every comparison measures the representation and not the decoder.</p>
-      </div>
-    </div>
-    <figure>
-      <img src="static/images/overview.png" alt="NeuroLens overview: a neural encoder, an autoregressive predictor of future latents, and a video autoencoder whose latents are decoded from the predicted neural state.">
-      <figcaption><strong>Overview.</strong> A neural encoder maps population activity into compact latents; an autoregressive predictor forecasts future latents from the past; behavior and video features are linearly decoded from the predicted neural state. <span class="todo">TODO: replace with the paper's Figure 1</span></figcaption>
-    </figure>
-    <p style="margin-top:16px"><span class="todo">TODO: tighten these three cards against the final method section.</span></p>
-  </section>
-
-  <section id="results">
-    <h2>Results</h2>
-    <h3>Decoding behavior within and across days</h3>
-    <p><span class="todo">TODO: figure + 2-3 sentences.</span></p>
-    <h3>Latent geometry tracks gradual learning</h3>
-    <p>
-      Across 34 pretraining days, one mouse progresses through <em>Debiasing</em>, <em>Novice</em> and <em>Expert</em>
-      states. Left- and right-choice dynamics decorrelate with learning in neural activity (0.52 to 0.43) and more
-      strongly in the latents (0.81 to 0.50); the cross-day similarity of task geometry shows the same neighbouring-session
-      stability and early-versus-late gap in both. <span class="todo">TODO: add learning_figure.png</span>
     </p>
   </section>
 

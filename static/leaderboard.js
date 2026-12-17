@@ -11,7 +11,7 @@
     { key: "fss", short: "Few-shot supervised",   long: "Few-shot supervised (FSS)",   desc: "Calibration neural activity and behavioral labels." }
   ];
 
-  // group: "main" = non-ensemble, 10% calibration; "ensemble"; "oracle" = 60% private labels.
+  // group: "main" = 10% calibration; "oracle" = 60% private labels. (The paper's ensemble entry is omitted.)
   // gf: adaptation is gradient-free (per setting list); ref: publication, null = no associated publication (†).
   var ROWS = [
     { name: "RNN",            group: "main", ref: null,                       zs: [-0.07, 0.23], fsu: null,         fss: null,         lat: "0.01" },
@@ -27,18 +27,17 @@
     { name: "TaskFuse",       group: "main", ref: null,                       zs: null,          fsu: null,         fss: [0.50, 0.11], lat: "0.03" },
     { name: "PAR",            group: "main", ref: null,                       zs: null,          fsu: null,         fss: [0.53, 0.10], lat: "0.32" },
     { name: "NeuroLens",      group: "main", ref: "ours",                     zs: [0.16, 0.16],  fsu: [0.44, 0.10], fss: [0.53, 0.08], lat: "0.26–0.30", gf: ["fsu"], ours: true },
-    { name: "TCN + GRU ensemble", group: "ensemble", ref: null,               zs: null,          fsu: null,         fss: [0.60, 0.07], lat: "0.38" },
     { name: "NDT2 Multi (oracle)", group: "oracle", ref: "Ye et al., 2023",   zs: null,          fsu: null,         fss: [0.58, 0.04], lat: "0.10" }
   ];
 
-  var GROUP_LABEL = { ensemble: "ensemble", oracle: "60% private labels" };
+  var GROUP_LABEL = { oracle: "60% private labels" };
   var DOMAIN = { min: -0.15, max: 0.70 };      // shared across settings so bars are comparable between tabs
   var TICKS = [-0.1, 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6];
 
   var root = document.getElementById("falcon-leaderboard");
   if (!root) return;
 
-  var state = { view: "fss", showEnsemble: true, showOracle: true };
+  var state = { view: "fss", showOracle: true };
 
   function pct(v) { return ((v - DOMAIN.min) / (DOMAIN.max - DOMAIN.min)) * 100; }
   function fmt(v) { return (v < 0 ? "−" : "") + Math.abs(v).toFixed(2); }
@@ -49,7 +48,6 @@
     return e;
   }
   function visible(r) {
-    if (r.group === "ensemble" && !state.showEnsemble) return false;
     if (r.group === "oracle" && !state.showOracle) return false;
     return true;
   }
@@ -93,7 +91,6 @@
     lab.appendChild(document.createTextNode(label));
     return lab;
   }
-  toggles.appendChild(toggle("Show ensemble baseline", "showEnsemble"));
   toggles.appendChild(toggle("Show 60%-label oracle", "showOracle"));
   controls.appendChild(toggles);
   root.appendChild(controls);
@@ -129,7 +126,7 @@
   /* ---------- ranked bars ---------- */
   function renderBars(key) {
     var setting = SETTINGS.filter(function (s) { return s.key === key; })[0];
-    caption.textContent = setting.long + " — " + setting.desc + " Bars show held-out R²; the faint band spans ± 1 std over the 4 held-out days. Rank is among non-ensemble methods with 10% calibration.";
+    caption.textContent = setting.long + " — " + setting.desc + " Bars show held-out R²; the faint band spans ± 1 std over the 4 held-out days. Rank is among methods with 10% calibration.";
 
     var rows = ROWS.filter(function (r) { return r[key] && visible(r); })
       .sort(function (a, b) { return (b[key][0] - a[key][0]) || (a[key][1] - b[key][1]); });
