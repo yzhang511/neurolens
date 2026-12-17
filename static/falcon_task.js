@@ -52,7 +52,7 @@
   var realIdx = svg.querySelector("#r-index"), realMrs = svg.querySelector("#r-mrs");
   var HAND = { x: 214, y: 78 };
   var K = { idx: { kx: 26, ky: -11, l1: 18, l2: 14 }, mrs: { kx: 26, ky: 6, l1: 17, l2: 12 } };
-  function angles(p) { return { a1: p * 55, a2: p * 70 }; }
+  function angles(p) { return { a1: p * 42, a2: p * 58 }; }
   function tip(k, p) {
     var a = angles(p), r1 = a.a1 * Math.PI / 180, r2 = (a.a1 + a.a2) * Math.PI / 180;
     return { x: HAND.x + k.kx + k.l1 * Math.cos(r1) + k.l2 * Math.cos(r2), y: HAND.y + k.ky + k.l1 * Math.sin(r1) + k.l2 * Math.sin(r2) };
