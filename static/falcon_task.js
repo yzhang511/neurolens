@@ -1,8 +1,9 @@
-/* FALCON M2 task panel. The monkey / screen drawing is a schematic; the spike raster and finger
+/* FALCON M2 task panel. The monkey / rig drawing is a schematic; the spike raster and finger
    traces replay a REAL 12-s clip (static/falcon_m2_clip.json) from the public FALCON M2 dataset
    (DANDI:000953, Monkey N, held-out calibration session 2020-11-24 Run 1): 96 channels of
    threshold crossings and the measured index / middle-ring-small finger positions (0 = extended,
-   1 = flexed). The virtual hand on the screen is posed from the same measured positions. */
+   1 = flexed). The virtual hand, the monkey's fingers, the manipulandum levers and the electrode
+   flashes in the array inset are all driven by that same recorded clip. */
 (function () {
   "use strict";
   var fig = document.getElementById("falcon-task");
@@ -16,60 +17,81 @@
   if (!rctx || !tctx) return;
 
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var COL = { idx: "#7c9cff", mrs: "#f47230", bg: "#07080b", grid: "#1c1e26", zero: "#3a3d48", ink: "#d6d9e2", muted: "#6c707c", cursor: "#2c2f3a" };
-  var WINDOW = 4;          // seconds visible
-  var RH = 150, TH = 84;   // CSS px heights of the two canvases
+  var COL = { idx: "#7c9cff", mrs: "#f47230", bg: "#07080b", grid: "#1c1e26", ink: "#d6d9e2", muted: "#6c707c", cursor: "#2c2f3a" };
+  var WINDOW = 4;          // seconds visible in the raster / traces
 
-  /* ---------- SVG hand kinematics ---------- */
-  var fIndex = svg.querySelector("#f-index"), fIndex2 = svg.querySelector("#f-index2");
-  var fMrs = svg.querySelector("#f-mrs"), fMrs2 = svg.querySelector("#f-mrs2");
-  var tIndex = svg.querySelector("#t-index"), tMrs = svg.querySelector("#t-mrs");
-  var realIdx = svg.querySelector("#r-index"), realMrs = svg.querySelector("#r-mrs");
-  var hand = svg.querySelector("#vhand");
-  var HAND = { x: 216, y: 76 };
+  /* ---------- SVG parts ---------- */
+  function q(id) { return svg.querySelector("#" + id); }
+  var F = {
+    idx: [q("f-index"), q("f-index2"), q("f-index3")],
+    mrs: [q("f-mrs"), q("f-mrs2"), q("f-mrs3")]
+  };
+  var R = { idx: [q("r-index"), q("r-index2")], mrs: [q("r-mrs"), q("r-mrs2")] };
+  var lever = { idx: q("l-index"), mrs: q("l-mrs") };
+  var tgtDot = { idx: q("t-index"), mrs: q("t-mrs") };
+  var hand = q("hand"), torso = q("torso"), head = q("head"), eye = q("eye"), tail = q("tail");
+  var tips = q("tips") ? Array.prototype.slice.call(q("tips").children) : [];
+  var vhand = q("vhand");
+  var HAND = { x: 214, y: 86 };
   (function () {
-    var m = /translate\(([-\d.]+),([-\d.]+)\)/.exec(hand && hand.getAttribute("transform") || "");
+    var m = /translate\(([-\d.]+),([-\d.]+)\)/.exec(vhand && vhand.getAttribute("transform") || "");
     if (m) { HAND.x = +m[1]; HAND.y = +m[2]; }
   })();
-  var K = { idx: { kx: 26, ky: -11, l1: 18, l2: 14 }, mrs: { kx: 26, ky: 6, l1: 17, l2: 12 } };
-  function angles(p) { return { a1: p * 42, a2: p * 58 }; }
+  // knuckle offsets and phalanx lengths, matching the SVG geometry
+  var K = { idx: { kx: 27, ky: -11, L: [13, 10, 8] }, mrs: { kx: 27, ky: 6, L: [12, 9, 8] } };
+  function angles(p) { return [p * 38, p * 48, p * 34]; }   // MCP, PIP, DIP flexion (deg)
   function tip(k, p) {
-    var a = angles(p), r1 = a.a1 * Math.PI / 180, r2 = (a.a1 + a.a2) * Math.PI / 180;
-    return { x: HAND.x + k.kx + k.l1 * Math.cos(r1) + k.l2 * Math.cos(r2), y: HAND.y + k.ky + k.l1 * Math.sin(r1) + k.l2 * Math.sin(r2) };
+    var a = angles(p), x = HAND.x + k.kx, y = HAND.y + k.ky, cum = 0;
+    for (var i = 0; i < 3; i++) { cum += a[i] * Math.PI / 180; x += k.L[i] * Math.cos(cum); y += k.L[i] * Math.sin(cum); }
+    return { x: x, y: y };
   }
-  function poseHand(pi, pm, tgt) {
-    var ai = angles(pi), am = angles(pm);
-    fIndex.setAttribute("transform", "translate(" + K.idx.kx + "," + K.idx.ky + ") rotate(" + ai.a1.toFixed(2) + ")");
-    fIndex2.setAttribute("transform", "translate(" + K.idx.l1 + ",0) rotate(" + ai.a2.toFixed(2) + ")");
-    fMrs.setAttribute("transform", "translate(" + K.mrs.kx + "," + K.mrs.ky + ") rotate(" + am.a1.toFixed(2) + ")");
-    fMrs2.setAttribute("transform", "translate(" + K.mrs.l1 + ",0) rotate(" + am.a2.toFixed(2) + ")");
-    if (realIdx) realIdx.setAttribute("transform", "rotate(" + (pi * 35).toFixed(2) + ")");
-    if (realMrs) realMrs.setAttribute("transform", "rotate(" + (pm * 35).toFixed(2) + ")");
-    if (tgt) {
-      var ti = tip(K.idx, tgt[0]), tm = tip(K.mrs, tgt[1]);
-      tIndex.setAttribute("cx", ti.x.toFixed(1)); tIndex.setAttribute("cy", ti.y.toFixed(1));
-      tMrs.setAttribute("cx", tm.x.toFixed(1)); tMrs.setAttribute("cy", tm.y.toFixed(1));
-      tIndex.setAttribute("fill", Math.abs(pi - tgt[0]) < 0.075 ? COL.idx : "none");
-      tMrs.setAttribute("fill", Math.abs(pm - tgt[1]) < 0.075 ? COL.mrs : "none");
-      tIndex.style.opacity = "1"; tMrs.style.opacity = "1";
-    } else { tIndex.style.opacity = "0"; tMrs.style.opacity = "0"; }
+  function poseFinger(parts, k, p) {
+    var a = angles(p);
+    parts[0].setAttribute("transform", "translate(" + k.kx + "," + k.ky + ") rotate(" + a[0].toFixed(2) + ")");
+    parts[1].setAttribute("transform", "translate(" + k.L[0] + ",0) rotate(" + a[1].toFixed(2) + ")");
+    parts[2].setAttribute("transform", "translate(" + k.L[1] + ",0) rotate(" + a[2].toFixed(2) + ")");
+  }
+  function pose(pi, pm, tgt, t) {
+    poseFinger(F.idx, K.idx, pi);
+    poseFinger(F.mrs, K.mrs, pm);
+    // the monkey's own fingers curl on the levers, which depress with flexion
+    if (R.idx[0]) { R.idx[0].setAttribute("transform", "rotate(" + (pi * 28).toFixed(2) + ")"); R.idx[1].setAttribute("transform", "translate(8,0) rotate(" + (pi * 30).toFixed(2) + ")"); }
+    if (R.mrs[0]) { R.mrs[0].setAttribute("transform", "rotate(" + (pm * 28).toFixed(2) + ")"); R.mrs[1].setAttribute("transform", "translate(9,0) rotate(" + (pm * 30).toFixed(2) + ")"); }
+    if (lever.idx) lever.idx.setAttribute("transform", "rotate(" + (pi * 10).toFixed(2) + " 170 111)");
+    if (lever.mrs) lever.mrs.setAttribute("transform", "rotate(" + (pm * 10).toFixed(2) + " 170 118)");
+    // wrist follows the mean flexion a little
+    if (hand) hand.setAttribute("transform", "rotate(" + (((pi + pm) / 2 - 0.5) * 8).toFixed(2) + " 152 118)");
+    // targets drawn where the fingertip would sit at the cued position
+    ["idx", "mrs"].forEach(function (f, i) {
+      var dot = tgtDot[f]; if (!dot) return;
+      if (!tgt) { dot.style.opacity = "0"; return; }
+      var tp = tip(K[f], tgt[i]), p = i === 0 ? pi : pm;
+      dot.setAttribute("cx", tp.x.toFixed(1)); dot.setAttribute("cy", tp.y.toFixed(1));
+      dot.setAttribute("fill", Math.abs(p - tgt[i]) < 0.075 ? COL[f] : "none");
+      dot.style.opacity = "1";
+    });
+    // idle life: breathing, a slow head nod, a swaying tail, and a blink every few seconds
+    if (torso) torso.setAttribute("transform", "translate(86,162) scale(1," + (1 + 0.012 * Math.sin(t * 2.1)).toFixed(4) + ") translate(-86,-162)");
+    if (head) head.setAttribute("transform", "translate(96,94) rotate(" + (1.2 * Math.sin(t * 0.9)).toFixed(2) + ")");
+    if (tail) tail.setAttribute("transform", "rotate(" + (4 * Math.sin(t * 1.3)).toFixed(2) + " 66 160)");
+    if (eye) { var ph = t % 4.3; var blink = ph > 4.0 && ph < 4.15 ? 0.1 : 1; eye.setAttribute("transform", "translate(14,-2) scale(1," + blink + ") translate(-14,2)"); }
   }
 
   /* ---------- canvases ---------- */
-  var dpr = Math.min(2, window.devicePixelRatio || 1), W = 0;
+  var dpr = Math.min(2, window.devicePixelRatio || 1), W = 0, RH = 0, TH = 84;
   function size() {
-    var w = fig.clientWidth || 300;
-    if (w === W) return;
-    W = w;
-    [[raster, RH], [traces, TH]].forEach(function (pair) {
-      var cv = pair[0], h = pair[1];
-      cv.width = Math.round(W * dpr); cv.height = Math.round(h * dpr);
-      cv.style.width = W + "px"; cv.style.height = h + "px";
-    });
+    var w = fig.clientWidth || 300, rh = raster.clientHeight || 120;
+    if (w === W && rh === RH) return false;
+    W = w; RH = rh;
+    raster.width = Math.round(W * dpr); raster.height = Math.round(RH * dpr);
+    traces.width = Math.round(W * dpr); traces.height = Math.round(TH * dpr);
+    traces.style.height = TH + "px";
+    return true;
   }
 
-  var clip = null, N = 0;
-  function posAt(t) {            // linear interpolation of the 50 Hz positions, t within the clip
+  var clip = null, N = 0, D = 0;
+  function wrap(t) { return ((t % D) + D) % D; }
+  function posAt(t) {
     var x = t / clip.dt_s, i = Math.floor(x), f = x - i;
     var a = clip.pos[Math.max(0, Math.min(N - 1, i))], b = clip.pos[Math.max(0, Math.min(N - 1, i + 1))];
     return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
@@ -78,15 +100,30 @@
     for (var i = 0; i < clip.trials.length; i++) { var tr = clip.trials[i]; if (t >= tr.start && t < tr.stop) return tr; }
     return null;
   }
+  // electrode-tip flashes: 10 visible shanks, each showing one recorded channel; glow decays after a spike
+  var tipGlow = [], lastTipT = null;
+  function updateTips(t) {
+    if (!tips.length) return;
+    var n = tips.length, per = Math.ceil(clip.spike_ms.length / n);
+    var now = wrap(t), prev = lastTipT === null ? now - 0.03 : lastTipT;
+    lastTipT = now;
+    for (var g = 0; g < n; g++) {
+      // one representative channel per visible shank (every ~10th channel)
+      var sp = clip.spike_ms[Math.min(g * per, clip.spike_ms.length - 1)], hit = false;
+      for (var i = 0; i < sp.length; i++) { var s = sp[i] / 1000; if (s > prev && s <= now) { hit = true; break; } if (s > now) break; }
+      tipGlow[g] = hit ? 1 : (tipGlow[g] || 0) * 0.82;
+      tips[g].setAttribute("opacity", tipGlow[g].toFixed(2));
+      tips[g].setAttribute("r", (1.2 + 1.4 * tipGlow[g]).toFixed(2));
+    }
+  }
 
-  function draw(t) {            // t = current clip time in seconds; window is [t - WINDOW, t]
-    var D = clip.duration_s, t0 = t - WINDOW, pxs = W / WINDOW;
+  function draw(t) {
+    var t0 = t - WINDOW, pxs = W / WINDOW;
     function xOf(s) { return (s - t0) * pxs; }
     // ---- raster
     rctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     rctx.fillStyle = COL.bg; rctx.fillRect(0, 0, W, RH);
-    var nCh = clip.spike_ms.length, rowH = RH / nCh;
-    // trial shading
+    var nCh = clip.spike_ms.length, rowH = RH / nCh, tick = Math.max(1, rowH - 0.5);
     rctx.fillStyle = "rgba(255,255,255,0.025)";
     clip.trials.forEach(function (tr) {
       [0, -D, D].forEach(function (off) {
@@ -95,16 +132,15 @@
       });
     });
     rctx.fillStyle = COL.ink;
-    var tick = Math.max(1, rowH - 0.5);
     for (var c = 0; c < nCh; c++) {
       var sp = clip.spike_ms[c], y = c * rowH + (rowH - tick) / 2;
       for (var i = 0; i < sp.length; i++) {
-        var s = sp[i] / 1000;
-        // the clip loops: a spike is visible at s, and (when the window wraps) at s - D
-        var x = xOf(s); if (x < 0 || x > W) { x = xOf(s - D); if (x < 0 || x > W) { x = xOf(s + D); if (x < 0 || x > W) continue; } }
+        var s = sp[i] / 1000, x = xOf(s);
+        if (x < 0 || x > W) { x = xOf(s - D); if (x < 0 || x > W) { x = xOf(s + D); if (x < 0 || x > W) continue; } }
         rctx.fillRect(x, y, 1.25, tick);
       }
     }
+    rctx.fillStyle = COL.cursor; rctx.fillRect(W - 2, 0, 2, RH);
     // ---- traces
     tctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     tctx.fillStyle = COL.bg; tctx.fillRect(0, 0, W, TH);
@@ -113,38 +149,34 @@
     [0, 0.5, 1].forEach(function (lvl) { tctx.beginPath(); tctx.moveTo(0, Math.round(yOf(lvl)) + 0.5); tctx.lineTo(W, Math.round(yOf(lvl)) + 0.5); tctx.stroke(); });
     tctx.fillStyle = COL.muted; tctx.font = "9px Inter, sans-serif"; tctx.textBaseline = "middle";
     tctx.fillText("flex", 4, yOf(1)); tctx.fillText("ext", 4, yOf(0));
-    // target levels during each trial (dashed), then the two position traces
-    tctx.setLineDash([3, 3]); tctx.lineWidth = 1;
+    tctx.setLineDash([3, 3]); tctx.lineWidth = 1; tctx.globalAlpha = 0.45;
     clip.trials.forEach(function (tr) {
       [0, -D, D].forEach(function (off) {
         var a = Math.max(0, xOf(tr.start + off)), b = Math.min(W, xOf(tr.stop + off));
         if (b <= a) return;
-        tctx.strokeStyle = COL.idx; tctx.globalAlpha = 0.45; tctx.beginPath(); tctx.moveTo(a, yOf(tr.tgt[0])); tctx.lineTo(b, yOf(tr.tgt[0])); tctx.stroke();
+        tctx.strokeStyle = COL.idx; tctx.beginPath(); tctx.moveTo(a, yOf(tr.tgt[0])); tctx.lineTo(b, yOf(tr.tgt[0])); tctx.stroke();
         tctx.strokeStyle = COL.mrs; tctx.beginPath(); tctx.moveTo(a, yOf(tr.tgt[1])); tctx.lineTo(b, yOf(tr.tgt[1])); tctx.stroke();
-        tctx.globalAlpha = 1;
       });
     });
-    tctx.setLineDash([]);
+    tctx.globalAlpha = 1; tctx.setLineDash([]);
     tctx.lineWidth = 2; tctx.lineJoin = "round"; tctx.lineCap = "round";
     [0, 1].forEach(function (col) {
       tctx.strokeStyle = col === 0 ? COL.idx : COL.mrs;
       tctx.beginPath();
-      var started = false;
+      var started = false, prevS = null;
       for (var px = 0; px <= W; px += 2) {
-        var s = t0 + px / pxs;              // clip time at this pixel
-        var sm = ((s % D) + D) % D;         // wrap into [0, D)
-        var p = posAt(sm)[col];
-        var wrap = sm < WINDOW / 1000 && px > 0; // break the line where the loop restarts
-        if (!started || wrap) { tctx.moveTo(px, yOf(p)); started = true; } else tctx.lineTo(px, yOf(p));
+        var s = wrap(t0 + px / pxs), p = posAt(s)[col];
+        var restart = prevS !== null && s < prevS;        // loop boundary: lift the pen
+        if (!started || restart) { tctx.moveTo(px, yOf(p)); started = true; } else tctx.lineTo(px, yOf(p));
+        prevS = s;
       }
       tctx.stroke();
     });
-    // "now" marker at the right edge of both panels
-    rctx.fillStyle = COL.cursor; rctx.fillRect(W - 2, 0, 2, RH);
     tctx.fillStyle = COL.cursor; tctx.fillRect(W - 2, 0, 2, TH);
-    // ---- hand
-    var p = posAt(((t % D) + D) % D), tr = trialAt(((t % D) + D) % D);
-    poseHand(p[0], p[1], tr ? tr.tgt : null);
+    // ---- figure
+    var tw = wrap(t), p = posAt(tw), tr = trialAt(tw);
+    pose(p[0], p[1], tr ? tr.tgt : null, t);
+    updateTips(t);
   }
 
   /* ---------- run loop ---------- */
@@ -153,7 +185,7 @@
     if (!running) return;
     if (lastT === null) lastT = now;
     var dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
-    clipT += dt; if (clipT > clip.duration_s + WINDOW) clipT -= clip.duration_s;
+    clipT += dt; if (clipT > D + WINDOW) clipT -= D;
     size(); draw(clipT);
     rafId = window.requestAnimationFrame(frame);
   }
@@ -161,8 +193,10 @@
   function stop() { running = false; if (rafId) window.cancelAnimationFrame(rafId); rafId = null; }
 
   function init(data) {
-    clip = data; N = clip.pos.length;
+    clip = data; N = clip.pos.length; D = clip.duration_s;
     size(); draw(clipT);
+    var redraw = function () { if (size()) draw(clipT); };
+    if ("ResizeObserver" in window) new ResizeObserver(redraw).observe(fig); else window.addEventListener("resize", redraw);
     if (reduce) return;
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (entries) {
@@ -170,7 +204,6 @@
       }, { threshold: 0.05 }).observe(fig);
     } else start();
     document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else start(); });
-    window.addEventListener("resize", function () { size(); draw(clipT); });
   }
 
   var src = fig.getAttribute("data-clip") || "static/falcon_m2_clip.json";
