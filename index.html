@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/style.css?v=6">
+  <link rel="stylesheet" href="static/style.css?v=7">
 </head>
 <body>
 
@@ -60,38 +60,66 @@
   <section id="leaderboard">
     <h2>FALCON benchmark</h2>
     <div class="lb-layout">
-      <figure id="falcon-task" class="lb-task" aria-label="Schematic of the FALCON M2 task: a monkey moves its index finger and its middle-ring-small finger group to cued targets on a screen while a Utah array records motor cortex; simulated spike raster and finger position traces are shown.">
+      <figure id="falcon-task" class="lb-task" data-clip="static/falcon_m2_clip.json?v=7" aria-label="The FALCON M2 task: a monkey moves its index finger and its middle-ring-small finger group to cued targets on a screen while a Utah array records motor cortex. Below, a 12-second clip of real recorded spikes from 96 channels and the measured finger positions replays in a loop.">
         <svg viewBox="0 0 300 190" width="100%" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0d14"/><stop offset="1" stop-color="#05060a"/></linearGradient>
+          </defs>
           <rect width="300" height="190" fill="#0d0e12"/>
-          <rect x="150" y="128" width="130" height="5" rx="2" fill="#2a2c36"/>
-          <rect x="266" y="133" width="6" height="40" fill="#23252e"/>
-          <rect x="22" y="96" width="86" height="78" rx="12" fill="#1a1c24"/>
-          <path d="M60 160 C 20 170, 14 120, 40 112" stroke="#8a6a4a" stroke-width="5" fill="none" stroke-linecap="round"/>
-          <ellipse cx="78" cy="138" rx="30" ry="34" fill="#9c7a55"/>
-          <ellipse cx="86" cy="146" rx="18" ry="24" fill="#c9ab83"/>
-          <circle cx="92" cy="86" r="24" fill="#9c7a55"/>
-          <circle cx="72" cy="84" r="6" fill="#9c7a55"/>
-          <circle cx="72" cy="84" r="3" fill="#c9ab83"/>
-          <path d="M86 76 Q112 70 116 90 Q112 106 94 104 Q84 98 86 76 Z" fill="#d8bd96"/>
-          <circle cx="104" cy="84" r="2.6" fill="#1b1b1f"/>
-          <circle cx="104.8" cy="83.2" r="0.8" fill="#fff"/>
-          <path d="M110 96 q4 1 6 -2" stroke="#1b1b1f" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-          <rect x="80" y="62" width="14" height="6" rx="1.5" fill="#5a5e6b"/>
-          <path d="M86 62 C 84 40, 150 26, 200 36" stroke="#5a5e6b" stroke-width="1.6" fill="none"/>
-          <path d="M100 124 C 118 118, 136 118, 150 112" stroke="#9c7a55" stroke-width="12" fill="none" stroke-linecap="round"/>
-          <!-- manipulandum with the monkey's fingers resting on two levers -->
-          <rect x="148" y="104" width="30" height="24" rx="4" fill="#3a3d48"/>
-          <g transform="translate(156,106)">
-            <g id="r-index"><rect x="0" y="-3" width="12" height="5" rx="2.5" fill="#9c7a55"/></g>
+          <!-- floor line + table -->
+          <rect x="0" y="176" width="300" height="1" fill="#1e2029"/>
+          <rect x="144" y="126" width="146" height="5" rx="2" fill="#2b2d37"/>
+          <rect x="268" y="131" width="5" height="45" fill="#20222b"/>
+          <!-- primate chair: back post, seat, foot bar -->
+          <rect x="38" y="70" width="6" height="106" rx="2" fill="#2b2d37"/>
+          <rect x="38" y="150" width="78" height="6" rx="2" fill="#2b2d37"/>
+          <rect x="52" y="156" width="5" height="20" fill="#20222b"/>
+          <rect x="104" y="156" width="5" height="20" fill="#20222b"/>
+          <!-- tail -->
+          <path d="M66 150 C 50 168, 24 160, 30 136" stroke="#6b563f" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+          <!-- hind leg (knee up, foot on seat) -->
+          <path d="M84 132 C 100 120, 118 126, 116 150" stroke="#7a634a" stroke-width="13" fill="none" stroke-linecap="round"/>
+          <!-- torso: hunched back -->
+          <path d="M74 96 C 54 104, 48 134, 62 152 L 108 152 C 118 140, 116 118, 106 106 Z" fill="#8a7052"/>
+          <!-- chest/belly highlight -->
+          <path d="M86 112 C 76 124, 78 142, 90 152 L 106 152 C 112 138, 108 120, 100 112 Z" fill="#a98b66"/>
+          <!-- head -->
+          <g transform="translate(96,84)">
+            <!-- cranium -->
+            <path d="M-18 4 C -20 -14, -8 -24, 6 -22 C 20 -20, 26 -8, 22 6 C 20 14, 10 18, 0 16 C -10 16, -18 12, -18 4 Z" fill="#8a7052"/>
+            <!-- fur crest -->
+            <path d="M-10 -18 C -6 -24, 0 -26, 6 -22" stroke="#6b563f" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <!-- ear -->
+            <circle cx="-14" cy="2" r="6" fill="#8a7052"/><circle cx="-13.5" cy="2.5" r="3.2" fill="#d8bd96"/>
+            <!-- face (bare skin): brow + muzzle -->
+            <path d="M2 -10 C 12 -12, 24 -4, 26 6 C 27 14, 20 20, 12 20 C 6 20, 2 14, 2 8 Z" fill="#d8bd96"/>
+            <!-- brow ridge -->
+            <path d="M4 -8 C 10 -11, 18 -9, 22 -4" stroke="#8a7052" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <!-- eye -->
+            <ellipse cx="14" cy="-2" rx="2.6" ry="2.4" fill="#1b1b1f"/><circle cx="15" cy="-2.8" r="0.8" fill="#fff"/>
+            <!-- nostril + mouth -->
+            <circle cx="24" cy="8" r="0.9" fill="#8a6a4a"/>
+            <path d="M18 14 q4 1 7 -1.5" stroke="#8a6a4a" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+            <!-- implant pedestal + cable -->
+            <rect x="-8" y="-27" width="12" height="6" rx="1.5" fill="#5a5e6b"/>
+            <path d="M-2 -27 C -4 -46, 60 -58, 196 -44" stroke="#5a5e6b" stroke-width="1.6" fill="none"/>
           </g>
-          <g transform="translate(156,113)">
-            <g id="r-mrs"><rect x="0" y="-3" width="13" height="5" rx="2.5" fill="#9c7a55"/><rect x="0" y="3" width="11" height="5" rx="2.5" fill="#9c7a55"/></g>
-          </g>
-          <!-- monitor with the virtual hand -->
-          <rect x="196" y="30" width="92" height="98" rx="6" fill="#1a1c24" stroke="#3a3d48" stroke-width="2"/>
-          <rect x="202" y="36" width="80" height="86" rx="3" fill="#05060a"/>
-          <g id="vhand" transform="translate(214,78)">
-            <rect x="0" y="-16" width="26" height="36" rx="6" fill="#d8bd96"/>
+          <!-- near arm reaching to the manipulandum -->
+          <path d="M104 112 C 124 108, 138 110, 152 108" stroke="#8a7052" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <!-- hand: palm on manipulandum, fingers on two levers -->
+          <ellipse cx="157" cy="107" rx="7" ry="6" fill="#d8bd96"/>
+          <g transform="translate(161,104)"><g id="r-index"><rect x="0" y="-2.5" width="11" height="5" rx="2.5" fill="#d8bd96"/></g></g>
+          <g transform="translate(161,110)"><g id="r-mrs"><rect x="0" y="-2.5" width="12" height="5" rx="2.5" fill="#d8bd96"/><rect x="0" y="3" width="10" height="5" rx="2.5" fill="#cdb08a"/></g></g>
+          <!-- manipulandum body + levers -->
+          <rect x="158" y="112" width="30" height="14" rx="3" fill="#3a3d48"/>
+          <rect x="170" y="100" width="18" height="3" rx="1.5" fill="#6a6e7a"/>
+          <rect x="170" y="108" width="18" height="3" rx="1.5" fill="#6a6e7a"/>
+          <!-- monitor -->
+          <rect x="200" y="28" width="90" height="98" rx="6" fill="#1a1c24" stroke="#3a3d48" stroke-width="2"/>
+          <rect x="206" y="34" width="78" height="86" rx="3" fill="url(#scr)"/>
+          <!-- virtual hand -->
+          <g id="vhand" transform="translate(216,76)">
+            <rect x="0" y="-16" width="26" height="36" rx="7" fill="#d8bd96"/>
             <g id="f-mrs" transform="translate(26,6)">
               <rect x="0" y="-6" width="17" height="5" rx="2.5" fill="#f47230"/>
               <rect x="0" y="0" width="18" height="5" rx="2.5" fill="#f47230"/>
@@ -107,16 +135,16 @@
               <g id="f-index2" transform="translate(18,0)"><rect x="0" y="-3" width="14" height="6" rx="3" fill="#7c9cff"/></g>
             </g>
           </g>
-          <circle id="t-index" cx="272" cy="67" r="4" fill="none" stroke="#7c9cff" stroke-width="1.8"/>
-          <circle id="t-mrs" cx="269" cy="84" r="4" fill="none" stroke="#f47230" stroke-width="1.8"/>
+          <circle id="t-index" cx="274" cy="65" r="4" fill="none" stroke="#7c9cff" stroke-width="1.8"/>
+          <circle id="t-mrs" cx="271" cy="82" r="4" fill="none" stroke="#f47230" stroke-width="1.8"/>
           <text x="10" y="18" font-family="Inter, sans-serif" font-size="9" fill="#9b9fab">M2 · individuated finger movements</text>
-          <text x="10" y="30" font-family="Inter, sans-serif" font-size="8" fill="#6c707c">96-ch Utah array, precentral gyrus · schematic</text>
+          <text x="10" y="30" font-family="Inter, sans-serif" font-size="8" fill="#6c707c">96-ch Utah array, precentral gyrus</text>
         </svg>
-        <div class="task-label"><span>neural activity</span><span>64 of 96 channels</span></div>
+        <div class="task-label"><span>neural activity</span><span>96 channels · threshold crossings</span></div>
         <canvas class="task-raster" aria-hidden="true"></canvas>
         <div class="task-label"><span>finger position</span><span><i class="sw sw-idx"></i>index <i class="sw sw-mrs"></i>middle-ring-small</span></div>
         <canvas class="task-traces" aria-hidden="true"></canvas>
-        <div class="task-label task-foot"><span>decoded target: 2-D finger velocity</span><span>4 s window · simulated</span></div>
+        <div class="task-label task-foot"><span>decoded target: 2-D finger velocity</span><span>real M2 data · held-out day</span></div>
       </figure>
       <div id="falcon-leaderboard" aria-live="polite"></div>
     </div>
@@ -140,7 +168,7 @@
   </div>
 </footer>
 
-<script src="static/leaderboard.js?v=6" defer></script>
-<script src="static/falcon_task.js?v=6" defer></script>
+<script src="static/leaderboard.js?v=7" defer></script>
+<script src="static/falcon_task.js?v=7" defer></script>
 </body>
 </html>
