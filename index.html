@@ -7,7 +7,7 @@
   <meta name="description" content="NeuroLens: self-supervised latent tracking of neural representations and behavior across months of chronic recordings.">
   <meta property="og:title" content="NeuroLens">
   <meta property="og:description" content="Self-supervised latent tracking of neural representations and behavior across months of chronic recordings.">
-  <meta property="og:image" content="https://yzhang511.github.io/neurolens/static/images/overview.png">
+  <meta property="og:image" content="https://yzhang511.github.io/neurolens/static/images/video_poster.jpg">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -42,8 +42,14 @@
 
   <section class="teaser">
     <figure>
-      <img src="static/images/overview.png" alt="NeuroLens overview: a neural encoder, an autoregressive predictor of future latents, and a video autoencoder whose latents are decoded from the predicted neural state.">
-      <figcaption><strong>Overview.</strong> A neural encoder maps population activity into compact latents; an autoregressive predictor forecasts future latents from the past; behavior and video features are linearly decoded from the predicted neural state. <span class="todo">TODO: replace with the paper's Figure 1</span></figcaption>
+      <video controls autoplay muted loop playsinline preload="metadata" poster="static/images/video_poster.jpg">
+        <source src="static/neurolens_video.mp4" type="video/mp4">
+      </video>
+      <figcaption><strong>How the neural code for choice evolves with learning.</strong> Real IBL chronic recordings from one mouse on
+      its first (debiasing), fifteenth (novice) and thirtieth (expert) session. Left: spikes of 24 recorded units on one left- and one
+      right-choice trial, aligned to movement onset. Middle and right: trial-averaged NeuroLens latents, pretrained on 39 sessions
+      without behavioral labels, projected on the same three principal axes on every day. Left and right choices overlap early and
+      follow distinct paths once the animal is expert.</figcaption>
     </figure>
   </section>
 
@@ -76,6 +82,10 @@
         <p>Behavior, video latents and spike counts are read out of the predicted state with linear probes, so every comparison measures the representation and not the decoder.</p>
       </div>
     </div>
+    <figure>
+      <img src="static/images/overview.png" alt="NeuroLens overview: a neural encoder, an autoregressive predictor of future latents, and a video autoencoder whose latents are decoded from the predicted neural state.">
+      <figcaption><strong>Overview.</strong> A neural encoder maps population activity into compact latents; an autoregressive predictor forecasts future latents from the past; behavior and video features are linearly decoded from the predicted neural state. <span class="todo">TODO: replace with the paper's Figure 1</span></figcaption>
+    </figure>
     <p style="margin-top:16px"><span class="todo">TODO: tighten these three cards against the final method section.</span></p>
   </section>
 
