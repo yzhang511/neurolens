@@ -172,7 +172,7 @@
       pending.push({ val: lab });
 
       row.setAttribute("aria-label", r.name + (r.ours ? " (ours)" : "") + ". " + setting.long + ": R² " + fmt(m) + " ± " + s.toFixed(2) + ". Normalized latency " + r.lat + "." + (r.ref ? " Paper: " + r.ref.title + "." : ""));
-      if (r.ref) {
+      if (r.ref && !r.ours) {
         row.classList.add("has-ref");
         row.addEventListener("mouseenter", function () { showTip(row, r.ref); });
         row.addEventListener("mouseleave", scheduleHide);
@@ -193,8 +193,6 @@
       tk.style.left = pct(t) + "%";
       at.appendChild(tk);
     });
-    var title = el("span", "lb-axis-title", "held-out R² · mean, band ± 1 std over 4 held-out days");
-    at.appendChild(title);
     axis.appendChild(at);
     axis.appendChild(el("div", "lb-val"));
     chart.appendChild(axis);
