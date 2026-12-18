@@ -12,10 +12,12 @@ page redeploys in about a minute. `.nojekyll` keeps Pages from running Jekyll on
 - `static/model_diagram.js` — the interactive "How NeuroLens works" diagram (inline SVG in
   `index.html`, redrawn from the paper's Figure 1; the script fills the procedural insets and
   drives the click-to-highlight component descriptions). The section is two labelled parts, "1 · The problem" and
-  "2 · The model" (the diagram). The problem part is `static/problem_anim.js`: two small canvas
-  animations in the DREDge depth-vs-time style, scrolling across days — spike-sorted units whose depth bands
-  end (lost) or begin (new) between days, and unsorted channels whose activity drifts up and down the array
-  with a dashed motion-estimate line. Clicking a lane, or one of the two option chips in panel B's header
+  "2 · The model" (the diagram). The problem part is `static/problem_anim.js`: two small canvas plots in the DREDge position-vs-time style,
+  scrolling across days, drawn from REAL spikes in `static/problem_data.json` (built by `LATTE/analysis/neurolens_video/build_problem_data.py`):
+  IBL mouse MM008 Neuropixels units (kept/lost/new by depth+amplitude matching to the neighbouring day) and FALCON M2
+  Utah-array threshold crossings with a per-channel session-rate strip. `static/utah_array.png` is the public-domain
+  Utah-array drawing from US patent 5,215,088 (Normann, via Wikimedia Commons); the Neuropixels glyph is hand-drawn SVG.
+  Clicking a lane, or one of the two option chips in panel B's header
 ("Neurons" / "Channels · FiLM"), flips panels B/C between the two adaptation mechanisms: neuron signatures + cross-attention
   (Neuropixels units) and per-day FiLM + MLP encoder (Utah-array channels).
 - `static/falcon_task.js` — the animated FALCON finger-movement task panel. It loads

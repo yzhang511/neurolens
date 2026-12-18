@@ -291,6 +291,8 @@ button.model-scn:hover { border-color: #3a3d48; }
 .model-lane { gap: 8px; }
 .model-lane-plot { display: flex; gap: 8px; align-items: stretch; width: 100%; }
 .model-lane-dev { flex: 0 0 36px; width: 36px; height: 96px; display: block; }
+.model-lane-dev-img { flex-basis: 52px; width: 52px; height: auto; align-self: center; object-fit: contain; }
+.sc-strip { display: inline-block; width: 5px; height: 11px; margin: 0 5px 0 7px; vertical-align: -2px; border-radius: 1px; background: linear-gradient(180deg, #ecf1ff, #7c9cff 40%, #34428c 70%, #141828); }
 .dev-base { fill: #262a36; stroke: #3a3d48; stroke-width: 0.6; } .dev-pad { fill: #c9a24a; }
 .dev-shank { fill: url(#dev-shank); stroke: #2c2f3a; stroke-width: 0.6; } .dev-sites rect { fill: #1b1e28; stroke: #3a3d48; stroke-width: 0.3; } .dev-sites-lit rect { fill: #7c9cff; }
 .dev-wire { fill: none; stroke: #7d818f; stroke-width: 1.2; stroke-linecap: round; } .dev-plate { fill: #aeb6c6; stroke: #2c2f3a; stroke-width: 0.6; } .dev-plate-side { fill: #5a6170; stroke: #2c2f3a; stroke-width: 0.6; } .dev-grid circle { fill: #2c2f3a; }

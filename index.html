@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/style.css?v=41">
+  <link rel="stylesheet" href="static/style.css?v=42">
 </head>
 <body>
 
@@ -197,8 +197,8 @@
       <div class="model-eyebrow"><span class="model-eyebrow-n">1</span>The problem</div>
       <h3>Chronic recordings change from day to day, in two different ways</h3>
       <p class="model-part-lead">Electrodes pick up whichever neurons sit nearby, and that changes between days. <em>How</em> it changes depends on the recording. Click a setting to see how the encoder adapts.</p>
-      <div class="model-lanes" id="problem-anim">
-        <button type="button" class="model-scn model-lane is-active" data-mode="neuron" aria-pressed="true" aria-label="Spike-sorted Neuropixels recording: a depth-versus-time plot of detected spikes scrolling across days, where some units are lost between days and new ones appear.">
+      <div class="model-lanes" id="problem-anim" data-src="static/problem_data.json?v=1">
+        <button type="button" class="model-scn model-lane is-active" data-mode="neuron" aria-pressed="true" aria-label="Real spikes from a chronically implanted Neuropixels probe in a mouse, plotted by depth over 3 seconds on each of 8 consecutive days. Units are coloured kept, lost or new between days.">
           <div class="model-lane-plot"><svg class="model-lane-dev" viewBox="0 0 40 96" aria-hidden="true">
             <defs><linearGradient id="dev-shank" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eef1f7"/><stop offset="0.5" stop-color="#aeb6c6"/><stop offset="1" stop-color="#4e5563"/></linearGradient></defs>
             <rect class="dev-base" x="9" y="2" width="22" height="13" rx="2"/>
@@ -210,16 +210,9 @@
           </svg><canvas class="model-lane-canvas" data-lane="neuron" aria-hidden="true"></canvas></div>
           <div class="model-scn-txt"><b>Spike-sorted units &middot; Neuropixels</b><span>Units come and go between days: <span class="sc-legend"><i class="sc-dot sc-k"></i>kept <i class="sc-dot sc-l"></i>lost <i class="sc-dot sc-n"></i>new</span></span><span class="model-scn-link">Neuron signatures</span></div>
         </button>
-        <button type="button" class="model-scn model-lane" data-mode="film" aria-pressed="false" aria-label="Unsorted Utah-array recording: a channel-versus-time plot of detected spikes scrolling across days, where the same channels persist but the activity drifts up and down the array, with the motion estimate drawn as a line.">
-          <div class="model-lane-plot"><svg class="model-lane-dev" viewBox="0 0 40 96" aria-hidden="true">
-            <path class="dev-wire" d="M20 6 C 20 16, 27 20, 27 30"/>
-            <path class="dev-plate-side" d="M6 36 L34 36 L34 41 L6 41 Z"/>
-            <path class="dev-plate" d="M6 36 L14 28 L40 28 L34 36 Z"/>
-            <g class="dev-grid"><circle cx="16.5" cy="31" r="0.7"/><circle cx="20.5" cy="31" r="0.7"/><circle cx="24.5" cy="31" r="0.7"/><circle cx="28.5" cy="31" r="0.7"/><circle cx="32.5" cy="31" r="0.7"/><circle cx="36" cy="31" r="0.7"/><circle cx="14.5" cy="33.5" r="0.7"/><circle cx="18.5" cy="33.5" r="0.7"/><circle cx="22.5" cy="33.5" r="0.7"/><circle cx="26.5" cy="33.5" r="0.7"/><circle cx="30.5" cy="33.5" r="0.7"/><circle cx="34" cy="33.5" r="0.7"/></g>
-            <g class="dev-needles"><path d="M8 41 L9.2 41 L8.6 62 Z"/><path d="M11.8 41 L13 41 L12.4 62 Z"/><path d="M15.6 41 L16.8 41 L16.2 62 Z"/><path d="M19.4 41 L20.6 41 L20 62 Z"/><path d="M23.2 41 L24.4 41 L23.8 62 Z"/><path d="M27 41 L28.2 41 L27.6 62 Z"/><path d="M30.8 41 L32 41 L31.4 62 Z"/></g>
-            <g class="dev-needles-lit"><path d="M15.6 41 L16.8 41 L16.2 62 Z"/><path d="M19.4 41 L20.6 41 L20 62 Z"/></g>
-          </svg><canvas class="model-lane-canvas" data-lane="film" aria-hidden="true"></canvas></div>
-          <div class="model-scn-txt"><b>Unsorted channels &middot; Utah array</b><span>The channels stay, their activity drifts: <span class="sc-legend"><i class="sc-line"></i>motion estimate</span></span><span class="model-scn-link">Per-day FiLM</span></div>
+        <button type="button" class="model-scn model-lane" data-mode="film" aria-pressed="false" aria-label="Real threshold crossings from a Utah array in a monkey, 96 channels over 3 seconds on each of 8 sessions spanning 37 days, with a strip showing each channel's mean rate that session.">
+          <div class="model-lane-plot"><img class="model-lane-dev model-lane-dev-img" src="static/utah_array.png" alt="" width="360" height="237"><canvas class="model-lane-canvas" data-lane="film" aria-hidden="true"></canvas></div>
+          <div class="model-scn-txt"><b>Unsorted channels &middot; Utah array</b><span>Same channels, shifting activity: <span class="sc-legend"><i class="sc-strip"></i>rate per channel</span></span><span class="model-scn-link">Per-day FiLM</span></div>
         </button>
       </div>
     </div>
@@ -511,6 +504,6 @@
 <script src="static/leaderboard.js?v=23" defer></script>
 <script src="static/falcon_task.js?v=18" defer></script>
 <script src="static/model_diagram.js?v=8" defer></script>
-<script src="static/problem_anim.js?v=2" defer></script>
+<script src="static/problem_anim.js?v=5" defer></script>
 </body>
 </html>
