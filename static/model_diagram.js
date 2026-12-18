@@ -95,22 +95,38 @@
     rect.parentNode.insertBefore(g, rect.nextSibling);
   }
   function fillTicks(g) {
-    // short spike-time ticks to the right of each unit in the "neurons change" scenario
-    var x = +g.getAttribute("data-x"), rows = g.getAttribute("data-rows").split(",").map(Number), r = rng(+g.getAttribute("data-seed") || 1);
-    rows.forEach(function (y) { var rate = 0.12 + r() * 0.2; for (var px = x; px < x + 40; px += 1.3) if (r() < rate) g.appendChild(el("rect", { x: px.toFixed(1), y: (y - 3).toFixed(1), width: 0.9, height: 6, opacity: (0.45 + r() * 0.55).toFixed(2) })); });
+    // spike ticks picked up from the neurons closest to the shank
+    var x = +g.getAttribute("data-x"), w = +g.getAttribute("data-w") || 30, rows = g.getAttribute("data-rows").split(",").map(Number), r = rng(+g.getAttribute("data-seed") || 1);
+    rows.forEach(function (y) { var rate = 0.14 + r() * 0.2; for (var px = x; px < x + w; px += 1.3) if (r() < rate) g.appendChild(el("rect", { x: px.toFixed(1), y: (y - 2.5).toFixed(1), width: 0.9, height: 5, opacity: (0.45 + r() * 0.55).toFixed(2) })); });
   }
-  function fillDrift(g) {
-    // the same electrode grid every day: identical layout, statistics scaled/shifted per day
-    var x = +g.getAttribute("data-x"), y = +g.getAttribute("data-y"), n = +g.getAttribute("data-n"), c = +g.getAttribute("data-c");
-    var r = rng(+g.getAttribute("data-seed") || 1), gain = +g.getAttribute("data-gain"), shift = +g.getAttribute("data-shift");
-    for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) {
-      var base = r(), v = Math.max(0, Math.min(1, (base - 0.5) * gain + 0.5 + shift));
-      var col = v < 0.5 ? mix([16, 19, 34], [59, 74, 128], v * 2) : mix([59, 74, 128], [180, 198, 255], (v - 0.5) * 2);
-      g.appendChild(el("rect", { x: (x + j * c + 0.7).toFixed(2), y: (y + i * c + 0.7).toFixed(2), width: (c - 1.4).toFixed(2), height: (c - 1.4).toFixed(2), rx: 1, fill: col }));
+  function fillRows(g) {
+    // one raster row per unit; the row's colour says whether the unit is kept, lost (gone by the next day) or new
+    var x = +g.getAttribute("data-x"), w = +g.getAttribute("data-w"), y = +g.getAttribute("data-y"), rh = +g.getAttribute("data-rowh");
+    var states = g.getAttribute("data-states").split(","), r = rng(+g.getAttribute("data-seed") || 1);
+    states.forEach(function (st, i) {
+      var cls = st === "l" ? "sc-l" : st === "n" ? "sc-n" : "sc-k", rate = 0.1 + r() * 0.2, yy = y + i * rh + rh * 0.2;
+      for (var px = x; px < x + w; px += 1.2) if (r() < rate) g.appendChild(el("rect", { "class": cls, x: px.toFixed(1), y: yy.toFixed(1), width: 0.9, height: (rh * 0.6).toFixed(1), opacity: (0.55 + r() * 0.45).toFixed(2) }));
+    });
+  }
+  function fillDredge(g) {
+    // channels x time: a few active bands whose depth wanders up and down over time (the DREDge picture of drift)
+    var x = +g.getAttribute("data-x"), y = +g.getAttribute("data-y"), cols = +g.getAttribute("data-cols"), rows = +g.getAttribute("data-rows");
+    var cw = +g.getAttribute("data-cw"), ch = +g.getAttribute("data-ch"), r = rng(+g.getAttribute("data-seed") || 1);
+    var bands = [[0.22, 1.0], [0.5, 0.75], [0.78, 0.9]];
+    for (var t = 0; t < cols; t++) {
+      var u = t / (cols - 1), drift = 2.1 * Math.sin(u * Math.PI * 2.2) + 1.6 * u;      // rows of up/down motion plus a slow trend
+      for (var i = 0; i < rows; i++) {
+        var v = 0.04 + 0.08 * r();
+        bands.forEach(function (b) { var d = i - (b[0] * (rows - 1) + drift); v += b[1] * Math.exp(-d * d / 1.1); });
+        v = Math.min(1, v + (r() - 0.5) * 0.12);
+        var col = v < 0.5 ? mix([7, 8, 11], [59, 74, 128], v * 2) : mix([59, 74, 128], [196, 210, 255], (v - 0.5) * 2);
+        g.appendChild(el("rect", { x: (x + t * cw).toFixed(2), y: (y + i * ch).toFixed(2), width: (cw + 0.05).toFixed(2), height: (ch + 0.05).toFixed(2), fill: col }));
+      }
     }
   }
   Array.prototype.forEach.call(fig.parentNode.querySelectorAll(".model-scn-svg g.sc-ticks"), fillTicks);
-  Array.prototype.forEach.call(fig.parentNode.querySelectorAll(".model-scn-svg g.sc-drift"), fillDrift);
+  Array.prototype.forEach.call(fig.parentNode.querySelectorAll(".model-scn-svg g.sc-rows"), fillRows);
+  Array.prototype.forEach.call(fig.parentNode.querySelectorAll(".model-scn-svg g.sc-dredge"), fillDredge);
   Array.prototype.forEach.call(svg.querySelectorAll("rect.mp-raster"), fillRaster);
   Array.prototype.forEach.call(svg.querySelectorAll("g.mp-pc"), fillCoupling);
   Array.prototype.forEach.call(svg.querySelectorAll("g.mp-col"), fillColumn);
