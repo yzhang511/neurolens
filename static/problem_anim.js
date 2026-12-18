@@ -13,8 +13,8 @@
 
   var SPEED = 0.16;                       // days per second
   var DAYW = 84, GAP = 12, PITCH = DAYW + GAP;
-  var PADL = 16, TOP = 17, BOT = 12;      // plot margins (css px); PADL leaves room for the y-axis label
-  var ROWS = 9;                           // depth / channel bands
+  var PADL = 16, TOP = 15, BOT = 11;      // plot margins (css px); PADL leaves room for the y-axis label
+  var ROWS = 7;                           // depth / channel bands
   var KEPT = "230,233,240", LOST = "232,112,122", NEW = "126,216,164", DRIFT_LO = [98, 118, 170], DRIFT_HI = [236, 241, 255];
 
   function hash(a, b, c) {
@@ -54,7 +54,7 @@
     ctx.font = "600 8px " + getComputedStyle(L.cv).fontFamily;
     ctx.fillStyle = "#7d818f";
     ctx.save(); ctx.translate(7, TOP + plotH / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText(film ? "channel" : "depth", 0, 0); ctx.restore();
+    ctx.fillText(film ? "channels" : "neurons", 0, 0); ctx.restore();
     ctx.textAlign = "right"; ctx.textBaseline = "alphabetic"; ctx.fillText("time \u2192", W - 6, H - 3);
 
     ctx.save(); ctx.beginPath(); ctx.rect(PADL, 0, W - PADL, H); ctx.clip();
@@ -70,7 +70,7 @@
       ctx.fillStyle = "rgba(255,255,255,0.035)";
       ctx.fillRect(sx, TOP - 2, DAYW, plotH + 4);
       ctx.fillStyle = "#c7cad4"; ctx.font = "600 8.5px " + getComputedStyle(L.cv).fontFamily; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
-      ctx.fillText("Day " + (d + 1), sx + DAYW / 2, 10.5);
+      ctx.fillText("Day " + (d + 1), sx + DAYW / 2, 9.5);
       // spikes
       for (var r = 0; r < ROWS; r++) {
         var st = film ? "k" : status(r, d);
