@@ -11,7 +11,8 @@ page redeploys in about a minute. `.nojekyll` keeps Pages from running Jekyll on
 - `static/style.css` — all styles.
 - `static/model_diagram.js` — the interactive "How NeuroLens works" diagram (inline SVG in
   `index.html`, redrawn from the paper's Figure 1; the script fills the procedural insets and
-  drives the click-to-highlight component descriptions). A small three-tile strip above the diagram (a probe recording neurons, after SPINT Fig. 1B;
+  drives the click-to-highlight component descriptions). The section is two labelled parts, "1 · The problem" (a small three-tile strip) and
+  "2 · The model" (the diagram). The strip (a probe recording neurons, after SPINT Fig. 1B;
   then spike-sorted units kept/lost/new across days, after the explainer video; or unsorted
   channels whose activity bands drift up and down the array, after DREDge) and two clickable option chips in panel B's header
   ("Neurons" / "Channels · FiLM") flip panels B/C between the two adaptation mechanisms: neuron signatures + cross-attention

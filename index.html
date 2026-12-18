@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/style.css?v=38">
+  <link rel="stylesheet" href="static/style.css?v=39">
 </head>
 <body>
 
@@ -193,66 +193,79 @@
 
   <section id="model">
     <h2>How NeuroLens works</h2>
-    <p class="model-intro">NeuroLens learns neural representations by predicting <em>future latents</em>, not future spikes: a day-adaptive encoder maps each day's population into a shared latent space, and a predictor shared across days forecasts the next latent. Click a component, or step through the pills. Panel&nbsp;B has two options for how calibration data adapts the model to a new day.</p>
-    <div class="model-problem">
-      <h3>Two adaptation mechanisms, tailored to two sources of nonstationarity in chronic recordings</h3>
+    <div class="model-part model-part-problem">
+      <div class="model-eyebrow"><span class="model-eyebrow-n">1</span>The problem</div>
+      <h3>Chronic recordings change from day to day, in two different ways</h3>
+      <p class="model-part-lead">Electrodes record whichever neurons sit nearby. Across days that changes, and <em>how</em> it changes depends on the recording.</p>
       <div class="model-scn-grid">
         <div class="model-scn model-scn-lead">
-          <svg class="model-scn-svg" viewBox="0 0 220 96" aria-hidden="true">
-            <defs><linearGradient id="sc-shank" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c3c9d6"/><stop offset="0.55" stop-color="#8d94a5"/><stop offset="1" stop-color="#5e6473"/></linearGradient></defs>
-            <!-- neurons around an electrode shank (after SPINT Fig. 1B) -->
+          <svg class="model-scn-svg" viewBox="0 0 220 100" aria-hidden="true">
+            <defs>
+              <radialGradient id="sc-soma" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#d9d0ff"/><stop offset="0.5" stop-color="#a08ff0"/><stop offset="1" stop-color="#6f5fc4"/></radialGradient>
+              <radialGradient id="sc-soma-near" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#d4c8ff"/><stop offset="1" stop-color="#9a86ee"/></radialGradient>
+              <linearGradient id="sc-shank" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eef1f7"/><stop offset="0.45" stop-color="#aeb6c6"/><stop offset="1" stop-color="#4e5563"/></linearGradient>
+              <radialGradient id="sc-vignette" cx="0.5" cy="0.5" r="0.7"><stop offset="0" stop-color="#171a26"/><stop offset="1" stop-color="#0d0e12" stop-opacity="0"/></radialGradient>
+              <filter id="sc-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <rect x="0" y="0" width="220" height="100" fill="url(#sc-vignette)"/>
             <g class="sc-neuron">
-              <g transform="translate(42,26)"><path d="M-9 -7 L-3 -2 M8 -9 L3 -3 M-8 8 L-3 3 M9 7 L4 3"/><circle r="5"/></g>
-              <g transform="translate(66,62)"><path d="M-9 -6 L-3 -2 M7 -9 L3 -3 M-7 9 L-3 3 M10 5 L4 2"/><circle r="5"/></g>
-              <g transform="translate(156,24)"><path d="M-9 -6 L-3 -2 M8 -8 L3 -3 M-8 8 L-3 3 M9 7 L4 3"/><circle r="5"/></g>
-              <g transform="translate(176,60)"><path d="M-9 -7 L-3 -2 M8 -9 L3 -3 M-8 8 L-3 3 M9 7 L4 3"/><circle r="5"/></g>
-              <g transform="translate(140,80)"><path d="M-9 -6 L-3 -2 M8 -8 L3 -3 M9 6 L4 2"/><circle r="5"/></g>
+              <g transform="translate(40,26)"><path d="M-6 -4 C -11 -9, -14 -8, -18 -12 M-11 -9 L-15 -5 M5 -5 C 9 -10, 13 -9, 17 -14 M9 -10 L13 -8 M-5 5 C -9 10, -13 10, -16 15 M6 4 C 12 7, 18 6, 24 9"/><circle r="5.5"/></g>
+              <g transform="translate(62,66)"><path d="M-6 -4 C -11 -9, -14 -8, -18 -12 M5 -5 C 9 -10, 13 -9, 17 -14 M9 -10 L13 -8 M-5 5 C -9 10, -13 10, -16 15 M-9 10 L-12 13 M6 4 C 12 7, 18 6, 24 9"/><circle r="5.5"/></g>
+              <g transform="translate(160,22)"><path d="M-6 -4 C -11 -9, -14 -8, -18 -12 M-11 -9 L-15 -5 M5 -5 C 9 -10, 13 -9, 17 -14 M-5 5 C -9 10, -13 10, -16 15 M6 4 C 12 7, 18 6, 24 9 M18 6 L21 3"/><circle r="5.5"/></g>
+              <g transform="translate(182,60)"><path d="M-6 -4 C -11 -9, -14 -8, -18 -12 M5 -5 C 9 -10, 13 -9, 17 -14 M9 -10 L13 -8 M-5 5 C -9 10, -13 10, -16 15 M6 4 C 12 7, 18 6, 24 9"/><circle r="5.5"/></g>
+              <g transform="translate(142,84)"><path d="M-6 -4 C -11 -9, -14 -8, -18 -12 M5 -5 C 9 -10, 13 -9, 17 -14 M9 -10 L13 -8 M6 4 C 12 7, 18 6, 24 9"/><circle r="5.5"/></g>
+              <g transform="translate(26,82)"><path d="M-6 -4 C -11 -9, -14 -8, -18 -12 M5 -5 C 9 -10, 13 -9, 17 -14 M6 4 C 12 7, 18 6, 24 9 M18 6 L21 3"/><circle r="5.5"/></g>
             </g>
-            <g class="sc-neuron sc-neuron-near">
-              <g transform="translate(92,38)"><path d="M-9 -7 L-3 -2 M8 -9 L3 -3 M-8 8 L-3 3 M9 7 L4 3"/><circle r="5"/></g>
-              <g transform="translate(132,54)"><path d="M-9 -6 L-3 -2 M8 -8 L3 -3 M-8 8 L-3 3 M9 7 L4 3"/><circle r="5"/></g>
+            <g class="sc-neuron sc-neuron-near" filter="url(#sc-glow)">
+              <g transform="translate(90,40)"><path d="M-6 -4 C -11 -9, -14 -8, -18 -12 M-11 -9 L-15 -5 M5 -5 C 9 -10, 13 -9, 17 -14 M-5 5 C -9 10, -13 10, -16 15 M6 4 C 12 7, 18 6, 24 9"/><circle r="5.5"/></g>
+              <g transform="translate(134,56)"><path d="M-6 -4 C -11 -9, -14 -8, -18 -12 M5 -5 C 9 -10, 13 -9, 17 -14 M9 -10 L13 -8 M-5 5 C -9 10, -13 10, -16 15 M6 4 C 12 7, 18 6, 24 9"/><circle r="5.5"/></g>
             </g>
-            <!-- shank -->
-            <path class="sc-shank" d="M104 4 H122 L118 60 L113 80 L108 60 Z"/>
-            <g class="sc-sites"><rect x="111.5" y="12" width="3" height="3"/><rect x="111.5" y="20" width="3" height="3"/><rect x="111.5" y="28" width="3" height="3"/><rect x="111.5" y="36" width="3" height="3"/><rect x="111.5" y="44" width="3" height="3"/><rect x="111.5" y="52" width="3" height="3"/></g>
-            <!-- what the near neurons contribute: short spike ticks beside the shank -->
-            <g class="sc-ticks" data-seed="91" data-x="128" data-w="26" data-rows="20,28,36,44"></g>
-            <g class="sc-ticks" data-seed="92" data-x="76" data-w="24" data-rows="12,20,28"></g>
+            <path class="sc-shank" d="M104 2 H122 L118.5 62 L113 86 L107.5 62 Z"/>
+            <g class="sc-sites"><rect x="111.3" y="10" width="3.4" height="3.4" rx="0.6"/><rect x="111.3" y="18" width="3.4" height="3.4" rx="0.6"/><rect x="111.3" y="26" width="3.4" height="3.4" rx="0.6"/><rect x="111.3" y="34" width="3.4" height="3.4" rx="0.6"/><rect x="111.3" y="42" width="3.4" height="3.4" rx="0.6"/><rect x="111.3" y="50" width="3.4" height="3.4" rx="0.6"/><rect x="111.3" y="58" width="3.4" height="3.4" rx="0.6"/></g>
+            <g class="sc-sites-lit" filter="url(#sc-glow)"><rect x="111.3" y="34" width="3.4" height="3.4" rx="0.6"/><rect x="111.3" y="42" width="3.4" height="3.4" rx="0.6"/><rect x="111.3" y="50" width="3.4" height="3.4" rx="0.6"/></g>
+            <g class="sc-pickup"><path d="M96 41 C 102 40, 106 38, 111 36"/><path d="M128 55 C 124 54, 119 53, 115 52"/></g>
+            <g class="sc-ticks" data-seed="91" data-x="132" data-w="30" data-rows="36,44"></g>
+            <g class="sc-ticks" data-seed="92" data-x="72" data-w="28" data-rows="12,20,28"></g>
           </svg>
-          <div class="model-scn-txt"><b>Electrodes record nearby neurons</b><span>What they pick up changes across days, in two different ways.</span></div>
+          <div class="model-scn-txt"><b>Electrodes record nearby neurons</b><span>Spiking from the cells within reach of each site.</span></div>
         </div>
         <button type="button" class="model-scn is-active" data-mode="neuron" aria-pressed="true">
-          <svg class="model-scn-svg" viewBox="0 0 220 96" aria-hidden="true">
-            <text class="sc-day" x="56" y="11" text-anchor="middle">Day 1</text>
+          <svg class="model-scn-svg" viewBox="0 0 220 100" aria-hidden="true">
+            <defs><linearGradient id="sc-rasterbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#11131b"/><stop offset="1" stop-color="#07080b"/></linearGradient></defs>
+            <text class="sc-day" x="58" y="11" text-anchor="middle">Day 1</text>
             <text class="sc-day" x="164" y="11" text-anchor="middle">Day 30</text>
-            <rect class="sc-raster" x="14" y="16" width="84" height="66" rx="2"/>
-            <rect class="sc-raster" x="122" y="16" width="84" height="66" rx="2"/>
-            <g class="sc-rows" data-seed="101" data-x="16" data-w="80" data-y="18" data-rowh="11" data-states="k,k,l,k,l,k"></g>
-            <g class="sc-rows" data-seed="102" data-x="124" data-w="80" data-y="18" data-rowh="11" data-states="k,k,k,k,n,n"></g>
-            <path class="sc-arrow" d="M103 49 H116"/>
-            <g class="sc-legend" transform="translate(14,93)">
-              <rect class="sc-k" x="0" y="-5" width="8" height="3"/><text x="11" y="0">kept</text>
-              <rect class="sc-l" x="36" y="-5" width="8" height="3"/><text x="47" y="0">lost</text>
-              <rect class="sc-n" x="68" y="-5" width="8" height="3"/><text x="79" y="0">new</text>
+            <rect class="sc-raster" x="18" y="16" width="80" height="68" rx="3"/>
+            <rect class="sc-raster" x="124" y="16" width="80" height="68" rx="3"/>
+            <g class="sc-rows" data-seed="101" data-x="20" data-w="76" data-y="18" data-rowh="11.3" data-mark="13" data-states="k,k,l,k,l,k"></g>
+            <g class="sc-rows" data-seed="102" data-x="126" data-w="76" data-y="18" data-rowh="11.3" data-mark="119" data-states="k,k,k,k,n,n"></g>
+            <path class="sc-arrow" d="M103 50 H118"/>
+            <g class="sc-legend" transform="translate(18,95)">
+              <circle class="sc-k" cx="2" cy="-2.6" r="2.2"/><text x="8" y="0">kept</text>
+              <circle class="sc-l" cx="36" cy="-2.6" r="2.2"/><text x="42" y="0">lost</text>
+              <circle class="sc-n" cx="68" cy="-2.6" r="2.2"/><text x="74" y="0">new</text>
             </g>
           </svg>
-          <div class="model-scn-txt"><b>Spike-sorted units (Neuropixels)</b><span>Unit identities change: some are lost, new ones appear.</span><span class="model-scn-link">Neuron signatures</span></div>
+          <div class="model-scn-txt"><b>Spike-sorted units (Neuropixels)</b><span>Unit identities change: some are lost, new ones appear.</span><span class="model-scn-link">Tackled with neuron signatures</span></div>
         </button>
         <button type="button" class="model-scn" data-mode="film" aria-pressed="false">
-          <svg class="model-scn-svg" viewBox="0 0 220 96" aria-hidden="true">
-            <text class="sc-day" x="14" y="11">Day 1</text>
-            <text class="sc-day" x="190" y="11" text-anchor="end">Day 30</text>
-            <!-- channel x time activity whose bands wander up and down the array (after DREDge) -->
-            <g class="sc-dredge" data-x="14" data-y="16" data-cols="44" data-rows="17" data-cw="4" data-ch="4" data-seed="111"></g>
-            <rect class="sc-raster sc-raster-frame" x="14" y="16" width="176" height="68" rx="2"/>
-            <text class="sc-axis-lbl" x="8" y="50" text-anchor="middle" transform="rotate(-90 8 50)">channels</text>
-            <path class="sc-updown" d="M204 30 V70"/><path class="sc-updown-head" d="M200 35 L204 29 L208 35 M200 65 L204 71 L208 65"/>
-            <text class="sc-axis-lbl" x="102" y="93" text-anchor="middle">time</text>
+          <svg class="model-scn-svg" viewBox="0 0 220 100" aria-hidden="true">
+            <text class="sc-day" x="18" y="11">Day 1</text>
+            <text class="sc-day" x="192" y="11" text-anchor="end">Day 30</text>
+            <g class="sc-dredge" data-x="18" data-y="16" data-cols="58" data-rows="23" data-cw="3" data-ch="3" data-seed="111"></g>
+            <rect class="sc-raster sc-raster-frame" x="18" y="16" width="174" height="69" rx="3"/>
+            <text class="sc-axis-lbl" x="10" y="50" text-anchor="middle" transform="rotate(-90 10 50)">channels</text>
+            <text class="sc-axis-lbl" x="105" y="95" text-anchor="middle">time</text>
+            <path class="sc-updown" d="M206 30 V72"/><path class="sc-updown-head" d="M202.5 34.5 L206 29 L209.5 34.5 M202.5 67.5 L206 73 L209.5 67.5"/>
           </svg>
-          <div class="model-scn-txt"><b>Unsorted channels (Utah arrays)</b><span>The same channels persist, but their activity drifts up and down the array.</span><span class="model-scn-link">Per-day FiLM</span></div>
+          <div class="model-scn-txt"><b>Unsorted channels (Utah arrays)</b><span>The same channels persist, but their activity drifts up and down the array.</span><span class="model-scn-link">Tackled with per-day FiLM</span></div>
         </button>
       </div>
     </div>
+
+    <div class="model-part model-part-model">
+      <div class="model-eyebrow"><span class="model-eyebrow-n">2</span>The model</div>
+      <h3>One latent space shared across days, with a day-adaptive encoder for each case</h3>
+      <p class="model-part-lead">NeuroLens predicts <em>future latents</em> rather than future spikes. Click a component or step through the pills; the two options in panel&nbsp;B match the two cases above.</p>
     <figure class="model-figure" id="model-figure" aria-label="Interactive diagram of the NeuroLens architecture: (A) model overview, (B) calibration, (C) the day-adaptive encoder.">
       <div class="model-scroll-hint">Swipe sideways to see the whole diagram</div>
       <div class="model-scroll">
@@ -511,6 +524,7 @@
       </div>
       <figcaption>Redrawn from Figure&nbsp;1 of the paper. The two options in panel&nbsp;B switch between neuron signatures with a cross-attention encoder (spike-sorted units) and per-day FiLM with an MLP encoder (multi-unit channels).</figcaption>
     </figure>
+    </div>
   </section>
 
   <section id="bibtex">
@@ -534,6 +548,6 @@
 
 <script src="static/leaderboard.js?v=23" defer></script>
 <script src="static/falcon_task.js?v=18" defer></script>
-<script src="static/model_diagram.js?v=6" defer></script>
+<script src="static/model_diagram.js?v=7" defer></script>
 </body>
 </html>

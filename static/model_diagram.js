@@ -11,6 +11,7 @@
   var stepsEl = fig.querySelector(".model-steps");
   var card = fig.querySelector(".model-card");
   if (!svg || !stepsEl || !card) return;
+  var sec = document.getElementById("model") || fig.parentNode;    // the problem tiles live in a sibling block, not in the figure
   var NS = "http://www.w3.org/2000/svg";
 
   /* ---------- component descriptions (order = reading order of the pipeline) ---------- */
@@ -103,30 +104,37 @@
     // one raster row per unit; the row's colour says whether the unit is kept, lost (gone by the next day) or new
     var x = +g.getAttribute("data-x"), w = +g.getAttribute("data-w"), y = +g.getAttribute("data-y"), rh = +g.getAttribute("data-rowh");
     var states = g.getAttribute("data-states").split(","), r = rng(+g.getAttribute("data-seed") || 1);
+    var mark = g.getAttribute("data-mark");
     states.forEach(function (st, i) {
       var cls = st === "l" ? "sc-l" : st === "n" ? "sc-n" : "sc-k", rate = 0.1 + r() * 0.2, yy = y + i * rh + rh * 0.2;
-      for (var px = x; px < x + w; px += 1.2) if (r() < rate) g.appendChild(el("rect", { "class": cls, x: px.toFixed(1), y: yy.toFixed(1), width: 0.9, height: (rh * 0.6).toFixed(1), opacity: (0.55 + r() * 0.45).toFixed(2) }));
+      if (mark !== null) g.appendChild(el("circle", { "class": cls, cx: mark, cy: (y + i * rh + rh / 2).toFixed(1), r: 1.7 }));
+      for (var px = x; px < x + w; px += 1.2) if (r() < rate) g.appendChild(el("rect", { "class": cls, x: px.toFixed(1), y: yy.toFixed(1), width: 0.9, height: (rh * 0.6).toFixed(1), rx: 0.3, opacity: (0.55 + r() * 0.45).toFixed(2) }));
     });
   }
   function fillDredge(g) {
     // channels x time: a few active bands whose depth wanders up and down over time (the DREDge picture of drift)
     var x = +g.getAttribute("data-x"), y = +g.getAttribute("data-y"), cols = +g.getAttribute("data-cols"), rows = +g.getAttribute("data-rows");
     var cw = +g.getAttribute("data-cw"), ch = +g.getAttribute("data-ch"), r = rng(+g.getAttribute("data-seed") || 1);
-    var bands = [[0.22, 1.0], [0.5, 0.75], [0.78, 0.9]];
+    var bands = [[0.2, 1.0], [0.47, 0.7], [0.76, 0.9]], traceD = "";
+    function driftAt(u) { return 2.6 * Math.sin(u * Math.PI * 2.2) + 2.2 * u; }        // rows of up/down motion plus a slow trend
     for (var t = 0; t < cols; t++) {
-      var u = t / (cols - 1), drift = 2.1 * Math.sin(u * Math.PI * 2.2) + 1.6 * u;      // rows of up/down motion plus a slow trend
+      var u = t / (cols - 1), drift = driftAt(u);
       for (var i = 0; i < rows; i++) {
-        var v = 0.04 + 0.08 * r();
-        bands.forEach(function (b) { var d = i - (b[0] * (rows - 1) + drift); v += b[1] * Math.exp(-d * d / 1.1); });
-        v = Math.min(1, v + (r() - 0.5) * 0.12);
-        var col = v < 0.5 ? mix([7, 8, 11], [59, 74, 128], v * 2) : mix([59, 74, 128], [196, 210, 255], (v - 0.5) * 2);
+        var v = 0.03 + 0.07 * r();
+        bands.forEach(function (b) { var d = i - (b[0] * (rows - 1) + drift); v += b[1] * Math.exp(-d * d / 1.6); });
+        v = Math.min(1, v + (r() - 0.5) * 0.1);
+        var col = v < 0.45 ? mix([7, 8, 11], [42, 53, 112], v / 0.45) : v < 0.8 ? mix([42, 53, 112], [124, 156, 255], (v - 0.45) / 0.35) : mix([124, 156, 255], [232, 238, 255], (v - 0.8) / 0.2);
         g.appendChild(el("rect", { x: (x + t * cw).toFixed(2), y: (y + i * ch).toFixed(2), width: (cw + 0.05).toFixed(2), height: (ch + 0.05).toFixed(2), fill: col }));
       }
+      // motion estimate, drawn along the middle band
+      var ty = y + (bands[1][0] * (rows - 1) + drift + 0.5) * ch, tx = x + (t + 0.5) * cw;
+      traceD += (t ? " L" : "M") + tx.toFixed(1) + " " + ty.toFixed(1);
     }
+    g.appendChild(el("path", { "class": "sc-motion", d: traceD }));
   }
-  Array.prototype.forEach.call(fig.parentNode.querySelectorAll(".model-scn-svg g.sc-ticks"), fillTicks);
-  Array.prototype.forEach.call(fig.parentNode.querySelectorAll(".model-scn-svg g.sc-rows"), fillRows);
-  Array.prototype.forEach.call(fig.parentNode.querySelectorAll(".model-scn-svg g.sc-dredge"), fillDredge);
+  Array.prototype.forEach.call(sec.querySelectorAll(".model-scn-svg g.sc-ticks"), fillTicks);
+  Array.prototype.forEach.call(sec.querySelectorAll(".model-scn-svg g.sc-rows"), fillRows);
+  Array.prototype.forEach.call(sec.querySelectorAll(".model-scn-svg g.sc-dredge"), fillDredge);
   Array.prototype.forEach.call(svg.querySelectorAll("rect.mp-raster"), fillRaster);
   Array.prototype.forEach.call(svg.querySelectorAll("g.mp-pc"), fillCoupling);
   Array.prototype.forEach.call(svg.querySelectorAll("g.mp-col"), fillColumn);
@@ -151,7 +159,7 @@
     Array.prototype.forEach.call(svg.querySelectorAll("g.mp-opt"), function (b) {
       var on = b.getAttribute("data-mode") === mode; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", on ? "true" : "false");
     });
-    Array.prototype.forEach.call(fig.parentNode.querySelectorAll(".model-scn"), function (b) {
+    Array.prototype.forEach.call(sec.querySelectorAll(".model-scn"), function (b) {
       var on = b.getAttribute("data-mode") === mode; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", on ? "true" : "false");
     });
     pills.forEach(function (b, k) { b.querySelector(".model-step-txt").textContent = txt(PARTS[k], "label"); });
@@ -159,7 +167,7 @@
     groups.forEach(function (g) { g.classList.remove("is-hover"); });
     if (current >= 0) select(current);
   }
-  Array.prototype.forEach.call(fig.parentNode.querySelectorAll(".model-scn"), function (b) {
+  Array.prototype.forEach.call(sec.querySelectorAll(".model-scn"), function (b) {
     b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); });
   });
   Array.prototype.forEach.call(svg.querySelectorAll("g.mp-opt"), function (b) {
