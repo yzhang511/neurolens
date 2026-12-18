@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/style.css?v=32">
+  <link rel="stylesheet" href="static/style.css?v=33">
 </head>
 <body>
 
@@ -191,6 +191,254 @@
     </div>
   </section>
 
+  <section id="model">
+    <h2>How NeuroLens works</h2>
+    <p class="model-intro">NeuroLens is a self-supervised model that learns task-relevant neural representations by predicting <em>future latent embeddings</em>, not future spikes. A day-adaptive encoder maps each day's changing population into a common latent space, and an autoregressive predictor shared across days extracts the temporally predictable structure. Click a component in the diagram, or step through the pills, to see what each part does. The layout follows Figure&nbsp;1 of the paper.</p>
+    <figure class="model-figure" id="model-figure" aria-label="Interactive diagram of the NeuroLens architecture: (A) model overview, (B) calibration-based neuron signatures, (C) the day-adaptive cross-attention encoder.">
+      <div class="model-scroll-hint">Swipe sideways to see the whole diagram</div>
+      <div class="model-scroll">
+      <svg class="model-svg" viewBox="0 0 760 346" role="group" aria-label="NeuroLens architecture diagram">
+        <defs>
+          <marker id="mp-ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0.6 L8 4 L0 7.4 Z" fill="#7d818f"/></marker>
+          <marker id="mp-ar-acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0.6 L8 4 L0 7.4 Z" fill="#7c9cff"/></marker>
+          <marker id="mp-ar-warm" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0.6 L8 4 L0 7.4 Z" fill="#f47230"/></marker>
+          <marker id="mp-ar-sage" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0.6 L8 4 L0 7.4 Z" fill="#a9cdb0"/></marker>
+          <linearGradient id="mp-acg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#101322"/><stop offset="0.38" stop-color="#1b2550"/><stop offset="0.5" stop-color="#7c9cff"/><stop offset="0.62" stop-color="#1b2550"/><stop offset="1" stop-color="#101322"/></linearGradient>
+          <clipPath id="mp-clip-frs"><rect x="104" y="152" width="60" height="30" rx="2"/></clipPath>
+        </defs>
+
+        <!-- ================= Panel A: model overview ================= -->
+        <text class="mp-panel" x="8" y="16">A</text><text class="mp-paneltitle" x="22" y="16">Model overview</text>
+
+        <!-- input spikes -->
+        <g class="mp" data-part="input" tabindex="0" role="button" aria-label="Neural activity: spike counts of the N_d neurons recorded on day d">
+          <text class="mp-title" x="30" y="34">Neural activity</text>
+          <text class="mp-var" x="25" y="50" text-anchor="end">x<tspan class="mp-sub" dy="2.5">1</tspan></text>
+          <text class="mp-var" x="25" y="65" text-anchor="end">x<tspan class="mp-sub" dy="2.5">2</tspan></text>
+          <text class="mp-var" x="25" y="80" text-anchor="end">x<tspan class="mp-sub" dy="2.5">3</tspan></text>
+          <text class="mp-var" x="25" y="113" text-anchor="end">x<tspan class="mp-sub" dy="2.5">t</tspan></text>
+          <text class="mp-dots" x="19" y="96">⋮</text>
+          <rect class="mp-raster" data-seed="11" x="30" y="41" width="84" height="12" rx="1.5"/>
+          <rect class="mp-raster" data-seed="12" x="30" y="56" width="84" height="12" rx="1.5"/>
+          <rect class="mp-raster" data-seed="13" x="30" y="71" width="84" height="12" rx="1.5"/>
+          <text class="mp-dots" x="70" y="96">⋮</text>
+          <rect class="mp-raster" data-seed="14" x="30" y="104" width="84" height="12" rx="1.5"/>
+          <text class="mp-muted" x="72" y="127" text-anchor="middle">N<tspan class="mp-sub" dy="2">d</tspan><tspan dy="-2"> neurons on day d</tspan></text>
+        </g>
+
+        <!-- encoder (overview box) -->
+        <g class="mp" data-part="encoder" tabindex="0" role="button" aria-label="Day-adaptive encoder">
+          <path class="mp-arrow" d="M118 78 H154"/>
+          <rect class="mp-box" x="156" y="60" width="104" height="38" rx="7"/>
+          <text class="mp-boxtxt" x="208" y="76" text-anchor="middle">Day-adaptive</text>
+          <text class="mp-boxtxt" x="208" y="89" text-anchor="middle">encoder</text>
+          <text class="mp-muted" x="208" y="112" text-anchor="middle">independently for each</text>
+          <text class="mp-muted" x="208" y="122" text-anchor="middle">time bin t of day d</text>
+        </g>
+
+        <!-- latent token column -->
+        <g class="mp" data-part="latents" tabindex="0" role="button" aria-label="Neural latent tokens: one latent z_t per time bin">
+          <path class="mp-arrow" d="M262 78 H292"/>
+          <text class="mp-title" x="296" y="34">Neural latent tokens</text>
+          <text class="mp-var" x="316" y="50" text-anchor="end">z<tspan class="mp-sub" dy="2.5">1</tspan></text>
+          <text class="mp-var" x="316" y="65" text-anchor="end">z<tspan class="mp-sub" dy="2.5">2</tspan></text>
+          <text class="mp-var" x="316" y="80" text-anchor="end">z<tspan class="mp-sub" dy="2.5">3</tspan></text>
+          <text class="mp-var" x="316" y="113" text-anchor="end">z<tspan class="mp-sub" dy="2.5">t</tspan></text>
+          <text class="mp-dots" x="321" y="96">⋮</text>
+          <rect class="mp-tok" x="320" y="42" width="10" height="10"/>
+          <rect class="mp-tok" x="320" y="57" width="10" height="10"/>
+          <rect class="mp-tok" x="320" y="72" width="10" height="10"/>
+          <rect class="mp-tok" x="320" y="105" width="10" height="10"/>
+        </g>
+
+        <!-- predictor: past context -> AR predictor -> predicted latent -->
+        <g class="mp" data-part="predictor" tabindex="0" role="button" aria-label="Shared autoregressive predictor">
+          <path class="mp-dash mp-dash-acc" d="M332 47 H348 V63 H370"/>
+          <path class="mp-dash mp-dash-acc" d="M332 62 H348"/>
+          <path class="mp-dash mp-dash-acc" d="M332 77 H348"/>
+          <text class="mp-title" x="403" y="46" text-anchor="middle">Past context</text>
+          <rect class="mp-tok" x="372" y="58" width="10" height="10"/>
+          <rect class="mp-tok" x="386" y="58" width="10" height="10"/>
+          <text class="mp-dots" x="401" y="67">…</text>
+          <rect class="mp-tok" x="414" y="58" width="10" height="10"/>
+          <text class="mp-var" x="377" y="81" text-anchor="middle">z<tspan class="mp-sub" dy="2.5">1</tspan></text>
+          <text class="mp-var" x="391" y="81" text-anchor="middle">z<tspan class="mp-sub" dy="2.5">2</tspan></text>
+          <text class="mp-var" x="420" y="81" text-anchor="middle">z<tspan class="mp-sub" dy="2.5">t−1</tspan></text>
+          <path class="mp-arrow" d="M426 63 H444"/>
+          <rect class="mp-box" x="446" y="44" width="104" height="38" rx="7"/>
+          <text class="mp-boxtxt" x="498" y="60" text-anchor="middle">Shared</text>
+          <text class="mp-boxtxt" x="498" y="73" text-anchor="middle">AR predictor <tspan class="mp-fn">f</tspan><tspan class="mp-sub" dy="2.5">pred</tspan></text>
+          <path class="mp-arrow" d="M552 63 H574"/>
+          <text class="mp-title" x="584" y="46" text-anchor="middle">Predicted</text>
+          <rect class="mp-tok mp-tok-pred" x="579" y="58" width="10" height="10"/>
+          <text class="mp-var" x="584" y="82" text-anchor="middle">ẑ<tspan class="mp-sub" dy="2.5">t</tspan></text>
+        </g>
+
+        <!-- target latent (belongs to latents) -->
+        <g class="mp" data-part="latents" tabindex="-1" aria-hidden="true">
+          <path class="mp-dash mp-dash-acc" d="M332 110 H576"/>
+          <rect class="mp-tok" x="579" y="105" width="10" height="10"/>
+          <text class="mp-muted" x="584" y="128" text-anchor="middle">target z<tspan class="mp-sub" dy="2">t</tspan></text>
+        </g>
+
+        <!-- losses -->
+        <g class="mp" data-part="losses" tabindex="0" role="button" aria-label="Training objectives: latent prediction loss and SIGReg regularizer">
+          <path class="mp-dash mp-dash-warm" d="M591 61 L614 50"/>
+          <path class="mp-dash mp-dash-warm" d="M591 108 L614 56"/>
+          <path class="mp-dash mp-dash-sage" d="M591 110 H614"/>
+          <rect class="mp-box mp-box-warm" x="616" y="36" width="94" height="26" rx="6"/>
+          <text class="mp-boxtxt" x="663" y="53" text-anchor="middle">MSE loss <tspan class="mp-fn">L</tspan><tspan class="mp-sub" dy="2.5">pred</tspan></text>
+          <rect class="mp-box mp-box-sage" x="616" y="97" width="94" height="26" rx="6"/>
+          <text class="mp-boxtxt" x="663" y="114" text-anchor="middle">SIGReg <tspan class="mp-fn">L</tspan><tspan class="mp-sub" dy="2.5">sigreg</tspan></text>
+          <path class="mp-dash" d="M710 49 L722 70"/>
+          <path class="mp-dash" d="M710 110 L722 89"/>
+          <rect class="mp-box" x="722" y="66" width="34" height="27" rx="6"/>
+          <text class="mp-boxtxt" x="739" y="77" text-anchor="middle">Total</text>
+          <text class="mp-boxtxt" x="739" y="88" text-anchor="middle">loss <tspan class="mp-fn">L</tspan></text>
+        </g>
+
+        <!-- ================= Panel B: calibration ================= -->
+        <rect class="mp-frame" x="4" y="140" width="366" height="202" rx="9"/>
+        <text class="mp-panel" x="12" y="156">B</text><rect class="mp-chip" x="24" y="146" width="56" height="14" rx="7"/><text class="mp-chiptxt" x="52" y="156" text-anchor="middle">Calibration</text>
+
+        <g class="mp" data-part="calib" tabindex="0" role="button" aria-label="Calibration trials and neuron signatures: firing-rate statistics, autocorrelogram, population coupling">
+          <text class="mp-title" x="18" y="184">K calibration trials</text>
+          <text class="mp-muted" x="18" y="194">from day d</text>
+          <rect class="mp-stack" x="30" y="204" width="54" height="54" rx="2"/>
+          <rect class="mp-stack" x="26" y="208" width="54" height="54" rx="2"/>
+          <rect class="mp-raster mp-raster-tall" data-seed="21" x="22" y="212" width="54" height="54" rx="2"/>
+          <text class="mp-muted" x="49" y="277" text-anchor="middle">T time bins</text>
+          <text class="mp-muted" x="15" y="239" text-anchor="middle" transform="rotate(-90 15 239)">N<tspan class="mp-sub" dy="2">d</tspan><tspan dy="-2"> neurons</tspan></text>
+          <path class="mp-arrow" d="M80 236 L100 170"/>
+          <path class="mp-arrow" d="M86 236 H100"/>
+          <path class="mp-arrow" d="M80 240 L100 290"/>
+          <!-- firing-rate statistics -->
+          <text class="mp-title" x="104" y="148">Firing-rate statistics</text>
+          <rect class="mp-inset" x="104" y="152" width="60" height="30" rx="2"/>
+          <g clip-path="url(#mp-clip-frs)" fill="none" stroke-width="1.3">
+            <path d="M104 181 C 112 181, 114 158, 120 158 S 128 181, 136 181" stroke="#7c9cff"/>
+            <path d="M112 181 C 122 181, 124 161, 131 161 S 140 181, 150 181" stroke="#a9cdb0"/>
+            <path d="M122 181 C 132 181, 134 165, 142 165 S 152 181, 164 181" stroke="#f47230"/>
+            <path d="M130 181 C 140 181, 143 170, 150 170 S 158 181, 164 181" stroke="#c9b7ff"/>
+          </g>
+          <text class="mp-muted" x="134" y="191" text-anchor="middle">5 statistics · s<tspan class="mp-sub" dy="2">FR</tspan></text>
+          <!-- autocorrelogram -->
+          <text class="mp-title" x="104" y="206">Autocorrelogram</text>
+          <rect class="mp-acg" x="104" y="210" width="60" height="30" rx="2"/>
+          <rect class="mp-acgrows" x="104" y="210" width="60" height="30" rx="2"/>
+          <text class="mp-muted" x="134" y="249" text-anchor="middle">20 lags · s<tspan class="mp-sub" dy="2">ACG</tspan></text>
+          <!-- population coupling -->
+          <text class="mp-title" x="104" y="264">Population coupling</text>
+          <g class="mp-pc" data-x="104" data-y="268" data-n="10" data-size="36" data-seed="31"></g>
+          <rect class="mp-inset-outline" x="104" y="268" width="36" height="36" rx="2"/>
+          <text class="mp-muted" x="146" y="286">16 lags</text>
+          <text class="mp-muted" x="146" y="296">s<tspan class="mp-sub" dy="2">PC</tspan></text>
+          <text class="mp-muted" x="122" y="313" text-anchor="middle">per neuron, per lag</text>
+        </g>
+
+        <g class="mp" data-part="identity" tabindex="0" role="button" aria-label="Identity network, brain-region embedding and fusion into a per-neuron embedding">
+          <path class="mp-arrow" d="M168 168 L196 220"/>
+          <path class="mp-arrow" d="M168 226 H196"/>
+          <path class="mp-arrow" d="M142 272 L196 232"/>
+          <rect class="mp-box" x="198" y="208" width="64" height="36" rx="7"/>
+          <text class="mp-boxtxt" x="230" y="223" text-anchor="middle">Identity</text>
+          <text class="mp-boxtxt" x="230" y="236" text-anchor="middle">network <tspan class="mp-fn">h</tspan><tspan class="mp-sub" dy="2.5">id</tspan></text>
+          <path class="mp-arrow" d="M264 226 H282"/>
+          <rect class="mp-tok mp-tok-rose" x="285" y="221" width="10" height="10"/>
+          <text class="mp-var" x="290" y="245" text-anchor="middle">e<tspan class="mp-sub" dy="2.5">n</tspan></text>
+          <!-- brain region embedding -->
+          <g class="mp-brain" transform="translate(246,160)">
+            <path d="M3 14 C 2 6, 10 1, 18 2 C 26 1, 34 5, 35 12 C 36 19, 30 24, 22 24 L 10 24 C 5 23, 3 19, 3 14 Z" fill="#15161c" stroke="#3a3d48" stroke-width="1"/>
+            <ellipse cx="13" cy="12" rx="6" ry="5" fill="#7c9cff" opacity="0.8"/>
+            <ellipse cx="23" cy="10" rx="6" ry="5" fill="#a9cdb0" opacity="0.8"/>
+            <ellipse cx="20" cy="17" rx="7" ry="4" fill="#f47230" opacity="0.75"/>
+          </g>
+          <rect class="mp-tok mp-tok-sagelight" x="285" y="168" width="10" height="10"/>
+          <text class="mp-title" x="300" y="172">Brain-region</text>
+          <text class="mp-title" x="300" y="182">embedding <tspan class="mp-fn">r</tspan><tspan class="mp-sub" dy="2.5">n</tspan></text>
+          <path class="mp-dash" d="M290 180 V218"/>
+          <text class="mp-muted" x="294" y="203">concat</text>
+          <path class="mp-arrow" d="M297 226 H334"/>
+          <text class="mp-muted" x="315" y="238" text-anchor="middle">fuse <tspan class="mp-fn">f</tspan><tspan class="mp-sub" dy="2">fuse</tspan></text>
+          <rect class="mp-tok mp-tok-sage" x="337" y="221" width="10" height="10"/>
+          <text class="mp-title" x="342" y="259" text-anchor="middle">Per-neuron</text>
+          <text class="mp-title" x="342" y="269" text-anchor="middle">embedding</text>
+        </g>
+
+        <!-- ================= Panel C: day-adaptive encoder ================= -->
+        <rect class="mp-frame" x="382" y="140" width="374" height="202" rx="9"/>
+        <text class="mp-panel" x="390" y="156">C</text><rect class="mp-chip" x="402" y="146" width="104" height="14" rx="7"/><text class="mp-chiptxt" x="454" y="156" text-anchor="middle">Day-adaptive encoder</text>
+
+        <g class="mp" data-part="input" tabindex="-1" aria-hidden="true">
+          <rect class="mp-raster mp-raster-col" data-seed="41" x="400" y="190" width="12" height="72" rx="1.5"/>
+          <text class="mp-var" x="406" y="276" text-anchor="middle">x<tspan class="mp-sub" dy="2.5">t</tspan></text>
+          <text class="mp-muted" x="393" y="226" text-anchor="middle" transform="rotate(-90 393 226)">N<tspan class="mp-sub" dy="2">d</tspan><tspan dy="-2"> neurons</tspan></text>
+        </g>
+
+        <g class="mp" data-part="encoder" tabindex="-1" aria-hidden="true">
+          <path class="mp-arrow" d="M414 226 H432"/>
+          <rect class="mp-box" x="434" y="208" width="56" height="36" rx="7"/>
+          <text class="mp-boxtxt" x="462" y="223" text-anchor="middle">Projector</text>
+          <text class="mp-boxtxt" x="462" y="236" text-anchor="middle"><tspan class="mp-fn">f</tspan><tspan class="mp-sub" dy="2.5">proj</tspan></text>
+          <path class="mp-arrow" d="M492 226 H504"/>
+          <!-- neuron tokens -->
+          <text class="mp-title" x="512" y="176" text-anchor="middle">N<tspan class="mp-sub" dy="2.5">d</tspan><tspan dy="-2.5"> neuron</tspan></text>
+          <text class="mp-title" x="512" y="186" text-anchor="middle">tokens <tspan class="mp-fn">u</tspan><tspan class="mp-sub" dy="2.5">t,n</tspan></text>
+          <g class="mp-col" data-x="507" data-y="192" data-n="6" data-step="12" data-fill="#a7b4dc"></g>
+          <text class="mp-plus" x="527" y="230" text-anchor="middle">+</text>
+          <g class="mp-col" data-x="533" data-y="192" data-n="6" data-step="12" data-fill="#a9cdb0"></g>
+          <text class="mp-dots" x="512" y="277" text-anchor="middle">⋮</text>
+          <text class="mp-dots" x="538" y="277" text-anchor="middle">⋮</text>
+          <path class="mp-arrow" d="M546 226 H560"/>
+          <g class="mp-col" data-x="563" data-y="192" data-n="6" data-step="12" data-fill="#f0b36a"></g>
+          <text class="mp-dots" x="568" y="277" text-anchor="middle">⋮</text>
+          <text class="mp-var" x="568" y="290" text-anchor="middle">ũ<tspan class="mp-sub" dy="2.5">t,n</tspan></text>
+          <path class="mp-dash" d="M568 294 V306"/>
+          <text class="mp-muted mp-italic" x="568" y="317" text-anchor="middle">key / value</text>
+          <path class="mp-arrow" d="M576 226 H598"/>
+          <rect class="mp-box" x="600" y="208" width="84" height="36" rx="7"/>
+          <text class="mp-boxtxt" x="642" y="223" text-anchor="middle">Cross-attention</text>
+          <text class="mp-boxtxt" x="642" y="236" text-anchor="middle">encoder</text>
+          <!-- queries -->
+          <path class="mp-arrow" d="M642 290 V248"/>
+          <rect class="mp-tok" x="623" y="292" width="10" height="10"/>
+          <rect class="mp-tok" x="637" y="292" width="10" height="10"/>
+          <rect class="mp-tok" x="651" y="292" width="10" height="10"/>
+          <text class="mp-title" x="642" y="316" text-anchor="middle"><tspan class="mp-fn">M</tspan> query tokens <tspan class="mp-fn">Q</tspan></text>
+          <text class="mp-muted" x="642" y="327" text-anchor="middle">learned, shared across days</text>
+        </g>
+
+        <g class="mp" data-part="latents" tabindex="-1" aria-hidden="true">
+          <path class="mp-arrow" d="M686 226 H700"/>
+          <text class="mp-title" x="724" y="176" text-anchor="middle">Neural latent</text>
+          <text class="mp-title" x="724" y="186" text-anchor="middle">tokens</text>
+          <rect class="mp-tok" x="703" y="209" width="10" height="10"/>
+          <rect class="mp-tok" x="703" y="221" width="10" height="10"/>
+          <rect class="mp-tok" x="703" y="233" width="10" height="10"/>
+          <text class="mp-var" x="708" y="258" text-anchor="middle"><tspan class="mp-fn">Z</tspan><tspan class="mp-sub" dy="2.5">t</tspan></text>
+          <path class="mp-arrow" d="M716 226 H732"/>
+          <text class="mp-muted" x="724" y="202" text-anchor="middle">project <tspan class="mp-fn">g</tspan></text>
+          <rect class="mp-tok" x="735" y="221" width="10" height="10"/>
+          <text class="mp-var" x="740" y="258" text-anchor="middle">z<tspan class="mp-sub" dy="2.5">t</tspan></text>
+        </g>
+      </svg>
+      </div>
+      <div class="model-steps" role="tablist" aria-label="Model components"></div>
+      <div class="model-card" aria-live="polite">
+        <div class="model-card-head">
+          <span class="model-card-num"></span>
+          <h3 class="model-card-title"></h3>
+          <div class="model-nav">
+            <button type="button" class="model-prev" aria-label="Previous component">‹</button>
+            <button type="button" class="model-next" aria-label="Next component">›</button>
+          </div>
+        </div>
+        <p class="model-card-body"></p>
+      </div>
+      <figcaption>Redrawn from Figure&nbsp;1 of the paper: (A) model overview, (B) calibration-based neuron signatures, (C) the day-adaptive cross-attention encoder. Hover or click a component, or use the pills, to highlight it and read what it does.</figcaption>
+    </figure>
+  </section>
+
   <section id="bibtex">
     <h2>BibTeX</h2>
 <pre><code>@inproceedings{lyu2027neurolens,
@@ -212,5 +460,6 @@
 
 <script src="static/leaderboard.js?v=23" defer></script>
 <script src="static/falcon_task.js?v=18" defer></script>
+<script src="static/model_diagram.js?v=1" defer></script>
 </body>
 </html>

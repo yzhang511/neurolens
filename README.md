@@ -9,6 +9,9 @@ page redeploys in about a minute. `.nojekyll` keeps Pages from running Jekyll on
 - `index.html` — the whole page (title, authors, links, abstract, explainer video, FALCON
   panel, leaderboard, BibTeX).
 - `static/style.css` — all styles.
+- `static/model_diagram.js` — the interactive "How NeuroLens works" diagram (inline SVG in
+  `index.html`, redrawn from the paper's Figure 1; the script fills the procedural insets and
+  drives the click-to-highlight component descriptions).
 - `static/falcon_task.js` — the animated FALCON finger-movement task panel. It loads
   `static/falcon_m2_clip.json` (a short real decoding clip) at runtime.
 - `static/leaderboard.js` — the FALCON M2 leaderboard. The numbers are typed in by hand from
