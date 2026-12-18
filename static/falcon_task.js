@@ -133,12 +133,12 @@
     }
   }
 
-  // past activity fades with age: fully opaque at the playhead (right edge), down to FADE_MIN at the left edge
-  var FADE_MIN = 0.12;
-  function fadeAt(x) { var u = x / W; return FADE_MIN + (1 - FADE_MIN) * u * u; }
+  // past activity keeps its full colour, then fades out over the leftmost FADE_FRAC of the window
+  var FADE_FRAC = 0.3;
+  function fadeAt(x) { var u = x / (W * FADE_FRAC); return u >= 1 ? 1 : u * u; }
   function fadeStroke(ctx, hex) {
     var g = ctx.createLinearGradient(0, 0, W, 0);
-    g.addColorStop(0, hex + "1f"); g.addColorStop(0.6, hex + "8c"); g.addColorStop(1, hex + "ff");
+    g.addColorStop(0, hex + "00"); g.addColorStop(FADE_FRAC * 0.5, hex + "40"); g.addColorStop(FADE_FRAC, hex + "ff"); g.addColorStop(1, hex + "ff");
     return g;
   }
   function draw(t) {
@@ -186,16 +186,6 @@
     [0, 0.5, 1].forEach(function (lvl) { tctx.beginPath(); tctx.moveTo(0, Math.round(yOf(lvl)) + 0.5); tctx.lineTo(W, Math.round(yOf(lvl)) + 0.5); tctx.stroke(); });
     tctx.fillStyle = COL.muted; tctx.font = "9px Inter, sans-serif"; tctx.textBaseline = "middle";
     tctx.fillText("flex", 4, yOf(1)); tctx.fillText("ext", 4, yOf(0));
-    tctx.setLineDash([3, 3]); tctx.lineWidth = 1; tctx.globalAlpha = 0.45;
-    clip.trials.forEach(function (tr) {
-      [0, -D, D].forEach(function (off) {
-        var a = Math.max(0, xOf(tr.start + off)), b = Math.min(W, xOf(tr.stop + off));
-        if (b <= a) return;
-        tctx.strokeStyle = COL.idx; tctx.beginPath(); tctx.moveTo(a, yOf(tr.tgt[0])); tctx.lineTo(b, yOf(tr.tgt[0])); tctx.stroke();
-        tctx.strokeStyle = COL.mrs; tctx.beginPath(); tctx.moveTo(a, yOf(tr.tgt[1])); tctx.lineTo(b, yOf(tr.tgt[1])); tctx.stroke();
-      });
-    });
-    tctx.globalAlpha = 1; tctx.setLineDash([]);
     tctx.lineWidth = 2; tctx.lineJoin = "round"; tctx.lineCap = "round";
     [0, 1].forEach(function (col) {
       tctx.strokeStyle = fadeStroke(tctx, col === 0 ? COL.idx : COL.mrs);

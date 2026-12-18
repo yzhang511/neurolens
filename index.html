@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/style.css?v=27">
+  <link rel="stylesheet" href="static/style.css?v=28">
 </head>
 <body>
 
@@ -64,10 +64,10 @@
   </section>
 
   <section id="leaderboard">
-    <h2>FALCON benchmark</h2>
+    <h2>FALCON benchmark (BCI decoding)</h2>
     <div class="lb-layout">
       <figure id="falcon-task" class="lb-task" data-clip="static/falcon_m2_clip.json?v=12" aria-label="The FALCON M2 task: a monkey moves its index finger and its middle-ring-small finger group to cued targets on a screen while a Utah array records motor cortex. Below, a 12-second clip of real recorded spikes from 96 channels and the measured finger positions replays in a loop.">
-        <div class="task-label"><span>M2 · finger movements</span></div>
+        <div class="task-label"><span>M2</span></div>
         <svg class="task-scene" viewBox="0 0 300 200" width="100%" role="img" aria-hidden="true">
           <defs>
             <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0d14"/><stop offset="1" stop-color="#05060a"/></linearGradient>
@@ -151,15 +151,15 @@
             <g id="f-mrs" transform="translate(27,6)">
               <rect x="0" y="-6" width="12" height="5" rx="2.5" fill="#e76624"/>
               <rect x="0" y="0" width="13" height="5.2" rx="2.6" fill="#f47230"/>
-              <rect x="0" y="6" width="11" height="4.8" rx="2.4" fill="#e76624"/>
+              <rect x="0" y="6" width="11" height="4.8" rx="2.4" fill="#cdb08a"/>
               <g id="f-mrs2" transform="translate(12,0)">
                 <rect x="0" y="-5.6" width="9" height="4.6" rx="2.3" fill="#e76624"/>
                 <rect x="0" y="0.2" width="10" height="4.8" rx="2.4" fill="#f47230"/>
-                <rect x="0" y="6.1" width="8" height="4.4" rx="2.2" fill="#e76624"/>
+                <rect x="0" y="6.1" width="8" height="4.4" rx="2.2" fill="#cdb08a"/>
                 <g id="f-mrs3" transform="translate(9,0)">
                   <rect x="0" y="-5.2" width="7" height="4.2" rx="2.1" fill="#e76624"/>
                   <rect x="0" y="0.4" width="8" height="4.4" rx="2.2" fill="#f47230"/>
-                  <rect x="0" y="6.2" width="6" height="4" rx="2" fill="#e76624"/>
+                  <rect x="0" y="6.2" width="6" height="4" rx="2" fill="#cdb08a"/>
                 </g>
               </g>
             </g>
@@ -175,9 +175,9 @@
           <circle id="t-mrs" cx="268" cy="92" r="4" fill="none" stroke="#f47230" stroke-width="1.8"/>
         </g>
         </svg>
-        <div class="task-label"><span>neural activity</span></div>
+        <div class="task-label"><span>Neural activity</span></div>
         <div class="task-raster-wrap"><canvas class="task-raster" aria-hidden="true"></canvas></div>
-        <div class="task-label"><span>finger position</span><span class="task-legend"><span><i class="sw sw-idx"></i>index</span><span><i class="sw sw-mrs"></i>middle-ring-small</span></span></div>
+        <div class="task-label"><span>Finger position</span><span class="task-legend"><span><i class="sw sw-idx"></i>index</span><span><i class="sw sw-mrs"></i>middle-ring</span></span></div>
         <canvas class="task-traces" aria-hidden="true"></canvas>
       </figure>
       <div id="falcon-leaderboard" aria-live="polite"></div>
@@ -203,6 +203,6 @@
 </footer>
 
 <script src="static/leaderboard.js?v=21" defer></script>
-<script src="static/falcon_task.js?v=17" defer></script>
+<script src="static/falcon_task.js?v=18" defer></script>
 </body>
 </html>

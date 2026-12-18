@@ -67,10 +67,10 @@ footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; text-alig
 .lb-task .task-traces { flex: 0 0 auto; height: 76px; margin-bottom: 8px; }
 .lb-task svg { display: block; width: 100%; height: auto; }
 .lb-task canvas { display: block; width: 100%; }
-.task-label { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px 3px; font-size: 0.66rem; letter-spacing: 0.02em; text-transform: uppercase; color: #8b8f9b; }
+.task-label { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px 3px; font-size: 0.7rem; font-weight: 600; color: #8b8f9b; }
 .task-label span { white-space: nowrap; }
 .lb-task > .task-label:first-child { padding-top: 9px; padding-bottom: 6px; }
-.task-label span:last-child { text-transform: none; letter-spacing: 0; color: #6c707c; }
+.task-label span:last-child { font-weight: 400; color: #6c707c; }
 .sw { display: inline-block; width: 10px; height: 3px; border-radius: 2px; vertical-align: middle; margin: 0 5px 0 0; }
 .task-legend { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; line-height: 1.2; }
 .sw-idx { background: #7c9cff; } .sw-mrs { background: #f47230; }
