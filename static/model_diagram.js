@@ -94,6 +94,23 @@
     for (var k = 0; k < 7; k++) g.appendChild(el("rect", { x: (x + w / 2 - 2.5 + (r() - 0.5) * 5).toFixed(2), y: (y + 1 + r() * (h - 4)).toFixed(2), width: 2.2, height: 2.6, fill: "#dfe6ff", opacity: (0.5 + r() * 0.5).toFixed(2) }));
     rect.parentNode.insertBefore(g, rect.nextSibling);
   }
+  function fillTicks(g) {
+    // short spike-time ticks to the right of each unit in the "neurons change" scenario
+    var x = +g.getAttribute("data-x"), rows = g.getAttribute("data-rows").split(",").map(Number), r = rng(+g.getAttribute("data-seed") || 1);
+    rows.forEach(function (y) { var rate = 0.12 + r() * 0.2; for (var px = x; px < x + 40; px += 1.3) if (r() < rate) g.appendChild(el("rect", { x: px.toFixed(1), y: (y - 3).toFixed(1), width: 0.9, height: 6, opacity: (0.45 + r() * 0.55).toFixed(2) })); });
+  }
+  function fillDrift(g) {
+    // the same electrode grid every day: identical layout, statistics scaled/shifted per day
+    var x = +g.getAttribute("data-x"), y = +g.getAttribute("data-y"), n = +g.getAttribute("data-n"), c = +g.getAttribute("data-c");
+    var r = rng(+g.getAttribute("data-seed") || 1), gain = +g.getAttribute("data-gain"), shift = +g.getAttribute("data-shift");
+    for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) {
+      var base = r(), v = Math.max(0, Math.min(1, (base - 0.5) * gain + 0.5 + shift));
+      var col = v < 0.5 ? mix([16, 19, 34], [59, 74, 128], v * 2) : mix([59, 74, 128], [180, 198, 255], (v - 0.5) * 2);
+      g.appendChild(el("rect", { x: (x + j * c + 0.7).toFixed(2), y: (y + i * c + 0.7).toFixed(2), width: (c - 1.4).toFixed(2), height: (c - 1.4).toFixed(2), rx: 1, fill: col }));
+    }
+  }
+  Array.prototype.forEach.call(fig.parentNode.querySelectorAll(".model-scn-svg g.sc-ticks"), fillTicks);
+  Array.prototype.forEach.call(fig.parentNode.querySelectorAll(".model-scn-svg g.sc-drift"), fillDrift);
   Array.prototype.forEach.call(svg.querySelectorAll("rect.mp-raster"), fillRaster);
   Array.prototype.forEach.call(svg.querySelectorAll("g.mp-pc"), fillCoupling);
   Array.prototype.forEach.call(svg.querySelectorAll("g.mp-col"), fillColumn);
@@ -118,11 +135,17 @@
     Array.prototype.forEach.call(svg.querySelectorAll("g.mp-opt"), function (b) {
       var on = b.getAttribute("data-mode") === mode; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    Array.prototype.forEach.call(fig.parentNode.querySelectorAll(".model-scn"), function (b) {
+      var on = b.getAttribute("data-mode") === mode; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
     pills.forEach(function (b, k) { b.querySelector(".model-step-txt").textContent = txt(PARTS[k], "label"); });
     // hidden-mode groups keep stale hover state otherwise
     groups.forEach(function (g) { g.classList.remove("is-hover"); });
     if (current >= 0) select(current);
   }
+  Array.prototype.forEach.call(fig.parentNode.querySelectorAll(".model-scn"), function (b) {
+    b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); });
+  });
   Array.prototype.forEach.call(svg.querySelectorAll("g.mp-opt"), function (b) {
     b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); });
     b.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setMode(b.getAttribute("data-mode")); } });
