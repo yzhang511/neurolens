@@ -112,11 +112,11 @@
   function glyph(kind, on) {
     var g = el("span", "lb-pt-glyph is-" + kind + (on ? " is-on" : " is-off"));
     g.innerHTML = GLYPH[kind];
+    g.title = kind === "neural" ? ("neural activity " + (on ? "used" : "not used")) : ("behavior labels " + (on ? "used" : "hidden"));
     return g;
   }
   function renderPartition(setting) {
     var c = setting.calib, f = PARTITION.calibFrac;
-    var usedTxt = c.neural ? (c.beh ? "neural ✓ · labels ✓" : "neural ✓ · labels ✗") : "not used";
 
     var wrap = el("div", "lb-pt");
     wrap.setAttribute("role", "img");
@@ -128,9 +128,8 @@
 
     var row = el("div", "lb-pt-row");
 
-    var pill = el("div", "lb-pt-heldin");
-    pill.appendChild(el("b", null, "held-in"));
-    pill.appendChild(el("span", null, PARTITION.heldInDays + " · train"));
+    var pill = el("div", "lb-pt-heldin", "held-in");
+    pill.title = PARTITION.heldInDays + " · trains the decoder";
     row.appendChild(pill);
 
     row.appendChild(el("span", "lb-pt-arrow", "›"));
@@ -143,16 +142,17 @@
     bar.appendChild(calib);
     var ev = el("div", "lb-pt-seg is-eval");
     ev.style.flex = (100 - f) + " 1 0";
+    ev.title = PARTITION.heldOutDays + " · " + (100 - f) + "% of each day · R² on finger position";
     var evt = el("span", "lb-pt-seg-text");
     evt.appendChild(el("b", null, "held-out"));
-    evt.appendChild(document.createTextNode(" " + PARTITION.heldOutDays + " · " + (100 - f) + "% evaluation · finger position scored (R²)"));
+    evt.appendChild(document.createTextNode(" · evaluation"));
     ev.appendChild(evt);
     bar.appendChild(ev);
     row.appendChild(bar);
     wrap.appendChild(row);
 
     var caps = el("div", "lb-pt-caps");
-    caps.appendChild(el("span", "lb-pt-cap", f + "% calibration · " + usedTxt));
+    caps.appendChild(el("span", "lb-pt-cap", f + "% calibration"));
     // align the caption with the start of the held-out bar
     window.requestAnimationFrame(function () { caps.style.paddingLeft = (bar.offsetLeft - row.offsetLeft) + "px"; });
     wrap.appendChild(caps);

@@ -93,8 +93,7 @@ footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; text-alig
 .lb-pt { margin: 0 0 14px; animation: lb-pt-in .25s ease-out; cursor: help; }
 @keyframes lb-pt-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
 .lb-pt-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
-.lb-pt-heldin { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 6px; background: var(--card-2); border: 1px solid var(--line); color: var(--muted); font-size: 0.72rem; white-space: nowrap; }
-.lb-pt-heldin b { color: var(--fg); font-weight: 600; }
+.lb-pt-heldin { flex: 0 0 auto; display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 6px; background: var(--card-2); border: 1px solid var(--line); color: var(--fg); font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
 .lb-pt-arrow { flex: 0 0 auto; color: var(--lb-ctx-2); font-size: 0.9rem; line-height: 1; }
 .lb-pt-bar { flex: 1 1 auto; display: flex; gap: 3px; min-width: 0; }
 .lb-pt-seg { position: relative; height: 24px; border-radius: 6px; display: flex; align-items: center; min-width: 0; }
@@ -184,7 +183,6 @@ footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; text-alig
   .lb-axis .lb-name, .lb-axis .lb-rank, .lb-axis .lb-val { display: none; }
   .lb-val .delta { display: none; }
   .lb-pt-heldin { font-size: 0.64rem; padding: 0 7px; }
-  .lb-pt-heldin span { display: none; }
   .lb-pt-seg-text { font-size: 0.64rem; }
   .lb-pt-caps { font-size: 0.64rem; }
 }
