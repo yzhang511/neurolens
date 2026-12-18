@@ -111,7 +111,7 @@
     sp.appendChild(el("span", "is-short", "d" + n));
     return sp;
   }
-  // state: on = solid (pretraining data) · calib = striped (few-shot calibration data) · off = grey hatch (not used)
+  // state: on = hatched (pretraining data) · calib = solid (few-shot calibration data) · off = grey hatch (not used)
   function lanes(cls, width, neuralState, behState) {
     var d = el("div", "lb-pt-lanes " + cls);
     d.style.flex = width + " 1 0";
@@ -158,7 +158,7 @@
     wrap.appendChild(groups);
 
     var leg = el("div", "lb-pt-legend");
-    [["lb-pt-lane is-neural is-on", "neural"], ["lb-pt-lane is-beh is-on", "behavior"], ["lb-pt-lane is-calib-swatch", "calibration"], ["lb-pt-redacted", "private"], ["lb-pt-eval", "test"]].forEach(function (it) {
+    [["lb-pt-lane is-neural is-on", "neural"], ["lb-pt-lane is-beh is-on", "behavior"], ["lb-pt-lane is-pretrain-swatch", "pretraining"], ["lb-pt-redacted", "private"], ["lb-pt-eval", "test"]].forEach(function (it) {
       var li = el("span", "lb-pt-leg");
       li.appendChild(el("i", it[0]));
       li.appendChild(document.createTextNode(it[1]));
