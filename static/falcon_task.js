@@ -2,8 +2,9 @@
    traces replay a REAL 12-s clip (static/falcon_m2_clip.json) from the public FALCON M2 dataset
    (DANDI:000953, Monkey N, held-out calibration session 2020-11-24 Run 1): 96 channels of
    threshold crossings and the measured index / middle-ring-small finger positions (0 = extended,
-   1 = flexed). The virtual hand, the monkey's fingers, the manipulandum levers and the electrode
-   flashes in the array inset are all driven by that same recorded clip. */
+   1 = flexed). The on-screen target display (disc = measured finger position, ring = cued target),
+   the monkey's fingers, the manipulandum levers and the electrode flashes in the array inset are
+   all driven by that same recorded clip. */
 (function () {
   "use strict";
   var fig = document.getElementById("falcon-task");
@@ -23,54 +24,43 @@
 
   /* ---------- SVG parts ---------- */
   function q(id) { return svg.querySelector("#" + id); }
-  var F = {
-    idx: [q("f-index"), q("f-index2"), q("f-index3")],
-    mrs: [q("f-mrs"), q("f-mrs2"), q("f-mrs3")]
-  };
+  var disc = { idx: q("d-index"), mrs: q("d-mrs") }, ring = { idx: q("t-index"), mrs: q("t-mrs") }, guide = { idx: q("g-index"), mrs: q("g-mrs") };
+  var hf = { idx: q("hf-index"), mrs: q("hf-mrs") };
   var R = { idx: [q("r-index"), q("r-index2")], mrs: [q("r-mrs"), q("r-mrs2")] };
   var lever = { idx: q("l-index"), mrs: q("l-mrs") };
-  var tgtDot = { idx: q("t-index"), mrs: q("t-mrs") };
   var hand = q("hand"), torso = q("torso"), head = q("head"), eye = q("eye"), tail = q("tail");
   var tips = q("tips") ? Array.prototype.slice.call(q("tips").children) : [];
-  var vhand = q("vhand");
-  var HAND = { x: 214, y: 86 };
-  (function () {
-    var m = /translate\(([-\d.]+),([-\d.]+)\)/.exec(vhand && vhand.getAttribute("transform") || "");
-    if (m) { HAND.x = +m[1]; HAND.y = +m[2]; }
-  })();
-  // knuckle offsets and phalanx lengths, matching the SVG geometry
-  var K = { idx: { kx: 27, ky: -11, L: [13, 10, 8] }, mrs: { kx: 27, ky: 6, L: [12, 9, 8] } };
-  function angles(p) { return [p * 38, p * 48, p * 34]; }   // MCP, PIP, DIP flexion (deg)
-  function tip(k, p) {
-    var a = angles(p), x = HAND.x + k.kx, y = HAND.y + k.ky, cum = 0;
-    for (var i = 0; i < 3; i++) { cum += a[i] * Math.PI / 180; x += k.L[i] * Math.cos(cum); y += k.L[i] * Math.sin(cum); }
-    return { x: x, y: y };
-  }
-  function poseFinger(parts, k, p) {
-    var a = angles(p);
-    parts[0].setAttribute("transform", "translate(" + k.kx + "," + k.ky + ") rotate(" + a[0].toFixed(2) + ")");
-    parts[1].setAttribute("transform", "translate(" + k.L[0] + ",0) rotate(" + a[1].toFixed(2) + ")");
-    parts[2].setAttribute("transform", "translate(" + k.L[1] + ",0) rotate(" + a[2].toFixed(2) + ")");
-  }
+  var TRACK = { top: 56, bottom: 100 };           // screen-space y of full flexion / full extension
+  var TOL = 0.075;                                 // "on target" tolerance in position units
+  function yOfPos(p) { return TRACK.bottom - Math.max(0, Math.min(1, p)) * (TRACK.bottom - TRACK.top); }
   function pose(pi, pm, tgt, t) {
-    poseFinger(F.idx, K.idx, pi);
-    poseFinger(F.mrs, K.mrs, pm);
+    var pos = { idx: pi, mrs: pm };
+    ["idx", "mrs"].forEach(function (f, i) {
+      var p = pos[f], y = yOfPos(p);
+      if (disc[f]) disc[f].setAttribute("cy", y.toFixed(2));
+      if (ring[f]) {
+        if (tgt) {
+          var ty = yOfPos(tgt[i]), on = Math.abs(p - tgt[i]) < TOL;
+          ring[f].setAttribute("cy", ty.toFixed(2));
+          ring[f].setAttribute("opacity", "1");
+          ring[f].setAttribute("fill", on ? COL[f] : "none");
+          ring[f].setAttribute("fill-opacity", on ? "0.35" : "0");
+          ring[f].setAttribute("r", on ? "5.6" : "4.8");
+          if (guide[f]) { guide[f].setAttribute("y1", y.toFixed(2)); guide[f].setAttribute("y2", ty.toFixed(2)); guide[f].setAttribute("opacity", on ? "0" : "0.6"); }
+        } else {
+          ring[f].setAttribute("opacity", "0");
+          if (guide[f]) guide[f].setAttribute("opacity", "0");
+        }
+      }
+      // the front-view fingers under the tracks shorten as they flex
+      if (hf[f]) hf[f].setAttribute("transform", "translate(0," + (118 * (1 - (1 - 0.45 * p))).toFixed(2) + ") scale(1," + (1 - 0.45 * p).toFixed(3) + ")");
+    });
     // the monkey's own fingers curl on the levers, which depress with flexion
     if (R.idx[0]) { R.idx[0].setAttribute("transform", "rotate(" + (pi * 28).toFixed(2) + ")"); R.idx[1].setAttribute("transform", "translate(8,0) rotate(" + (pi * 30).toFixed(2) + ")"); }
     if (R.mrs[0]) { R.mrs[0].setAttribute("transform", "rotate(" + (pm * 28).toFixed(2) + ")"); R.mrs[1].setAttribute("transform", "translate(9,0) rotate(" + (pm * 30).toFixed(2) + ")"); }
     if (lever.idx) lever.idx.setAttribute("transform", "rotate(" + (pi * 10).toFixed(2) + " 170 111)");
     if (lever.mrs) lever.mrs.setAttribute("transform", "rotate(" + (pm * 10).toFixed(2) + " 170 118)");
-    // wrist follows the mean flexion a little
     if (hand) hand.setAttribute("transform", "rotate(" + (((pi + pm) / 2 - 0.5) * 8).toFixed(2) + " 152 118)");
-    // targets drawn where the fingertip would sit at the cued position
-    ["idx", "mrs"].forEach(function (f, i) {
-      var dot = tgtDot[f]; if (!dot) return;
-      if (!tgt) { dot.style.opacity = "0"; return; }
-      var tp = tip(K[f], tgt[i]), p = i === 0 ? pi : pm;
-      dot.setAttribute("cx", tp.x.toFixed(1)); dot.setAttribute("cy", tp.y.toFixed(1));
-      dot.setAttribute("fill", Math.abs(p - tgt[i]) < 0.075 ? COL[f] : "none");
-      dot.style.opacity = "1";
-    });
     // idle life: breathing, a slow head nod, a swaying tail, and a blink every few seconds
     if (torso) torso.setAttribute("transform", "translate(86,162) scale(1," + (1 + 0.012 * Math.sin(t * 2.1)).toFixed(4) + ") translate(-86,-162)");
     if (head) head.setAttribute("transform", "translate(96,94) rotate(" + (1.2 * Math.sin(t * 0.9)).toFixed(2) + ")");

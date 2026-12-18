@@ -136,8 +136,12 @@ footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; text-alig
 .lb-tick { position: absolute; top: 5px; transform: translateX(-50%); font-size: 0.74rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .lb-axis-title { position: absolute; right: 0; top: 5px; font-size: 0.74rem; color: var(--muted); font-style: italic; }
 
-.lb-tip { position: absolute; z-index: 5; max-width: 320px; background: #f3f4f8; color: #0b0b0d; font-size: 0.8rem; line-height: 1.45; padding: 8px 10px; border-radius: 8px; pointer-events: none; box-shadow: 0 8px 28px rgba(0,0,0,0.5); }
-.lb-tip-title { font-weight: 700; margin-bottom: 2px; }
+.lb-tip { position: absolute; z-index: 5; max-width: 360px; background: #f3f4f8; color: #0b0b0d; font-size: 0.8rem; line-height: 1.45; padding: 9px 12px; border-radius: 8px; box-shadow: 0 8px 28px rgba(0,0,0,0.5); }
+.lb-tip-link { display: block; color: #2f5bea; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.lb-tip-link:hover { color: #1b44c8; }
+.lb-tip-line { color: #5c5f6a; font-size: 0.74rem; margin-top: 2px; }
+.lb-row.has-ref { cursor: pointer; }
+.lb-row.has-ref .lb-name-text { text-decoration: underline dotted rgba(255,255,255,0.25); text-underline-offset: 3px; }
 
 @media (max-width: 860px) {
   .lb-layout { grid-template-columns: 1fr; }

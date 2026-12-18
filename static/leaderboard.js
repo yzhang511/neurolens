@@ -12,21 +12,21 @@
   ];
 
   // All rows: 10% calibration. (The paper's ensemble and 60%-label oracle entries are omitted.)
-  // gf: adaptation is gradient-free (per setting list); ref: publication, null = no associated publication (†).
+  // gf: adaptation is gradient-free (per setting list); ref: { cite, title, venue, url } or null = no associated publication (†).
   var ROWS = [
     { name: "RNN",            group: "main", ref: null,                       zs: [-0.07, 0.23], fsu: null,         fss: null,         lat: "0.01" },
     { name: "Wiener filter",  group: "main", ref: null,                       zs: [0.06, 0.04],  fsu: null,         fss: null,         lat: "0.08" },
-    { name: "NoMAD + WF",     group: "main", ref: "Karpowicz et al., 2025",   zs: null,          fsu: [0.20, 0.10], fss: null,         lat: "0.91" },
-    { name: "CycleGAN + WF",  group: "main", ref: "Ma et al., 2023",          zs: null,          fsu: [0.22, 0.06], fss: null,         lat: "0.09" },
-    { name: "SPINT",          group: "main", ref: "Le et al., 2026",          zs: null,          fsu: [0.26, 0.13], fss: null,         lat: "0.13", gf: ["fsu"] },
+    { name: "NoMAD + WF",     group: "main", ref: { cite: "Karpowicz et al., 2025", title: "Stabilizing brain-computer interfaces through alignment of latent dynamics", venue: "Nature Communications", url: "https://www.nature.com/articles/s41467-025-59652-y" },   zs: null,          fsu: [0.20, 0.10], fss: null,         lat: "0.91" },
+    { name: "CycleGAN + WF",  group: "main", ref: { cite: "Ma et al., 2023", title: "Using adversarial networks to extend brain computer interface decoding accuracy over time", venue: "eLife", url: "https://elifesciences.org/articles/84296" },          zs: null,          fsu: [0.22, 0.06], fss: null,         lat: "0.09" },
+    { name: "SPINT",          group: "main", ref: { cite: "Le et al., 2026", title: "SPINT: Spatial Permutation-Invariant Neural Transformer for Consistent Intracortical Motor Decoding", venue: "NeurIPS 2025", url: "https://arxiv.org/abs/2507.08402" },          zs: null,          fsu: [0.26, 0.13], fss: null,         lat: "0.13", gf: ["fsu"] },
     { name: "PRISM",          group: "main", ref: null,                       zs: null,          fsu: [0.27, 0.13], fss: null,         lat: "0.03" },
     { name: "OMEN",           group: "main", ref: null,                       zs: null,          fsu: null,         fss: [0.41, 0.08], lat: "0.04" },
     { name: "S5 SSM",         group: "main", ref: null,                       zs: null,          fsu: null,         fss: [0.41, 0.11], lat: "0.02" },
-    { name: "NDT2 Multi",     group: "main", ref: "Ye et al., 2023",          zs: null,          fsu: null,         fss: [0.43, 0.08], lat: "0.10" },
-    { name: "NDT3",           group: "main", ref: "Ye et al., 2026",          zs: null,          fsu: null,         fss: [0.48, 0.06], lat: "0.07" },
+    { name: "NDT2 Multi",     group: "main", ref: { cite: "Ye et al., 2023", title: "Neural Data Transformer 2: Multi-context Pretraining for Neural Spiking Activity", venue: "NeurIPS 2023", url: "https://proceedings.neurips.cc/paper_files/paper/2023/hash/fe51de4e7baf52e743b679e3bdba7905-Abstract-Conference.html" },          zs: null,          fsu: null,         fss: [0.43, 0.08], lat: "0.10" },
+    { name: "NDT3",           group: "main", ref: { cite: "Ye et al., 2026", title: "A Generalist Intracortical Motor Decoder", venue: "NeurIPS 2025", url: "https://www.biorxiv.org/content/10.1101/2025.02.02.634313v1" },          zs: null,          fsu: null,         fss: [0.48, 0.06], lat: "0.07" },
     { name: "TaskFuse",       group: "main", ref: null,                       zs: null,          fsu: null,         fss: [0.50, 0.11], lat: "0.03" },
     { name: "PAR",            group: "main", ref: null,                       zs: null,          fsu: null,         fss: [0.53, 0.10], lat: "0.32" },
-    { name: "NeuroLens",      group: "main", ref: "ours",                     zs: [0.16, 0.16],  fsu: [0.44, 0.10], fss: [0.53, 0.08], lat: "0.26–0.30", gf: ["fsu"], ours: true }
+    { name: "NeuroLens",      group: "main", ref: { cite: "ours", title: "NeuroLens: Learning Latent Embeddings of Neural Semantics from Chronic Recordings", venue: "arXiv:2610.02864", url: "https://arxiv.org/abs/2610.02864" },                     zs: [0.16, 0.16],  fsu: [0.44, 0.10], fss: [0.53, 0.08], lat: "0.26–0.30", gf: ["fsu"], ours: true }
   ];
 
     var DOMAIN = { min: -0.15, max: 0.70 };      // shared across settings so bars are comparable between tabs
@@ -47,17 +47,6 @@
   }
   function visible(r) { return true; }
   function isGF(r, key) { return !!(r.gf && r.gf.indexOf(key) >= 0); }
-  function adaptText(r, key) {
-    if (key === "zs") return "no adaptation";
-    return isGF(r, key) ? "gradient-free update" : "gradient update on calibration data";
-  }
-  function calibText(r) {
-    return "10% of each held-out session";
-  }
-  function refText(r) {
-    if (r.ours) return "This paper";
-    return r.ref ? r.ref : "no associated publication";
-  }
 
   /* ---------- controls ---------- */
   var controls = el("div", "lb-controls");
@@ -80,27 +69,34 @@
   var body = el("div", "lb-body");
   root.appendChild(body);
 
-  /* ---------- tooltip ---------- */
+  /* ---------- tooltip: only for rows with a paper; the title is a link ---------- */
   var tip = el("div", "lb-tip");
   tip.setAttribute("role", "tooltip");
   tip.hidden = true;
   root.appendChild(tip);
-  function showTip(target, lines) {
+  var hideTimer = null, tipRow = null;
+  function showTip(target, ref) {
+    if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+    if (tipRow === target && !tip.hidden) return;
+    tipRow = target;
     tip.innerHTML = "";
-    lines.forEach(function (ln, i) {
-      var d = el("div", i === 0 ? "lb-tip-title" : "lb-tip-line", ln);
-      tip.appendChild(d);
-    });
+    var a = document.createElement("a");
+    a.href = ref.url; a.target = "_blank"; a.rel = "noopener"; a.className = "lb-tip-link"; a.textContent = ref.title;
+    tip.appendChild(a);
+    tip.appendChild(el("div", "lb-tip-line", ref.venue + (ref.cite === "ours" ? "" : " · " + ref.cite)));
     tip.hidden = false;
     var rr = root.getBoundingClientRect(), tr = target.getBoundingClientRect();
-    var left = tr.left - rr.left + 12, top = tr.bottom - rr.top + 6;
+    var left = tr.left - rr.left + 40, top = tr.bottom - rr.top + 2;
     tip.style.left = "0px"; tip.style.top = "0px";
     var tw = tip.offsetWidth;
     if (left + tw > rr.width - 8) left = Math.max(8, rr.width - tw - 8);
     tip.style.left = left + "px";
     tip.style.top = top + "px";
   }
-  function hideTip() { tip.hidden = true; }
+  function scheduleHide() { if (hideTimer) clearTimeout(hideTimer); hideTimer = setTimeout(function () { tip.hidden = true; tipRow = null; }, 180); }
+  function hideTip() { if (hideTimer) clearTimeout(hideTimer); hideTimer = null; tip.hidden = true; tipRow = null; }
+  tip.addEventListener("mouseenter", function () { if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; } });
+  tip.addEventListener("mouseleave", scheduleHide);
 
   /* ---------- ranked bars ---------- */
   function renderBars(key) {
@@ -175,19 +171,15 @@
       row.appendChild(lab);
       pending.push({ val: lab });
 
-      var lines = [
-        r.name + (r.ours ? " (ours)" : ""),
-        setting.long + ": R² " + fmt(m) + " ± " + s.toFixed(2),
-        "Adaptation: " + adaptText(r, key),
-        "Calibration: " + calibText(r),
-        "Normalized latency: " + r.lat,
-        "Reference: " + refText(r)
-      ];
-      row.setAttribute("aria-label", lines.join(". "));
-      row.addEventListener("mouseenter", function () { showTip(row, lines); });
-      row.addEventListener("mouseleave", hideTip);
-      row.addEventListener("focus", function () { showTip(row, lines); });
-      row.addEventListener("blur", hideTip);
+      row.setAttribute("aria-label", r.name + (r.ours ? " (ours)" : "") + ". " + setting.long + ": R² " + fmt(m) + " ± " + s.toFixed(2) + ". Normalized latency " + r.lat + "." + (r.ref ? " Paper: " + r.ref.title + "." : ""));
+      if (r.ref) {
+        row.classList.add("has-ref");
+        row.addEventListener("mouseenter", function () { showTip(row, r.ref); });
+        row.addEventListener("mouseleave", scheduleHide);
+        row.addEventListener("focus", function () { showTip(row, r.ref); });
+        row.addEventListener("blur", scheduleHide);
+        row.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("a")) return; if (tip.hidden || tipRow !== row) showTip(row, r.ref); else hideTip(); });
+      }
       chart.appendChild(row);
     });
 
