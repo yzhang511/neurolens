@@ -133,6 +133,14 @@
     }
   }
 
+  // past activity fades with age: fully opaque at the playhead (right edge), down to FADE_MIN at the left edge
+  var FADE_MIN = 0.12;
+  function fadeAt(x) { var u = x / W; return FADE_MIN + (1 - FADE_MIN) * u * u; }
+  function fadeStroke(ctx, hex) {
+    var g = ctx.createLinearGradient(0, 0, W, 0);
+    g.addColorStop(0, hex + "1f"); g.addColorStop(0.6, hex + "8c"); g.addColorStop(1, hex + "ff");
+    return g;
+  }
   function draw(t) {
     var t0 = t - WINDOW, pxs = W / WINDOW;
     function xOf(s) { return (s - t0) * pxs; }
@@ -156,9 +164,10 @@
         if (x < 0 || x > W) { x = xOf(s - D); if (x < 0 || x > W) { x = xOf(s + D); if (x < 0 || x > W) continue; } }
         var age = (W - x) / pxs;                           // s since the playhead passed this spike
         if (age <= FLASH) lit.push([x, y, (1 - age / FLASH) * (1 - age / FLASH)]);
-        else rctx.fillRect(x, y, 1.25, tick);
+        else { rctx.globalAlpha = fadeAt(x); rctx.fillRect(x, y, 1.25, tick); }
       }
     }
+    rctx.globalAlpha = 1;
     // recently-passed spikes flash: a wide soft halo plus a bright core, both fading with age
     for (var k = 0; k < lit.length; k++) {
       var lx = lit[k][0], ly = lit[k][1], w = lit[k][2];
@@ -189,7 +198,7 @@
     tctx.globalAlpha = 1; tctx.setLineDash([]);
     tctx.lineWidth = 2; tctx.lineJoin = "round"; tctx.lineCap = "round";
     [0, 1].forEach(function (col) {
-      tctx.strokeStyle = col === 0 ? COL.idx : COL.mrs;
+      tctx.strokeStyle = fadeStroke(tctx, col === 0 ? COL.idx : COL.mrs);
       tctx.beginPath();
       var started = false, prevS = null;
       for (var px = 0; px <= W; px += 2) {

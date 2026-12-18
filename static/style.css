@@ -91,7 +91,7 @@ footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; text-alig
 
 /* data-partition diagram: the 8 FALCON M2 sessions to scale, two lanes (neural / behavior) in each released slice.
    Deliberately quiet: small, and in neutral light tones (not the index / MRS finger colours used in the task panel). */
-.lb-pt { --pt-neural: #aeb6c9; --pt-beh: #d6c8ab; margin: 0 0 12px; animation: lb-pt-in .25s ease-out; cursor: help; }
+.lb-pt { --pt-neural: #a7b4dc; --pt-beh: #a9cdb0; margin: 0 0 12px; animation: lb-pt-in .25s ease-out; cursor: help; }
 @keyframes lb-pt-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
 .lb-pt-days { display: flex; gap: 3px; min-width: 0; margin-top: 26px; }
 .lb-pt-day { position: relative; flex: 1 1 0; min-width: 0; height: 16px; display: flex; gap: 2px; }
@@ -100,8 +100,8 @@ footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; text-alig
 .lb-pt-lane { display: block; flex: 1 1 0; min-height: 0; border-radius: 2px; }
 .lb-pt-lane.is-neural.is-on { background: var(--pt-neural); }
 .lb-pt-lane.is-beh.is-on { background: var(--pt-beh); }
-.lb-pt-lane.is-neural.is-calib { background: repeating-linear-gradient(135deg, var(--pt-neural) 0 1.5px, rgba(174,182,201,0.15) 1.5px 3.5px); box-shadow: inset 0 0 0 1px var(--pt-neural); }
-.lb-pt-lane.is-beh.is-calib { background: repeating-linear-gradient(135deg, var(--pt-beh) 0 1.5px, rgba(214,200,171,0.15) 1.5px 3.5px); box-shadow: inset 0 0 0 1px var(--pt-beh); }
+.lb-pt-lane.is-neural.is-calib { background: repeating-linear-gradient(135deg, var(--pt-neural) 0 1.5px, rgba(167,180,220,0.15) 1.5px 3.5px); box-shadow: inset 0 0 0 1px var(--pt-neural); }
+.lb-pt-lane.is-beh.is-calib { background: repeating-linear-gradient(135deg, var(--pt-beh) 0 1.5px, rgba(169,205,176,0.15) 1.5px 3.5px); box-shadow: inset 0 0 0 1px var(--pt-beh); }
 .lb-pt-lane.is-off { background: repeating-linear-gradient(135deg, var(--lb-ctx) 0 1.5px, transparent 1.5px 4px); box-shadow: inset 0 0 0 1px var(--lb-ctx-2); }
 .lb-pt-lanes { display: flex; flex-direction: column; gap: 2px; min-width: 4px; height: 100%; }
 .lb-pt-eval { position: relative; height: 100%; min-width: 0; border-radius: 3px; border: 1px dashed var(--lb-ctx-2); background: radial-gradient(circle, rgba(255,255,255,0.14) 0.8px, transparent 1px) 2px 2px / 4px 4px; }
