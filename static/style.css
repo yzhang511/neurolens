@@ -36,6 +36,16 @@ header.hero { padding: 72px 0 32px; text-align: center; }
 .btn:hover { text-decoration: none; opacity: 0.85; }
 .btn.secondary { background: transparent; color: var(--fg); border-color: #3a3d48; }
 .btn svg { width: 18px; height: 18px; fill: currentColor; }
+/* "coming soon" buttons: not navigable, tooltip on hover / focus */
+.btn.is-soon { position: relative; cursor: default; color: var(--muted); border-color: #2c2f3a; }
+.btn.is-soon svg { opacity: 0.8; }
+.btn.is-soon:hover { opacity: 1; }
+.btn.is-soon::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%) translateY(3px); background: #f3f4f8; color: #0b0b0d; font-size: 0.74rem; font-weight: 600; padding: 4px 9px; border-radius: 6px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; }
+.btn.is-soon:hover::after, .btn.is-soon:focus-visible::after { opacity: 1; transform: translateX(-50%) translateY(0); }
+/* small external-link icon beside a section title */
+.h2-link { display: inline-flex; vertical-align: middle; margin-left: 6px; color: var(--muted); }
+.h2-link svg { width: 18px; height: 18px; fill: currentColor; }
+.h2-link:hover { color: var(--accent); text-decoration: none; }
 
 section { padding: 36px 0; border-top: 1px solid var(--line); }
 section h2 { font-size: 1.6rem; margin: 0 0 16px; letter-spacing: -0.01em; }
