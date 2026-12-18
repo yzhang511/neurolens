@@ -16,7 +16,7 @@ page redeploys in about a minute. `.nojekyll` keeps Pages from running Jekyll on
   animations in the DREDge depth-vs-time style, scrolling across days — spike-sorted units whose depth bands
   end (lost) or begin (new) between days, and unsorted channels whose activity drifts up and down the array
   with a dashed motion-estimate line. Clicking a lane, or one of the two option chips in panel B's header
-("Neurons" / "Channels · FiLM") flip panels B/C between the two adaptation mechanisms: neuron signatures + cross-attention
+("Neurons" / "Channels · FiLM"), flips panels B/C between the two adaptation mechanisms: neuron signatures + cross-attention
   (Neuropixels units) and per-day FiLM + MLP encoder (Utah-array channels).
 - `static/falcon_task.js` — the animated FALCON finger-movement task panel. It loads
   `static/falcon_m2_clip.json` (a short real decoding clip) at runtime.
