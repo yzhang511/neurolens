@@ -95,46 +95,6 @@
     for (var k = 0; k < 7; k++) g.appendChild(el("rect", { x: (x + w / 2 - 2.5 + (r() - 0.5) * 5).toFixed(2), y: (y + 1 + r() * (h - 4)).toFixed(2), width: 2.2, height: 2.6, fill: "#dfe6ff", opacity: (0.5 + r() * 0.5).toFixed(2) }));
     rect.parentNode.insertBefore(g, rect.nextSibling);
   }
-  function fillTicks(g) {
-    // spike ticks picked up from the neurons closest to the shank
-    var x = +g.getAttribute("data-x"), w = +g.getAttribute("data-w") || 30, rows = g.getAttribute("data-rows").split(",").map(Number), r = rng(+g.getAttribute("data-seed") || 1);
-    rows.forEach(function (y) { var rate = 0.14 + r() * 0.2; for (var px = x; px < x + w; px += 1.3) if (r() < rate) g.appendChild(el("rect", { x: px.toFixed(1), y: (y - 2.5).toFixed(1), width: 0.9, height: 5, opacity: (0.45 + r() * 0.55).toFixed(2) })); });
-  }
-  function fillRows(g) {
-    // one raster row per unit; the row's colour says whether the unit is kept, lost (gone by the next day) or new
-    var x = +g.getAttribute("data-x"), w = +g.getAttribute("data-w"), y = +g.getAttribute("data-y"), rh = +g.getAttribute("data-rowh");
-    var states = g.getAttribute("data-states").split(","), r = rng(+g.getAttribute("data-seed") || 1);
-    var mark = g.getAttribute("data-mark");
-    states.forEach(function (st, i) {
-      var cls = st === "l" ? "sc-l" : st === "n" ? "sc-n" : "sc-k", rate = 0.1 + r() * 0.2, yy = y + i * rh + rh * 0.2;
-      if (mark !== null) g.appendChild(el("circle", { "class": cls, cx: mark, cy: (y + i * rh + rh / 2).toFixed(1), r: 1.7 }));
-      for (var px = x; px < x + w; px += 1.2) if (r() < rate) g.appendChild(el("rect", { "class": cls, x: px.toFixed(1), y: yy.toFixed(1), width: 0.9, height: (rh * 0.6).toFixed(1), rx: 0.3, opacity: (0.55 + r() * 0.45).toFixed(2) }));
-    });
-  }
-  function fillDredge(g) {
-    // channels x time: a few active bands whose depth wanders up and down over time (the DREDge picture of drift)
-    var x = +g.getAttribute("data-x"), y = +g.getAttribute("data-y"), cols = +g.getAttribute("data-cols"), rows = +g.getAttribute("data-rows");
-    var cw = +g.getAttribute("data-cw"), ch = +g.getAttribute("data-ch"), r = rng(+g.getAttribute("data-seed") || 1);
-    var bands = [[0.2, 1.0], [0.47, 0.7], [0.76, 0.9]], traceD = "";
-    function driftAt(u) { return 2.6 * Math.sin(u * Math.PI * 2.2) + 2.2 * u; }        // rows of up/down motion plus a slow trend
-    for (var t = 0; t < cols; t++) {
-      var u = t / (cols - 1), drift = driftAt(u);
-      for (var i = 0; i < rows; i++) {
-        var v = 0.03 + 0.07 * r();
-        bands.forEach(function (b) { var d = i - (b[0] * (rows - 1) + drift); v += b[1] * Math.exp(-d * d / 1.6); });
-        v = Math.min(1, v + (r() - 0.5) * 0.1);
-        var col = v < 0.45 ? mix([7, 8, 11], [42, 53, 112], v / 0.45) : v < 0.8 ? mix([42, 53, 112], [124, 156, 255], (v - 0.45) / 0.35) : mix([124, 156, 255], [232, 238, 255], (v - 0.8) / 0.2);
-        g.appendChild(el("rect", { x: (x + t * cw).toFixed(2), y: (y + i * ch).toFixed(2), width: (cw + 0.05).toFixed(2), height: (ch + 0.05).toFixed(2), fill: col }));
-      }
-      // motion estimate, drawn along the middle band
-      var ty = y + (bands[1][0] * (rows - 1) + drift + 0.5) * ch, tx = x + (t + 0.5) * cw;
-      traceD += (t ? " L" : "M") + tx.toFixed(1) + " " + ty.toFixed(1);
-    }
-    g.appendChild(el("path", { "class": "sc-motion", d: traceD }));
-  }
-  Array.prototype.forEach.call(sec.querySelectorAll(".model-scn-svg g.sc-ticks"), fillTicks);
-  Array.prototype.forEach.call(sec.querySelectorAll(".model-scn-svg g.sc-rows"), fillRows);
-  Array.prototype.forEach.call(sec.querySelectorAll(".model-scn-svg g.sc-dredge"), fillDredge);
   Array.prototype.forEach.call(svg.querySelectorAll("rect.mp-raster"), fillRaster);
   Array.prototype.forEach.call(svg.querySelectorAll("g.mp-pc"), fillCoupling);
   Array.prototype.forEach.call(svg.querySelectorAll("g.mp-col"), fillColumn);

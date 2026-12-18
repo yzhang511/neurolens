@@ -11,11 +11,12 @@ page redeploys in about a minute. `.nojekyll` keeps Pages from running Jekyll on
 - `static/style.css` — all styles.
 - `static/model_diagram.js` — the interactive "How NeuroLens works" diagram (inline SVG in
   `index.html`, redrawn from the paper's Figure 1; the script fills the procedural insets and
-  drives the click-to-highlight component descriptions). The section is two labelled parts, "1 · The problem" (a small three-tile strip) and
-  "2 · The model" (the diagram). The strip (a probe recording neurons, after SPINT Fig. 1B;
-  then spike-sorted units kept/lost/new across days, after the explainer video; or unsorted
-  channels whose activity bands drift up and down the array, after DREDge) and two clickable option chips in panel B's header
-  ("Neurons" / "Channels · FiLM") flip panels B/C between the two adaptation mechanisms: neuron signatures + cross-attention
+  drives the click-to-highlight component descriptions). The section is two labelled parts, "1 · The problem" and
+  "2 · The model" (the diagram). The problem part is `static/problem_anim.js`: two small canvas
+  animations in the DREDge depth-vs-time style, scrolling across days — spike-sorted units whose depth bands
+  end (lost) or begin (new) between days, and unsorted channels whose activity drifts up and down the array
+  with a dashed motion-estimate line. Clicking a lane, or one of the two option chips in panel B's header
+("Neurons" / "Channels · FiLM") flip panels B/C between the two adaptation mechanisms: neuron signatures + cross-attention
   (Neuropixels units) and per-day FiLM + MLP encoder (Utah-array channels).
 - `static/falcon_task.js` — the animated FALCON finger-movement task panel. It loads
   `static/falcon_m2_clip.json` (a short real decoding clip) at runtime.
