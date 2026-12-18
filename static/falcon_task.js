@@ -10,6 +10,7 @@
   if (!fig) return;
   var svg = fig.querySelector("svg");
   var raster = fig.querySelector("canvas.task-raster");
+  var rwrap = fig.querySelector(".task-raster-wrap") || raster;
   var traces = fig.querySelector("canvas.task-traces");
   if (!svg || !raster || !traces) return;
   var rctx = raster.getContext && raster.getContext("2d");
@@ -80,7 +81,7 @@
   /* ---------- canvases ---------- */
   var dpr = Math.min(2, window.devicePixelRatio || 1), W = 0, RH = 0, TH = 84;
   function size() {
-    var w = fig.clientWidth || 300, rh = raster.clientHeight || 120;
+    var w = fig.clientWidth || 250, rh = rwrap.clientHeight || 120;
     if (w === W && rh === RH) return false;
     W = w; RH = rh;
     raster.width = Math.round(W * dpr); raster.height = Math.round(RH * dpr);
@@ -100,20 +101,20 @@
     for (var i = 0; i < clip.trials.length; i++) { var tr = clip.trials[i]; if (t >= tr.start && t < tr.stop) return tr; }
     return null;
   }
-  // electrode-tip flashes: 10 visible shanks, each showing one recorded channel; glow decays after a spike
+  // electrode-tip flashes: each of the 96 wired needles shows one recorded channel; glow decays after a spike
   var tipGlow = [], lastTipT = null;
+  var tipCh = tips.map(function (c, i) { var a = c.getAttribute("data-ch"); return a === null ? i : +a; });
   function updateTips(t) {
     if (!tips.length) return;
-    var n = tips.length, per = Math.ceil(clip.spike_ms.length / n);
     var now = wrap(t), prev = lastTipT === null ? now - 0.03 : lastTipT;
     lastTipT = now;
-    for (var g = 0; g < n; g++) {
-      // one representative channel per visible shank (every ~10th channel)
-      var sp = clip.spike_ms[Math.min(g * per, clip.spike_ms.length - 1)], hit = false;
+    for (var g = 0; g < tips.length; g++) {
+      var sp = clip.spike_ms[tipCh[g] % clip.spike_ms.length], hit = false;
       for (var i = 0; i < sp.length; i++) { var s = sp[i] / 1000; if (s > prev && s <= now) { hit = true; break; } if (s > now) break; }
-      tipGlow[g] = hit ? 1 : (tipGlow[g] || 0) * 0.82;
+      tipGlow[g] = hit ? 1 : (tipGlow[g] || 0) * 0.8;
+      if (tipGlow[g] < 0.02) { if (tips[g].getAttribute("opacity") !== "0") tips[g].setAttribute("opacity", "0"); continue; }
       tips[g].setAttribute("opacity", tipGlow[g].toFixed(2));
-      tips[g].setAttribute("r", (1.2 + 1.4 * tipGlow[g]).toFixed(2));
+      tips[g].setAttribute("r", (0.6 + 1.6 * tipGlow[g]).toFixed(2));
     }
   }
 

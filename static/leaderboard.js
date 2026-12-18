@@ -208,6 +208,9 @@
     chart.appendChild(axis);
     body.appendChild(chart);
     window.requestAnimationFrame(function () {
+      // spread rows a little when the panel is taller than they need (matched-height layout), capped
+      var extra = body.clientHeight - chart.offsetHeight;
+      if (extra > 0 && rows.length > 1) chart.style.rowGap = Math.min(14, extra / rows.length) + "px";
       window.requestAnimationFrame(function () {
         pending.forEach(function (p, i) {
           if (p.bar) { p.bar.style.transitionDelay = (i * 18) + "ms"; p.bar.style.width = p.width; }
