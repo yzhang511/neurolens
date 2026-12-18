@@ -18,7 +18,22 @@
   if (!rctx || !tctx) return;
 
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var COL = { idx: "#7c9cff", mrs: "#f47230", bg: "#07080b", grid: "#1c1e26", ink: "#d6d9e2", muted: "#6c707c", cursor: "#2c2f3a" };
+  var COL = { idx: "#7c9cff", mrs: "#f47230", bg: "#07080b", grid: "#1c1e26", ink: "#d6d9e2", muted: "#6c707c", cursor: "#2c2f3a", head: "#ececf1" };
+  var FLASH = 0.25;   // s a spike stays lit after the playhead passes it (matches the explainer video)
+  function cursorGlow(ctx, H) {
+    // the playhead sits at the right edge: a soft glow leading into it, then a bright line
+    var g = ctx.createLinearGradient(W - 28, 0, W, 0);
+    g.addColorStop(0, "rgba(236,236,241,0)"); g.addColorStop(1, "rgba(236,236,241,0.10)");
+    ctx.fillStyle = g; ctx.fillRect(W - 28, 0, 28, H);
+    ctx.fillStyle = COL.head; ctx.globalAlpha = 0.9; ctx.fillRect(W - 1.5, 0, 1.5, H); ctx.globalAlpha = 1;
+  }
+  function glowDot(ctx, x, y, col, r) {
+    var g = ctx.createRadialGradient(x, y, 0, x, y, r * 3);
+    g.addColorStop(0, col); g.addColorStop(0.35, col); g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.globalAlpha = 0.35; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 3, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = COL.head; ctx.beginPath(); ctx.arc(x, y, r * 0.45, 0, Math.PI * 2); ctx.fill();
+  }
   var WINDOW = 4;          // seconds visible in the raster / traces
 
   /* ---------- SVG parts ---------- */
@@ -132,16 +147,28 @@
         if (b > 0 && a < W) rctx.fillRect(Math.max(0, a), 0, Math.min(W, b) - Math.max(0, a), RH);
       });
     });
+    var lit = [];
     rctx.fillStyle = COL.ink;
     for (var c = 0; c < nCh; c++) {
       var sp = clip.spike_ms[c], y = c * rowH + (rowH - tick) / 2;
       for (var i = 0; i < sp.length; i++) {
         var s = sp[i] / 1000, x = xOf(s);
         if (x < 0 || x > W) { x = xOf(s - D); if (x < 0 || x > W) { x = xOf(s + D); if (x < 0 || x > W) continue; } }
-        rctx.fillRect(x, y, 1.25, tick);
+        var age = (W - x) / pxs;                           // s since the playhead passed this spike
+        if (age <= FLASH) lit.push([x, y, (1 - age / FLASH) * (1 - age / FLASH)]);
+        else rctx.fillRect(x, y, 1.25, tick);
       }
     }
-    rctx.fillStyle = COL.cursor; rctx.fillRect(W - 2, 0, 2, RH);
+    // recently-passed spikes flash: a wide soft halo plus a bright core, both fading with age
+    for (var k = 0; k < lit.length; k++) {
+      var lx = lit[k][0], ly = lit[k][1], w = lit[k][2];
+      rctx.globalAlpha = 0.45 * w; rctx.fillStyle = COL.head;
+      rctx.fillRect(lx - 1.5 - 2 * w, ly - 1, 3 + 4 * w, tick + 2);
+      rctx.globalAlpha = 1; rctx.fillStyle = COL.head;
+      rctx.fillRect(lx - 0.5 * w, ly, 1.25 + 1.5 * w, tick);
+    }
+    rctx.fillStyle = COL.ink;
+    cursorGlow(rctx, RH);
     // ---- traces
     tctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     tctx.fillStyle = COL.bg; tctx.fillRect(0, 0, W, TH);
@@ -173,9 +200,12 @@
       }
       tctx.stroke();
     });
-    tctx.fillStyle = COL.cursor; tctx.fillRect(W - 2, 0, 2, TH);
+    cursorGlow(tctx, TH);
     // ---- figure
     var tw = wrap(t), p = posAt(tw), tr = trialAt(tw);
+    // glowing heads where each finger trace meets the playhead
+    glowDot(tctx, W - 1, yOf(p[0]), COL.idx, 3);
+    glowDot(tctx, W - 1, yOf(p[1]), COL.mrs, 3);
     pose(p[0], p[1], tr ? tr.tgt : null, t);
     updateTips(t);
   }

@@ -158,7 +158,7 @@
     wrap.appendChild(groups);
 
     var leg = el("div", "lb-pt-legend");
-    [["lb-pt-lane is-neural is-on", "neural"], ["lb-pt-lane is-beh is-on", "behavior"], ["lb-pt-lane is-neural is-calib", "calibration"], ["lb-pt-redacted", "private"], ["lb-pt-eval", "test"]].forEach(function (it) {
+    [["lb-pt-lane is-neural is-on", "neural"], ["lb-pt-lane is-beh is-on", "behavior"], ["lb-pt-lane is-calib-swatch", "calibration"], ["lb-pt-redacted", "private"], ["lb-pt-eval", "test"]].forEach(function (it) {
       var li = el("span", "lb-pt-leg");
       li.appendChild(el("i", it[0]));
       li.appendChild(document.createTextNode(it[1]));
