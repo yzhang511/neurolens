@@ -20,6 +20,7 @@ a:hover { text-decoration: underline; }
 header.hero { padding: 72px 0 32px; text-align: center; }
 .hero h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.02em; }
 .hero .subtitle { font-size: 1.2rem; color: var(--muted); margin: 0 0 24px; }
+.authors .author { white-space: nowrap; }
 .hero .venue { display: inline-block; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 12px; border-radius: 999px; font-size: 0.95rem; margin-bottom: 24px; }
 .authors { font-size: 1.05rem; margin: 0 0 8px; }
 .authors a { color: var(--fg); }

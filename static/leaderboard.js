@@ -40,7 +40,7 @@
   var root = document.getElementById("falcon-leaderboard");
   if (!root) return;
 
-  var state = { view: "fss" };
+  var state = { view: "fsu" };   // few-shot unsupervised is the landing tab
 
   function pct(v) { return ((v - DOMAIN.min) / (DOMAIN.max - DOMAIN.min)) * 100; }
   function fmt(v) { return (v < 0 ? "−" : "") + Math.abs(v).toFixed(2); }

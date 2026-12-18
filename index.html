@@ -5,34 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#000000">
-  <title>NeuroLens</title>
-  <meta name="description" content="NeuroLens: self-supervised latent tracking of neural representations and behavior across months of chronic recordings.">
-  <meta property="og:title" content="NeuroLens">
-  <meta property="og:description" content="Self-supervised latent tracking of neural representations and behavior across months of chronic recordings.">
+  <title>NeuroLens: Learning Latent Embeddings of Neural Semantics from Chronic Recordings</title>
+  <meta name="description" content="NeuroLens: a self-supervised JEPA model whose adaptive encoder maps changing neural populations into a common latent space, tracking learning-related representational change while decoding stably across days.">
+  <meta property="og:title" content="NeuroLens: Learning Latent Embeddings of Neural Semantics from Chronic Recordings">
+  <meta property="og:description" content="Learning latent embeddings of neural semantics from chronic recordings.">
   <meta property="og:image" content="https://yzhang511.github.io/neurolens/static/images/video_poster.jpg">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/style.css?v=29">
+  <link rel="stylesheet" href="static/style.css?v=30">
 </head>
 <body>
 
 <header class="hero">
   <div class="wrap">
-    <div class="venue">Preprint, 2026 <span class="todo">TODO: venue</span></div>
+    <div class="venue">arXiv preprint · 2026</div>
     <h1>NeuroLens</h1>
-    <p class="subtitle">Self-supervised latent tracking of neural representations and behavior across months of chronic recordings</p>
+    <p class="subtitle">Learning Latent Embeddings of Neural Semantics from Chronic Recordings</p>
 
     <p class="authors">
-      <a href="#">Yizi Zhang</a><sup>1</sup>,
-      <a href="#">Author Two</a><sup>1</sup>,
-      <a href="#">Author Three</a><sup>2</sup>
-      <span class="todo">TODO: author list</span>
+      <span class="author">Hanrui Lyu<sup>1,*,†</sup></span>,
+      <span class="author">Baiyuan Chen<sup>2,*</sup></span>,
+      <span class="author">Tianshu Tan<sup>3,*</sup></span>,
+      <span class="author">Matthew R. Whiteway<sup>4</sup></span>,
+      <span class="author">Maxwell D. Melin<sup>5</sup></span>,
+      <span class="author">Ji Xia<sup>4</sup></span>,
+      <span class="author">Linyang He<sup>4</sup></span>,
+      <span class="author">Bradly C. Stadie<sup>1</sup></span>,
+      <span class="author">Anne Churchland<sup>5</sup></span>,
+      <span class="author">Liam Paninski<sup>4</sup></span>,
+      <span class="author">Yizi Zhang<sup>6,†</sup></span>
     </p>
-    <p class="affils"><sup>1</sup>Stanford University &nbsp; <sup>2</sup>Affiliation Two</p>
+    <p class="affils"><sup>1</sup>Northwestern University &nbsp; <sup>2</sup>University of Cambridge &nbsp; <sup>3</sup>Johns Hopkins University &nbsp; <sup>4</sup>Columbia University &nbsp; <sup>5</sup>University of California, Los Angeles &nbsp; <sup>6</sup>Stanford University</p>
+    <p class="affils"><sup>*</sup>Equal contribution &nbsp; <sup>†</sup>Corresponding authors</p>
 
     <div class="links">
-      <a class="btn" href="#"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 2.5L18.5 9H14zM8 13h8v2H8zm0 4h8v2H8zm0-8h3v2H8z"/></svg>Paper</a>
+      <a class="btn" href="https://arxiv.org/abs/2610.02864"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 2.5L18.5 9H14zM8 13h8v2H8zm0 4h8v2H8zm0-8h3v2H8z"/></svg>Paper</a>
       <a class="btn" href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.84c.85 0 1.71.11 2.5.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2"/></svg>Code</a>
       <a class="btn secondary" href="#"><svg viewBox="0 0 24 24"><path d="M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4m0 2c3.87 0 6 1.5 6 2s-2.13 2-6 2-6-1.5-6-2 2.13-2 6-2m6 12c0 .5-2.13 2-6 2s-6-1.5-6-2v-2.23C7.61 15.55 9.72 16 12 16s4.39-.45 6-1.23zm0-5c0 .5-2.13 2-6 2s-6-1.5-6-2V9.77C7.61 10.55 9.72 11 12 11s4.39-.45 6-1.23z"/></svg>Data</a>
       <a class="btn secondary" href="#bibtex">BibTeX</a>
@@ -149,16 +157,16 @@
             <rect x="0" y="-16" width="27" height="36" rx="7" fill="#d8bd96"/>
             <rect x="8" y="-25" width="7" height="13" rx="3.5" fill="#cdb08a" transform="rotate(-42 11.5 -13)"/>
             <g id="f-mrs" transform="translate(27,6)">
-              <rect x="0" y="-6" width="12" height="5" rx="2.5" fill="#e76624"/>
-              <rect x="0" y="0" width="13" height="5.2" rx="2.6" fill="#f47230"/>
+              <rect x="0" y="-6" width="12" height="5" rx="2.5" fill="#f47230"/>
+              <rect x="0" y="0" width="13" height="5.2" rx="2.6" fill="#cdb08a"/>
               <rect x="0" y="6" width="11" height="4.8" rx="2.4" fill="#cdb08a"/>
               <g id="f-mrs2" transform="translate(12,0)">
-                <rect x="0" y="-5.6" width="9" height="4.6" rx="2.3" fill="#e76624"/>
-                <rect x="0" y="0.2" width="10" height="4.8" rx="2.4" fill="#f47230"/>
+                <rect x="0" y="-5.6" width="9" height="4.6" rx="2.3" fill="#f47230"/>
+                <rect x="0" y="0.2" width="10" height="4.8" rx="2.4" fill="#cdb08a"/>
                 <rect x="0" y="6.1" width="8" height="4.4" rx="2.2" fill="#cdb08a"/>
                 <g id="f-mrs3" transform="translate(9,0)">
-                  <rect x="0" y="-5.2" width="7" height="4.2" rx="2.1" fill="#e76624"/>
-                  <rect x="0" y="0.4" width="8" height="4.4" rx="2.2" fill="#f47230"/>
+                  <rect x="0" y="-5.2" width="7" height="4.2" rx="2.1" fill="#f47230"/>
+                  <rect x="0" y="0.4" width="8" height="4.4" rx="2.2" fill="#cdb08a"/>
                   <rect x="0" y="6.2" width="6" height="4" rx="2" fill="#cdb08a"/>
                 </g>
               </g>
@@ -177,7 +185,7 @@
         </svg>
         <div class="task-label"><span>Neural activity</span></div>
         <div class="task-raster-wrap"><canvas class="task-raster" aria-hidden="true"></canvas></div>
-        <div class="task-label"><span>Finger position</span><span class="task-legend"><span><i class="sw sw-idx"></i>index</span><span><i class="sw sw-mrs"></i>middle-ring</span></span></div>
+        <div class="task-label"><span>Finger position</span><span class="task-legend"><span><i class="sw sw-idx"></i>index</span><span><i class="sw sw-mrs"></i>middle</span></span></div>
         <canvas class="task-traces" aria-hidden="true"></canvas>
       </figure>
       <div id="falcon-leaderboard" aria-live="polite"></div>
@@ -186,10 +194,11 @@
 
   <section id="bibtex">
     <h2>BibTeX</h2>
-<pre><code>@article{zhang2026neurolens,
-  title   = {NeuroLens: Self-Supervised Latent Tracking of Neural Representations and Behavior},
-  author  = {Zhang, Yizi and others},
-  journal = {arXiv preprint},
+<pre><code>@article{lyu2026neurolens,
+  title   = {NeuroLens: Learning Latent Embeddings of Neural Semantics from Chronic Recordings},
+  author  = {Lyu, Hanrui and Chen, Baiyuan and Tan, Tianshu and Whiteway, Matthew R. and Melin, Maxwell D.
+             and Xia, Ji and He, Linyang and Stadie, Bradly C. and Churchland, Anne and Paninski, Liam and Zhang, Yizi},
+  journal = {arXiv preprint arXiv:2610.02864},
   year    = {2026}
 }</code></pre>
   </section>
@@ -202,7 +211,7 @@
   </div>
 </footer>
 
-<script src="static/leaderboard.js?v=22" defer></script>
+<script src="static/leaderboard.js?v=23" defer></script>
 <script src="static/falcon_task.js?v=18" defer></script>
 </body>
 </html>
