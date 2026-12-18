@@ -171,10 +171,9 @@
       if (r.ours && bestBaseline !== null && m - bestBaseline > 0.005) {
         lab.appendChild(el("span", "delta", "+" + (m - bestBaseline).toFixed(2) + " vs. best baseline"));
       }
-      lab.style.left = pct(Math.max(m + s, m)) + "%";
-      track.appendChild(lab);
-      pending.push({ val: lab });
       row.appendChild(track);
+      row.appendChild(lab);
+      pending.push({ val: lab });
 
       var lines = [
         r.name + (r.ours ? " (ours)" : ""),
@@ -205,6 +204,7 @@
     var title = el("span", "lb-axis-title", "held-out R² · mean, band ± 1 std over 4 held-out days");
     at.appendChild(title);
     axis.appendChild(at);
+    axis.appendChild(el("div", "lb-val"));
     chart.appendChild(axis);
     body.appendChild(chart);
     window.requestAnimationFrame(function () {
