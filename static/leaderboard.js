@@ -120,6 +120,7 @@
     for (i = 0; i < nIn; i++) {
       var d = el("div", "lb-pt-day is-in");
       d.title = "held-in day " + (i + 1) + " · all of it trains the decoder";
+      d.appendChild(el("span", "lb-pt-dayname", "day " + (i + 1)));
       d.appendChild(lane("neural", "on"));
       d.appendChild(lane("beh", "on"));
       days.appendChild(d);
@@ -127,6 +128,7 @@
     for (i = 0; i < nOut; i++) {
       var o = el("div", "lb-pt-day is-out");
       o.title = "held-out day " + (nIn + i + 1) + " · first " + f + "% calibration, rest is test";
+      o.appendChild(el("span", "lb-pt-dayname", "day " + (nIn + i + 1)));
       var cal = el("div", "lb-pt-calib" + ((c.neural || c.beh) ? " is-used" : ""));
       cal.style.width = f + "%";
       cal.appendChild(lane("neural", c.neural ? "on" : "off"));
@@ -134,8 +136,8 @@
       o.appendChild(cal);
       var ev = el("div", "lb-pt-eval");
       ev.style.width = (100 - f) + "%";
+      if (i === 0) ev.appendChild(el("span", "lb-pt-pct", "◂ " + f + "%"));
       o.appendChild(ev);
-      if (i === 0) { var tag = el("span", "lb-pt-pct", f + "%"); o.appendChild(tag); }
       days.appendChild(o);
     }
     wrap.appendChild(days);
