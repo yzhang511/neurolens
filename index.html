@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/style.css?v=15">
+  <link rel="stylesheet" href="static/style.css?v=16">
 </head>
 <body>
 
@@ -44,9 +44,22 @@
 
   <section class="teaser">
     <figure>
-      <video controls autoplay muted loop playsinline preload="metadata" poster="static/images/video_poster.jpg">
+      <video class="teaser-gif" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="NeuroLens explainer animation" poster="static/images/video_poster.jpg">
         <source src="static/neurolens_video.mp4" type="video/mp4">
       </video>
+      <script>
+        // Treat the teaser like a GIF: force muted (autoplay policies require it), keep it looping,
+        // and retry play() if the browser deferred autoplay or paused it when the tab was hidden.
+        (function () {
+          var v = document.currentScript.previousElementSibling;
+          v.muted = true; v.loop = true;
+          var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+          v.addEventListener('loadeddata', play);
+          v.addEventListener('pause', function () { if (!v.ended) play(); });
+          document.addEventListener('visibilitychange', function () { if (!document.hidden) play(); });
+          play();
+        })();
+      </script>
     </figure>
   </section>
 

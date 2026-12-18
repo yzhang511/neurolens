@@ -45,7 +45,8 @@ figure { margin: 24px 0; }
 figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 10px; line-height: 1.5; }
 .teaser { padding: 0 0 8px; border-top: none; }
 .teaser figure { max-width: none; margin: 16px 0 24px; }
-.teaser video { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line); background: #000; }
+.teaser video { width: 100%; height: auto; display: block; border: none; background: transparent; pointer-events: none; }
+.teaser video::-webkit-media-controls { display: none !important; }
 .teaser figcaption { font-size: 0.86rem; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
