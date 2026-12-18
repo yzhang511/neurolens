@@ -44,7 +44,7 @@ p { margin: 0 0 14px; }
 figure { margin: 24px 0; }
 figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 10px; line-height: 1.5; }
 .teaser { padding: 0 0 8px; border-top: none; }
-.teaser figure { max-width: 480px; margin: 16px auto 24px; }
+.teaser figure { max-width: none; margin: 16px 0 24px; }
 .teaser video { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line); background: #000; }
 .teaser figcaption { font-size: 0.86rem; }
 
@@ -72,7 +72,6 @@ footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; text-alig
 .task-label span:last-child { text-transform: none; letter-spacing: 0; color: #6c707c; }
 .sw { display: inline-block; width: 10px; height: 3px; border-radius: 2px; vertical-align: middle; margin: 0 5px 0 0; }
 .task-legend { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; line-height: 1.2; }
-.task-days { display: block; width: calc(100% - 20px); margin: 0 10px 2px; height: auto; }
 .sw-idx { background: #7c9cff; } .sw-mrs { background: #f47230; }
 #falcon-leaderboard {
   position: relative; background: linear-gradient(180deg, var(--card-2), var(--card)); border: 1px solid var(--line);

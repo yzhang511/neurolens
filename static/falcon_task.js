@@ -8,7 +8,7 @@
   "use strict";
   var fig = document.getElementById("falcon-task");
   if (!fig) return;
-  var svg = fig.querySelector("svg");
+  var svg = fig.querySelector("svg.task-scene") || fig.querySelector("svg");
   var raster = fig.querySelector("canvas.task-raster");
   var rwrap = fig.querySelector(".task-raster-wrap") || raster;
   var traces = fig.querySelector("canvas.task-traces");
