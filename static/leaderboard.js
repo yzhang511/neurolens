@@ -6,10 +6,15 @@
   "use strict";
 
   var SETTINGS = [
-    { key: "zs",  short: "Zero-shot",             long: "Zero-shot (ZS)",             desc: "No held-out calibration data." },
-    { key: "fsu", short: "Few-shot unsupervised", long: "Few-shot unsupervised (FSU)", desc: "Calibration neural activity only, no behavioral labels." },
-    { key: "fss", short: "Few-shot supervised",   long: "Few-shot supervised (FSS)",   desc: "Calibration neural activity and behavioral labels." }
+    { key: "zs",  short: "Zero-shot",             long: "Zero-shot (ZS)",             desc: "The decoder is trained on the held-in days and applied to each held-out day as is. Its calibration slice is not used.",                        calib: { neural: false, beh: false } },
+    { key: "fsu", short: "Few-shot unsupervised", long: "Few-shot unsupervised (FSU)", desc: "The decoder adapts to each held-out day from the calibration slice's neural activity only. Its finger-position labels stay hidden.",      calib: { neural: true,  beh: false } },
+    { key: "fss", short: "Few-shot supervised",   long: "Few-shot supervised (FSS)",   desc: "The decoder adapts to each held-out day from the calibration slice's neural activity together with its finger-position labels.", calib: { neural: true,  beh: true  } }
   ];
+  // Data partition (after Fig. 1 of the FALCON paper, Karpowicz et al., 2024): the recording days split into
+  // held-in days, whose data trains the decoder, and later held-out days, each of which releases a small
+  // calibration slice (10%) and keeps the rest for evaluation. The three settings differ only in which part
+  // of the held-out calibration slice the decoder may use.
+  var PARTITION = { heldInDays: "days 1–4", heldOutDays: "days 5–8", calibFrac: 10 };
 
   // All rows: 10% calibration. (The paper's ensemble and 60%-label oracle entries are omitted.)
   // gf: adaptation is gradient-free (per setting list); ref: { cite, title, venue, url } or null = no associated publication (†).
@@ -98,9 +103,84 @@
   tip.addEventListener("mouseenter", function () { if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; } });
   tip.addEventListener("mouseleave", scheduleHide);
 
+  /* ---------- data-partition diagram (one per setting) ---------- */
+  function strip(kind, state, text) {
+    // kind: neural | beh ; state: on | off | input | scored
+    var d = el("div", "lb-pt-strip is-" + kind + " is-" + state);
+    if (text) d.appendChild(el("span", "lb-pt-strip-text", text));
+    return d;
+  }
+  function segment(cls, flex, strips) {
+    var sg = el("div", "lb-pt-seg " + cls);
+    sg.style.flex = flex + " 1 0";
+    strips.forEach(function (x) { sg.appendChild(x); });
+    return sg;
+  }
+  function renderPartition(setting) {
+    var c = setting.calib, f = PARTITION.calibFrac;
+    var wrap = el("div", "lb-pt");
+    wrap.setAttribute("role", "img");
+    wrap.setAttribute("aria-label", setting.long + ". " + setting.desc + " Held-in " + PARTITION.heldInDays +
+      ": neural activity and finger position both train the decoder. Held-out " + PARTITION.heldOutDays + ": the first " + f +
+      "% of each day is calibration (" + (c.neural ? (c.beh ? "neural activity and labels used" : "neural activity used, labels hidden") : "not used") +
+      "); the remaining " + (100 - f) + "% is evaluation, where neural activity is the input and finger position is scored by R².");
+
+    var head = el("div", "lb-pt-head");
+    head.appendChild(el("b", null, setting.long));
+    head.appendChild(el("span", null, setting.desc));
+    wrap.appendChild(head);
+
+    var grid = el("div", "lb-pt-grid");
+
+    // held-in days: everything trains the decoder, in every setting
+    var l1 = el("div", "lb-pt-label");
+    l1.appendChild(el("b", null, "Held-in"));
+    l1.appendChild(el("small", null, PARTITION.heldInDays));
+    grid.appendChild(l1);
+    var bar1 = el("div", "lb-pt-bar is-heldin");
+    bar1.appendChild(segment("is-train", 100, [strip("neural", "on", "neural activity"), strip("beh", "on", "finger position")]));
+    grid.appendChild(bar1);
+    var cap1 = el("div", "lb-pt-caps");
+    cap1.appendChild(el("span", "lb-pt-cap", "train decoder"));
+    grid.appendChild(el("div")); grid.appendChild(cap1);
+
+    // held-out days: calibration slice (setting-dependent) + evaluation
+    var l2 = el("div", "lb-pt-label");
+    l2.appendChild(el("b", null, "Held-out"));
+    l2.appendChild(el("small", null, PARTITION.heldOutDays));
+    grid.appendChild(l2);
+    var bar2 = el("div", "lb-pt-bar is-heldout");
+    bar2.appendChild(segment("is-calib", f, [strip("neural", c.neural ? "on" : "off"), strip("beh", c.beh ? "on" : "off")]));
+    bar2.appendChild(segment("is-eval", 100 - f, [strip("neural", "input", "neural activity → decoder"), strip("beh", "scored", "finger position · scored (R²)")]));
+    grid.appendChild(bar2);
+    var cap2 = el("div", "lb-pt-caps");
+    var cc = el("span", "lb-pt-cap is-calib", f + "% calibration · " + (c.neural ? (c.beh ? "adapt with labels" : "adapt, no labels") : "not used"));
+    cc.style.left = "0";
+    cap2.appendChild(cc);
+    var ce = el("span", "lb-pt-cap is-eval", (100 - f) + "% evaluation");
+    cap2.appendChild(ce);
+    grid.appendChild(el("div")); grid.appendChild(cap2);
+
+    wrap.appendChild(grid);
+
+    var leg = el("div", "lb-pt-legend");
+    [["is-neural is-on", "neural activity"], ["is-beh is-on", "finger-position labels"], ["is-neural is-off", "available, not used"], ["is-beh is-scored", "hidden, scored"]].forEach(function (it) {
+      var li = el("span", "lb-pt-leg");
+      li.appendChild(el("i", "lb-pt-strip " + it[0]));
+      li.appendChild(document.createTextNode(it[1]));
+      leg.appendChild(li);
+    });
+    var axis = el("span", "lb-pt-leg is-axis", "time within a day →");
+    leg.appendChild(axis);
+    wrap.appendChild(leg);
+    return wrap;
+  }
+
   /* ---------- ranked bars ---------- */
   function renderBars(key) {
     var setting = SETTINGS.filter(function (s) { return s.key === key; })[0];
+    var part = renderPartition(setting);
+    body.appendChild(part);
 
     var rows = ROWS.filter(function (r) { return r[key] && visible(r); })
       .sort(function (a, b) { return (b[key][0] - a[key][0]) || (a[key][1] - b[key][1]); });
@@ -199,7 +279,7 @@
     body.appendChild(chart);
     window.requestAnimationFrame(function () {
       // spread rows a little when the panel is taller than they need (matched-height layout), capped
-      var extra = body.clientHeight - chart.offsetHeight;
+      var extra = body.clientHeight - chart.offsetHeight - part.offsetHeight - 16;
       if (extra > 0 && rows.length > 1) chart.style.rowGap = Math.min(14, extra / rows.length) + "px";
       window.requestAnimationFrame(function () {
         pending.forEach(function (p, i) {
