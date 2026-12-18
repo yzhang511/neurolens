@@ -12,7 +12,7 @@
   ];
   // Data partition (FALCON, Karpowicz et al., 2024, §2.1 + appendix A.3.3): M2 has 4 held-in and 4 held-out sessions.
   // Held-in: the released 60% of each session pretrains the decoder (FALCON's held-in evaluation fold is not scored
-  // on this page, so it is not drawn). Held-out: first 10% released as calibration, middle 50% redacted, last 40%
+  // on this page, so it is not drawn). Held-out: first 10% released as calibration, middle 50% private (redacted), last 40%
   // evaluation — the R² in the bars. The three settings differ only in which part of the calibration slice is used.
   var PARTITION = { nHeldIn: 4, nHeldOut: 4, inCalib: 60, outCalib: 10, evalFrac: 40 };
 
@@ -125,10 +125,10 @@
     var wrap = el("div", "lb-pt");
     wrap.setAttribute("role", "img");
     wrap.title = setting.desc;
-    wrap.setAttribute("aria-label", setting.long + ". " + setting.desc + " " + P.nHeldIn + " pretraining days: neural activity and behavior labels train the decoder. " +
+    wrap.setAttribute("aria-label", setting.long + ". " + setting.desc + " " + P.nHeldIn + " pretraining days: neural activity and behavior train the decoder. " +
       P.nHeldOut + " held-out days: the first " + P.outCalib + "% of each is calibration (" +
-      (c.neural ? (c.beh ? "neural activity and labels used" : "neural activity used, labels hidden") : "not used") +
-      "), the middle " + outRedacted + "% is withheld, the last " + P.evalFrac + "% is the test span scored by R².");
+      (c.neural ? (c.beh ? "neural activity and behavior used" : "neural activity used, behavior hidden") : "not used") +
+      "), the middle " + outRedacted + "% is private, the last " + P.evalFrac + "% is the test span scored by R².");
 
     var days = el("div", "lb-pt-days");
     var i;
@@ -141,12 +141,11 @@
     }
     for (i = 0; i < P.nHeldOut; i++) {
       var o = el("div", "lb-pt-day is-out");
-      o.title = "held-out day " + (P.nHeldIn + i + 1) + " · first " + P.outCalib + "% calibration · middle " + outRedacted + "% withheld · last " + P.evalFrac + "% test";
+      o.title = "held-out day " + (P.nHeldIn + i + 1) + " · first " + P.outCalib + "% calibration · middle " + outRedacted + "% private · last " + P.evalFrac + "% test";
       o.appendChild(dayLabel(P.nHeldIn + i + 1));
       o.appendChild(lanes("is-calib" + ((c.neural || c.beh) ? " is-used" : ""), P.outCalib, c.neural ? "calib" : "off", c.beh ? "calib" : "off"));
-      var red = box("lb-pt-redacted", outRedacted);
-      if (i === 0) red.appendChild(el("span", "lb-pt-pct", "◂ " + P.outCalib + "% calibration"));
-      o.appendChild(red);
+      if (i === 0) o.appendChild(el("span", "lb-pt-pct", P.outCalib + "% calibration"));
+      o.appendChild(box("lb-pt-redacted", outRedacted));
       o.appendChild(box("lb-pt-eval", P.evalFrac));
       days.appendChild(o);
     }
@@ -159,7 +158,7 @@
     wrap.appendChild(groups);
 
     var leg = el("div", "lb-pt-legend");
-    [["lb-pt-lane is-neural is-on", "neural"], ["lb-pt-lane is-beh is-on", "labels"], ["lb-pt-lane is-neural is-calib", "calibration"], ["lb-pt-redacted", "withheld"], ["lb-pt-eval", "test"]].forEach(function (it) {
+    [["lb-pt-lane is-neural is-on", "neural"], ["lb-pt-lane is-beh is-on", "behavior"], ["lb-pt-lane is-neural is-calib", "calibration"], ["lb-pt-redacted", "private"], ["lb-pt-eval", "test"]].forEach(function (it) {
       var li = el("span", "lb-pt-leg");
       li.appendChild(el("i", it[0]));
       li.appendChild(document.createTextNode(it[1]));
