@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/style.css?v=33">
+  <link rel="stylesheet" href="static/style.css?v=34">
 </head>
 <body>
 
@@ -193,8 +193,15 @@
 
   <section id="model">
     <h2>How NeuroLens works</h2>
-    <p class="model-intro">NeuroLens is a self-supervised model that learns task-relevant neural representations by predicting <em>future latent embeddings</em>, not future spikes. A day-adaptive encoder maps each day's changing population into a common latent space, and an autoregressive predictor shared across days extracts the temporally predictable structure. Click a component in the diagram, or step through the pills, to see what each part does. The layout follows Figure&nbsp;1 of the paper.</p>
+    <p class="model-intro">NeuroLens is a self-supervised model that learns task-relevant neural representations by predicting <em>future latent embeddings</em>, not future spikes. A day-adaptive encoder maps each day's changing population into a common latent space, and an autoregressive predictor shared across days extracts the temporally predictable structure. Click a component in the diagram, or step through the pills, to see what each part does. The switch above the diagram flips panels B and C between the two day-adaptation mechanisms in the paper: calibration-based neuron signatures for spike-sorted Neuropixels units, and a per-day FiLM adapter for multi-unit Utah-array channels. The layout follows Figure&nbsp;1 of the paper.</p>
     <figure class="model-figure" id="model-figure" aria-label="Interactive diagram of the NeuroLens architecture: (A) model overview, (B) calibration-based neuron signatures, (C) the day-adaptive cross-attention encoder.">
+      <div class="model-mode" role="group" aria-label="Which adaptation mechanism panels B and C show">
+        <span class="model-mode-label">Day adaptation for</span>
+        <div class="model-mode-seg">
+          <button type="button" class="model-mode-btn is-active" data-mode="neuron" aria-pressed="true">Spike-sorted neurons <span class="model-mode-sub">Neuropixels · neuron signatures</span></button>
+          <button type="button" class="model-mode-btn" data-mode="film" aria-pressed="false">Multi-unit channels <span class="model-mode-sub">Utah arrays · per-day FiLM</span></button>
+        </div>
+      </div>
       <div class="model-scroll-hint">Swipe sideways to see the whole diagram</div>
       <div class="model-scroll">
       <svg class="model-svg" viewBox="0 0 760 346" role="group" aria-label="NeuroLens architecture diagram">
@@ -299,7 +306,9 @@
 
         <!-- ================= Panel B: calibration ================= -->
         <rect class="mp-frame" x="4" y="140" width="366" height="202" rx="9"/>
-        <text class="mp-panel" x="12" y="156">B</text><rect class="mp-chip" x="24" y="146" width="56" height="14" rx="7"/><text class="mp-chiptxt" x="52" y="156" text-anchor="middle">Calibration</text>
+        <text class="mp-panel" x="12" y="156">B</text>
+        <g class="mp-mode mp-mode-neuron">
+        <rect class="mp-chip" x="24" y="146" width="56" height="14" rx="7"/><text class="mp-chiptxt" x="52" y="156" text-anchor="middle">Calibration</text>
 
         <g class="mp" data-part="calib" tabindex="0" role="button" aria-label="Calibration trials and neuron signatures: firing-rate statistics, autocorrelogram, population coupling">
           <text class="mp-title" x="18" y="184">K calibration trials</text>
@@ -365,9 +374,13 @@
           <text class="mp-title" x="342" y="269" text-anchor="middle">embedding</text>
         </g>
 
+        </g><!-- /mp-mode-neuron (B) -->
+
         <!-- ================= Panel C: day-adaptive encoder ================= -->
         <rect class="mp-frame" x="382" y="140" width="374" height="202" rx="9"/>
-        <text class="mp-panel" x="390" y="156">C</text><rect class="mp-chip" x="402" y="146" width="104" height="14" rx="7"/><text class="mp-chiptxt" x="454" y="156" text-anchor="middle">Day-adaptive encoder</text>
+        <text class="mp-panel" x="390" y="156">C</text>
+        <g class="mp-mode mp-mode-neuron">
+        <rect class="mp-chip" x="402" y="146" width="104" height="14" rx="7"/><text class="mp-chiptxt" x="454" y="156" text-anchor="middle">Day-adaptive encoder</text>
 
         <g class="mp" data-part="input" tabindex="-1" aria-hidden="true">
           <rect class="mp-raster mp-raster-col" data-seed="41" x="400" y="190" width="12" height="72" rx="1.5"/>
@@ -421,6 +434,102 @@
           <rect class="mp-tok" x="735" y="221" width="10" height="10"/>
           <text class="mp-var" x="740" y="258" text-anchor="middle">z<tspan class="mp-sub" dy="2.5">t</tspan></text>
         </g>
+        </g><!-- /mp-mode-neuron (C) -->
+
+        <!-- ================= Channel-drift mode (Utah arrays): per-day FiLM ================= -->
+        <g class="mp-mode mp-mode-film">
+        <!-- Panel B, channel mode -->
+        <rect class="mp-chip" x="24" y="146" width="56" height="14" rx="7"/><text class="mp-chiptxt" x="52" y="156" text-anchor="middle">Calibration</text>
+        <g class="mp" data-part="calib" tabindex="0" role="button" aria-label="Calibration trials and per-channel statistics">
+          <text class="mp-title" x="18" y="184">K calibration trials</text>
+          <text class="mp-muted" x="18" y="194">from day d</text>
+          <rect class="mp-stack" x="30" y="204" width="54" height="54" rx="2"/>
+          <rect class="mp-stack" x="26" y="208" width="54" height="54" rx="2"/>
+          <rect class="mp-raster mp-raster-tall" data-seed="51" x="22" y="212" width="54" height="54" rx="2"/>
+          <text class="mp-muted" x="49" y="277" text-anchor="middle">T time bins</text>
+          <text class="mp-muted" x="15" y="239" text-anchor="middle" transform="rotate(-90 15 239)">N<tspan class="mp-sub" dy="2">d</tspan><tspan dy="-2"> channels</tspan></text>
+          <path class="mp-arrow" d="M80 236 H98"/>
+          <text class="mp-title" x="100" y="190">Per-channel statistics</text>
+          <g class="mp-grid" data-x="100" data-y="196" data-rows="9" data-cols="5" data-cw="10" data-ch="6" data-seed="52"></g>
+          <rect class="mp-inset-outline" x="100" y="196" width="50" height="54" rx="2"/>
+          <text class="mp-muted" x="125" y="259" text-anchor="middle">5 statistics per channel</text>
+          <text class="mp-muted" x="125" y="269" text-anchor="middle">averaged over trials</text>
+          <text class="mp-muted" x="125" y="285" text-anchor="middle">counts: rate stats</text>
+          <text class="mp-muted" x="125" y="295" text-anchor="middle">SBP: location, spread,</text>
+          <text class="mp-muted" x="125" y="305" text-anchor="middle">skew, tail, magnitude</text>
+        </g>
+        <g class="mp" data-part="identity" tabindex="0" role="button" aria-label="Channel-embedding MLP, per-modality average, day context vector and FiLM hypernetwork">
+          <path class="mp-arrow" d="M152 223 H166"/>
+          <rect class="mp-box" x="168" y="206" width="62" height="34" rx="7"/>
+          <text class="mp-boxtxt" x="199" y="220" text-anchor="middle">Channel</text>
+          <text class="mp-boxtxt" x="199" y="232" text-anchor="middle">embed. MLP</text>
+          <path class="mp-arrow" d="M232 223 H246"/>
+          <g class="mp-col" data-x="249" data-y="196" data-n="5" data-step="9" data-fill="#7c9cff" data-size="8"></g>
+          <g class="mp-col" data-x="249" data-y="247" data-n="2" data-step="9" data-fill="#f0b36a" data-size="8"></g>
+          <text class="mp-muted" x="261" y="202">spike counts</text>
+          <text class="mp-muted" x="246" y="258" text-anchor="end">SBP</text>
+          <text class="mp-muted" x="253" y="282" text-anchor="middle">average</text>
+          <text class="mp-muted" x="253" y="292" text-anchor="middle">per modality</text>
+          <path class="mp-dash" d="M268 220 H284"/>
+          <path class="mp-dash" d="M268 252 L284 226"/>
+          <rect class="mp-tok mp-tok-rose" x="287" y="218" width="10" height="10"/>
+          <text class="mp-var" x="292" y="243" text-anchor="middle">c<tspan class="mp-sup" dy="-3.5">(d)</tspan></text>
+          <text class="mp-muted" x="292" y="254" text-anchor="middle">day context</text>
+          <path class="mp-arrow" d="M299 223 H310"/>
+          <rect class="mp-box" x="312" y="206" width="52" height="34" rx="7"/>
+          <text class="mp-boxtxt" x="338" y="220" text-anchor="middle">Hyper-</text>
+          <text class="mp-boxtxt" x="338" y="232" text-anchor="middle">network <tspan class="mp-fn">h</tspan><tspan class="mp-sub" dy="2.5">ℓ</tspan></text>
+          <rect class="mp-tok mp-tok-sagelight" x="324" y="252" width="9" height="9"/>
+          <rect class="mp-tok mp-tok-warm" x="341" y="252" width="9" height="9"/>
+          <text class="mp-var" x="328" y="275" text-anchor="middle">γ<tspan class="mp-sub" dy="2.5">ℓ</tspan></text>
+          <text class="mp-var" x="346" y="275" text-anchor="middle">β<tspan class="mp-sub" dy="2.5">ℓ</tspan></text>
+          <text class="mp-muted" x="338" y="288" text-anchor="middle">per encoder</text>
+          <text class="mp-muted" x="338" y="298" text-anchor="middle">layer ℓ, per day</text>
+          <text class="mp-muted" x="190" y="326" text-anchor="middle">shared across days · no weight update on a new day</text>
+          <path class="mp-dash mp-dash-sage" d="M338 262 V 310 H 470 V 268"/>
+          <path class="mp-dash mp-dash-sage" d="M470 310 H 566 V 268"/>
+        </g>
+
+        <!-- Panel C, channel mode: MLP encoder with per-day FiLM -->
+        <rect class="mp-chip" x="402" y="146" width="112" height="14" rx="7"/><text class="mp-chiptxt" x="458" y="156" text-anchor="middle">MLP encoder · per-day FiLM</text>
+        <g class="mp" data-part="input" tabindex="-1" aria-hidden="true">
+          <rect class="mp-raster mp-raster-col" data-seed="61" x="400" y="190" width="12" height="72" rx="1.5"/>
+          <text class="mp-var" x="406" y="276" text-anchor="middle">x<tspan class="mp-sub" dy="2.5">t</tspan></text>
+          <text class="mp-muted" x="393" y="226" text-anchor="middle" transform="rotate(-90 393 226)">N<tspan class="mp-sub" dy="2">d</tspan><tspan dy="-2"> channels</tspan></text>
+          <text class="mp-muted" x="406" y="290" text-anchor="middle">spike counts</text>
+          <text class="mp-muted" x="406" y="300" text-anchor="middle">+ SBP</text>
+        </g>
+        <g class="mp" data-part="encoder" tabindex="-1" aria-hidden="true">
+          <text class="mp-title" x="568" y="180" text-anchor="middle">FiLM: <tspan class="mp-fn">h̃</tspan><tspan class="mp-sub" dy="2.5">ℓ</tspan><tspan dy="-2.5"> = (1 + </tspan><tspan class="mp-fn">γ</tspan><tspan class="mp-sub" dy="2.5">ℓ</tspan><tspan dy="-2.5">) ⊙ </tspan><tspan class="mp-fn">h</tspan><tspan class="mp-sub" dy="2.5">ℓ</tspan><tspan dy="-2.5"> + </tspan><tspan class="mp-fn">β</tspan><tspan class="mp-sub" dy="2.5">ℓ</tspan></text>
+          <path class="mp-arrow" d="M414 226 H432"/>
+          <rect class="mp-box" x="434" y="206" width="72" height="38" rx="7"/>
+          <text class="mp-boxtxt" x="470" y="221" text-anchor="middle">Read-in</text>
+          <text class="mp-boxtxt" x="470" y="234" text-anchor="middle">linear · GELU</text>
+          <rect class="mp-film" x="440" y="246" width="60" height="12" rx="6"/>
+          <text class="mp-filmtxt" x="470" y="255" text-anchor="middle">FiLM <tspan class="mp-fn">γ</tspan><tspan class="mp-sub" dy="2">1</tspan><tspan dy="-2">, </tspan><tspan class="mp-fn">β</tspan><tspan class="mp-sub" dy="2">1</tspan></text>
+          <path class="mp-arrow" d="M508 226 H528"/>
+          <rect class="mp-box" x="530" y="206" width="72" height="38" rx="7"/>
+          <text class="mp-boxtxt" x="566" y="221" text-anchor="middle">Hidden</text>
+          <text class="mp-boxtxt" x="566" y="234" text-anchor="middle">linear · GELU</text>
+          <rect class="mp-film" x="536" y="246" width="60" height="12" rx="6"/>
+          <text class="mp-filmtxt" x="566" y="255" text-anchor="middle">FiLM <tspan class="mp-fn">γ</tspan><tspan class="mp-sub" dy="2">2</tspan><tspan dy="-2">, </tspan><tspan class="mp-fn">β</tspan><tspan class="mp-sub" dy="2">2</tspan></text>
+          <text class="mp-muted" x="566" y="290" text-anchor="middle">each layer's features are scaled and shifted by the day's (<tspan class="mp-fn">γ</tspan>, <tspan class="mp-fn">β</tspan>);</text>
+          <text class="mp-muted" x="566" y="300" text-anchor="middle">the layer weights themselves are shared across days</text>
+          <text class="mp-muted" x="518" y="326" text-anchor="middle">no cross-attention: multi-unit channels have no reliable per-unit signature</text>
+        </g>
+        <g class="mp" data-part="latents" tabindex="-1" aria-hidden="true">
+          <path class="mp-arrow" d="M604 226 H664"/>
+          <text class="mp-muted" x="634" y="218" text-anchor="middle">linear</text>
+          <text class="mp-title" x="700" y="176" text-anchor="middle">Neural latent</text>
+          <text class="mp-title" x="700" y="186" text-anchor="middle">tokens</text>
+          <rect class="mp-tok" x="667" y="221" width="10" height="10"/>
+          <text class="mp-var" x="672" y="258" text-anchor="middle">z<tspan class="mp-sub" dy="2.5">t</tspan></text>
+          <path class="mp-dash mp-dash-acc" d="M683 226 H 716"/>
+          <text class="mp-muted" x="720" y="229">to the</text>
+          <text class="mp-muted" x="720" y="239">shared AR</text>
+          <text class="mp-muted" x="720" y="249">predictor</text>
+        </g>
+        </g><!-- /mp-mode-film -->
       </svg>
       </div>
       <div class="model-steps" role="tablist" aria-label="Model components"></div>
@@ -435,7 +544,7 @@
         </div>
         <p class="model-card-body"></p>
       </div>
-      <figcaption>Redrawn from Figure&nbsp;1 of the paper: (A) model overview, (B) calibration-based neuron signatures, (C) the day-adaptive cross-attention encoder. Hover or click a component, or use the pills, to highlight it and read what it does.</figcaption>
+      <figcaption>Redrawn from Figure&nbsp;1 of the paper: (A) model overview, (B) calibration, (C) the day-adaptive encoder. The switch picks the adaptation mechanism: neuron signatures feeding a cross-attention encoder for spike-sorted units, or per-day FiLM parameters modulating an MLP encoder for multi-unit channels. Hover or click a component, or use the pills, to highlight it and read what it does.</figcaption>
     </figure>
   </section>
 
@@ -460,6 +569,6 @@
 
 <script src="static/leaderboard.js?v=23" defer></script>
 <script src="static/falcon_task.js?v=18" defer></script>
-<script src="static/model_diagram.js?v=1" defer></script>
+<script src="static/model_diagram.js?v=2" defer></script>
 </body>
 </html>
