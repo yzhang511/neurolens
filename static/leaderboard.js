@@ -10,11 +10,11 @@
     { key: "fsu", short: "Few-shot unsupervised", long: "Few-shot unsupervised (FSU)", desc: "The decoder adapts to each held-out day from the calibration slice's neural activity only. Its finger-position labels stay hidden.",      calib: { neural: true,  beh: false } },
     { key: "fss", short: "Few-shot supervised",   long: "Few-shot supervised (FSS)",   desc: "The decoder adapts to each held-out day from the calibration slice's neural activity together with its finger-position labels.", calib: { neural: true,  beh: true  } }
   ];
-  // Data partition (after Fig. 1 of the FALCON paper, Karpowicz et al., 2024): the recording days split into
-  // held-in days, whose data trains the decoder, and later held-out days, each of which releases a small
-  // calibration slice (10%) and keeps the rest for evaluation. The three settings differ only in which part
-  // of the held-out calibration slice the decoder may use.
-  var PARTITION = { nHeldIn: 4, nHeldOut: 4, calibFrac: 10 };
+  // Data partition (FALCON, Karpowicz et al., 2024, §2.1 + appendix A.3.3): M2 has 4 held-in and 4 held-out sessions.
+  // Held-in: first 60% of each session released as calibration, last 40% withheld for evaluation.
+  // Held-out: first 10% released as calibration, middle 50% redacted (never released), last 40% withheld for evaluation.
+  // The three settings differ only in which part of the held-out calibration slice the decoder may use.
+  var PARTITION = { nHeldIn: 4, nHeldOut: 4, inCalib: 60, outCalib: 10, evalFrac: 40 };
 
   // All rows: 10% calibration. (The paper's ensemble and 60%-label oracle entries are omitted.)
   // gf: adaptation is gradient-free (per setting list); ref: { cite, title, venue, url } or null = no associated publication (†).
@@ -105,54 +105,65 @@
 
   /* ---------- data-partition diagram: the 8 days to scale, two lanes (neural / labels) per day ---------- */
   function lane(kind, state) { return el("i", "lb-pt-lane is-" + kind + " is-" + state); }
+  function dayLabel(n) {
+    var sp = el("span", "lb-pt-dayname");
+    sp.appendChild(el("span", "is-long", "session " + n));
+    sp.appendChild(el("span", "is-short", "s" + n));
+    return sp;
+  }
+  function lanes(cls, width, neuralOn, behOn) {
+    var d = el("div", cls);
+    d.style.flex = width + " 1 0";
+    d.appendChild(lane("neural", neuralOn ? "on" : "off"));
+    d.appendChild(lane("beh", behOn ? "on" : "off"));
+    return d;
+  }
+  function box(cls, width) { var d = el("div", cls); d.style.flex = width + " 1 0"; return d; }
   function renderPartition(setting) {
-    var c = setting.calib, f = PARTITION.calibFrac, nIn = PARTITION.nHeldIn, nOut = PARTITION.nHeldOut;
+    var c = setting.calib, P = PARTITION, outRedacted = 100 - P.outCalib - P.evalFrac;
     var wrap = el("div", "lb-pt");
     wrap.setAttribute("role", "img");
     wrap.title = setting.desc;
-    wrap.setAttribute("aria-label", setting.long + ". " + setting.desc + " " + nIn + " held-in days: neural activity and behavior labels train the decoder. " +
-      nOut + " held-out days: the first " + f + "% of each day is calibration (" +
+    wrap.setAttribute("aria-label", setting.long + ". " + setting.desc + " " + P.nHeldIn + " held-in sessions: the first " + P.inCalib +
+      "% of each (neural activity and behavior labels) trains the decoder, the last " + P.evalFrac + "% is evaluation. " +
+      P.nHeldOut + " held-out sessions: the first " + P.outCalib + "% is calibration (" +
       (c.neural ? (c.beh ? "neural activity and labels used" : "neural activity used, labels hidden") : "not used") +
-      "), the remaining " + (100 - f) + "% is the test span.");
+      "), the middle " + outRedacted + "% is withheld, the last " + P.evalFrac + "% is evaluation.");
 
     var days = el("div", "lb-pt-days");
     var i;
-    for (i = 0; i < nIn; i++) {
+    for (i = 0; i < P.nHeldIn; i++) {
       var d = el("div", "lb-pt-day is-in");
-      d.title = "held-in day " + (i + 1) + " · all of it trains the decoder";
-      d.appendChild(el("span", "lb-pt-dayname", "day " + (i + 1)));
-      d.appendChild(lane("neural", "on"));
-      d.appendChild(lane("beh", "on"));
+      d.title = "held-in session " + (i + 1) + " · first " + P.inCalib + "% trains the decoder · last " + P.evalFrac + "% evaluation";
+      d.appendChild(dayLabel(i + 1));
+      d.appendChild(lanes("lb-pt-calib", P.inCalib, true, true));
+      d.appendChild(box("lb-pt-eval", P.evalFrac));
       days.appendChild(d);
     }
-    for (i = 0; i < nOut; i++) {
+    for (i = 0; i < P.nHeldOut; i++) {
       var o = el("div", "lb-pt-day is-out");
-      o.title = "held-out day " + (nIn + i + 1) + " · first " + f + "% calibration, rest is test";
-      o.appendChild(el("span", "lb-pt-dayname", "day " + (nIn + i + 1)));
-      var cal = el("div", "lb-pt-calib" + ((c.neural || c.beh) ? " is-used" : ""));
-      cal.style.width = f + "%";
-      cal.appendChild(lane("neural", c.neural ? "on" : "off"));
-      cal.appendChild(lane("beh", c.beh ? "on" : "off"));
-      o.appendChild(cal);
-      var ev = el("div", "lb-pt-eval");
-      ev.style.width = (100 - f) + "%";
-      if (i === 0) ev.appendChild(el("span", "lb-pt-pct", "◂ " + f + "%"));
-      o.appendChild(ev);
+      o.title = "held-out session " + (P.nHeldIn + i + 1) + " · first " + P.outCalib + "% calibration · middle " + outRedacted + "% withheld · last " + P.evalFrac + "% evaluation";
+      o.appendChild(dayLabel(P.nHeldIn + i + 1));
+      o.appendChild(lanes("lb-pt-calib" + ((c.neural || c.beh) ? " is-used" : ""), P.outCalib, c.neural, c.beh));
+      var red = box("lb-pt-redacted", outRedacted);
+      if (i === 0) red.appendChild(el("span", "lb-pt-pct", "◂ " + P.outCalib + "%"));
+      o.appendChild(red);
+      o.appendChild(box("lb-pt-eval", P.evalFrac));
       days.appendChild(o);
     }
     wrap.appendChild(days);
 
     var groups = el("div", "lb-pt-groups");
-    var gIn = el("div", "lb-pt-group", "held-in"); gIn.style.flex = nIn + " 1 0";
-    var gOut = el("div", "lb-pt-group", "held-out"); gOut.style.flex = nOut + " 1 0";
+    var gIn = el("div", "lb-pt-group", "held-in"); gIn.style.flex = P.nHeldIn + " 1 0";
+    var gOut = el("div", "lb-pt-group", "held-out"); gOut.style.flex = P.nHeldOut + " 1 0";
     groups.appendChild(gIn); groups.appendChild(gOut);
     wrap.appendChild(groups);
 
     var leg = el("div", "lb-pt-legend");
-    [["neural", "on", "neural"], ["beh", "on", "labels"], ["eval", "", "test"]].forEach(function (it) {
+    [["lb-pt-lane is-neural is-on", "neural"], ["lb-pt-lane is-beh is-on", "labels"], ["lb-pt-redacted", "withheld"], ["lb-pt-eval", "test"]].forEach(function (it) {
       var li = el("span", "lb-pt-leg");
-      li.appendChild(el("i", "lb-pt-lane is-" + it[0] + (it[1] ? " is-" + it[1] : "")));
-      li.appendChild(document.createTextNode(it[2]));
+      li.appendChild(el("i", it[0]));
+      li.appendChild(document.createTextNode(it[1]));
       leg.appendChild(li);
     });
     wrap.appendChild(leg);

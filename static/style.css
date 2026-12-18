@@ -89,30 +89,29 @@ footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; text-alig
 .lb-check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 .lb-check input { accent-color: var(--accent); margin: 0; }
 
-/* data-partition diagram: the 8 recording days to scale, two lanes (neural / labels) per day */
+/* data-partition diagram: the 8 FALCON M2 sessions to scale, two lanes (neural / labels) in each released slice */
 .lb-pt { margin: 0 0 16px; animation: lb-pt-in .25s ease-out; cursor: help; }
 @keyframes lb-pt-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
-.lb-pt-days { display: flex; gap: 4px; min-width: 0; }
-.lb-pt-day { position: relative; flex: 1 1 0; min-width: 0; height: 26px; display: flex; flex-direction: column; gap: 3px; }
-.lb-pt-day.is-out { flex-direction: row; gap: 2px; }
+.lb-pt-days { display: flex; gap: 4px; min-width: 0; margin-top: 16px; }
+.lb-pt-day { position: relative; flex: 1 1 0; min-width: 0; height: 26px; display: flex; gap: 2px; }
+.lb-pt-dayname { position: absolute; left: 0; right: 0; top: -14px; text-align: center; font-size: 0.64rem; line-height: 1; color: var(--muted); white-space: nowrap; overflow: hidden; }
+.lb-pt-dayname .is-short { display: none; }
 .lb-pt-lane { display: block; flex: 1 1 0; min-height: 0; border-radius: 3px; }
 .lb-pt-lane.is-neural.is-on { background: var(--accent); }
 .lb-pt-lane.is-beh.is-on { background: #f47230; }
 .lb-pt-lane.is-off { background: repeating-linear-gradient(135deg, var(--lb-ctx) 0 2px, transparent 2px 5px); box-shadow: inset 0 0 0 1px var(--lb-ctx-2); }
-.lb-pt-calib { display: flex; flex-direction: column; gap: 3px; min-width: 6px; height: 100%; }
+.lb-pt-calib { display: flex; flex-direction: column; gap: 3px; min-width: 5px; height: 100%; }
 .lb-pt-calib.is-used .lb-pt-lane.is-on { box-shadow: 0 0 8px rgba(255,255,255,0.18); }
-.lb-pt-eval, .lb-pt-lane.is-eval { height: 100%; border-radius: 4px; border: 1px dashed var(--lb-ctx-2); background: repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 8px); }
-.lb-pt-dayname { position: absolute; left: 0; right: 0; top: -14px; text-align: center; font-size: 0.64rem; line-height: 1; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: clip; }
-.lb-pt-eval { position: relative; display: flex; align-items: center; }
+.lb-pt-eval { position: relative; height: 100%; min-width: 0; border-radius: 4px; border: 1px dashed var(--lb-ctx-2); background: repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 8px); }
+.lb-pt-redacted { position: relative; height: 100%; min-width: 0; border-radius: 4px; background: #0f1015; box-shadow: inset 0 0 0 1px var(--lb-grid); display: flex; align-items: center; }
 .lb-pt-pct { padding-left: 4px; font-size: 0.62rem; line-height: 1; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.lb-pt-days { margin-top: 16px; }
 .lb-pt-groups { display: flex; gap: 4px; margin-top: 5px; }
 .lb-pt-group { position: relative; min-width: 0; text-align: center; font-size: 0.72rem; font-weight: 600; color: var(--fg); padding-top: 6px; }
 .lb-pt-group::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; border: 1px solid var(--lb-ctx-2); border-top: 0; border-radius: 0 0 4px 4px; }
-.lb-pt-legend { display: flex; gap: 14px; margin-top: 8px; font-size: 0.7rem; color: var(--muted); align-items: center; }
+.lb-pt-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 0.7rem; color: var(--muted); align-items: center; }
 .lb-pt-leg { display: inline-flex; align-items: center; gap: 6px; }
-.lb-pt-leg .lb-pt-lane { width: 16px; height: 8px; flex: none; }
-.lb-pt-leg .lb-pt-lane.is-eval { height: 8px; border-radius: 2px; }
+.lb-pt-leg i { display: inline-block; width: 16px; height: 8px; flex: none; border-radius: 2px; }
+.lb-pt-leg .lb-pt-redacted { box-shadow: inset 0 0 0 1px var(--lb-ctx-2); }
 
 .lb-chart { display: flex; flex-direction: column; }
 .lb-row, .lb-axis { display: grid; grid-template-columns: 30px 170px minmax(0, 1fr) 104px; align-items: center; column-gap: 12px; }
@@ -185,9 +184,11 @@ footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; text-alig
   .lb-axis .lb-name, .lb-axis .lb-rank, .lb-axis .lb-val { display: none; }
   .lb-val .delta { display: none; }
   .lb-pt-days { gap: 3px; }
-  .lb-pt-day.is-out { gap: 1px; }
+  .lb-pt-day { gap: 1px; }
   .lb-pt-group { font-size: 0.64rem; }
-  .lb-pt-dayname { font-size: 0.56rem; }
+  .lb-pt-dayname { font-size: 0.6rem; }
+  .lb-pt-dayname .is-long { display: none; }
+  .lb-pt-dayname .is-short { display: inline; }
   .lb-pt-pct { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
