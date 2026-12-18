@@ -70,7 +70,9 @@ footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; text-alig
 .task-label span { white-space: nowrap; }
 .lb-task > .task-label:first-child { padding-top: 9px; padding-bottom: 6px; }
 .task-label span:last-child { text-transform: none; letter-spacing: 0; color: #6c707c; }
-.sw { display: inline-block; width: 10px; height: 3px; border-radius: 2px; vertical-align: middle; margin: 0 4px 0 6px; }
+.sw { display: inline-block; width: 10px; height: 3px; border-radius: 2px; vertical-align: middle; margin: 0 5px 0 0; }
+.task-legend { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; line-height: 1.2; }
+.task-days { display: block; width: calc(100% - 20px); margin: 0 10px 2px; height: auto; }
 .sw-idx { background: #7c9cff; } .sw-mrs { background: #f47230; }
 #falcon-leaderboard {
   position: relative; background: linear-gradient(180deg, var(--card-2), var(--card)); border: 1px solid var(--line);

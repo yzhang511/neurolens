@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/style.css?v=13">
+  <link rel="stylesheet" href="static/style.css?v=14">
 </head>
 <body>
 
@@ -55,6 +55,31 @@
     <div class="lb-layout">
       <figure id="falcon-task" class="lb-task" data-clip="static/falcon_m2_clip.json?v=12" aria-label="The FALCON M2 task: a monkey moves its index finger and its middle-ring-small finger group to cued targets on a screen while a Utah array records motor cortex. Below, a 12-second clip of real recorded spikes from 96 channels and the measured finger positions replays in a loop.">
         <div class="task-label"><span>M2 · finger movements</span></div>
+        <svg class="task-days" viewBox="0 0 230 30" width="100%" aria-label="FALCON M2 recording days: 4 held-in days with 7 sessions used for training, then 4 held-out days with 6 sessions used for evaluation; the clip below is from the last held-out day.">
+          <g>
+            <rect x="11" y="10.5" width="10" height="3.5" rx="1" fill="#6c707c"/>
+            <rect x="11" y="5.5" width="10" height="3.5" rx="1" fill="#6c707c"/>
+            <rect x="33" y="10.5" width="10" height="3.5" rx="1" fill="#6c707c"/>
+            <rect x="33" y="5.5" width="10" height="3.5" rx="1" fill="#6c707c"/>
+            <rect x="55" y="10.5" width="10" height="3.5" rx="1" fill="#6c707c"/>
+            <rect x="55" y="5.5" width="10" height="3.5" rx="1" fill="#6c707c"/>
+            <rect x="77" y="10.5" width="10" height="3.5" rx="1" fill="#6c707c"/>
+            <line x1="8" y1="17" x2="90" y2="17" stroke="#3a3d48" stroke-width="1"/>
+            <text x="49" y="28" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.4" fill="#9b9fab">held-in · 4 days, 7 sessions</text>
+          </g>
+          <path d="M100 17 h 18" stroke="#3a3d48" stroke-width="1"/><path d="M116 14.5 l 3 2.5 l -3 2.5" fill="none" stroke="#3a3d48" stroke-width="1"/>
+          <g>
+            <rect x="135" y="10.5" width="10" height="3.5" rx="1" fill="#7c9cff"/>
+            <rect x="135" y="5.5" width="10" height="3.5" rx="1" fill="#7c9cff"/>
+            <rect x="157" y="10.5" width="10" height="3.5" rx="1" fill="#7c9cff"/>
+            <rect x="179" y="10.5" width="10" height="3.5" rx="1" fill="#7c9cff"/>
+            <rect x="201" y="10.5" width="10" height="3.5" rx="1" fill="#7c9cff" stroke="#ececf1" stroke-width="0.8"/>
+            <rect x="201" y="5.5" width="10" height="3.5" rx="1" fill="#7c9cff" stroke="#ececf1" stroke-width="0.8"/>
+            <line x1="132" y1="17" x2="222" y2="17" stroke="#3a3d48" stroke-width="1"/>
+            <text x="173" y="28" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.4" fill="#9b9fab">held-out · 4 days, 6 sessions</text>
+          </g>
+          <path d="M203 21.5 l 3 -3.5 l 3 3.5 z" fill="#ececf1" opacity="0.85"/>
+        </svg>
         <svg viewBox="0 0 300 200" width="100%" role="img" aria-hidden="true">
           <defs>
             <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0d14"/><stop offset="1" stop-color="#05060a"/></linearGradient>
@@ -162,9 +187,9 @@
           <circle id="t-mrs" cx="268" cy="92" r="4" fill="none" stroke="#f47230" stroke-width="1.8"/>
         </g>
         </svg>
-        <div class="task-label"><span>neural activity · 96 ch</span></div>
+        <div class="task-label"><span>neural activity</span></div>
         <div class="task-raster-wrap"><canvas class="task-raster" aria-hidden="true"></canvas></div>
-        <div class="task-label"><span>finger position</span><span><i class="sw sw-idx"></i>index <i class="sw sw-mrs"></i>MRS</span></div>
+        <div class="task-label"><span>finger position</span><span class="task-legend"><span><i class="sw sw-idx"></i>index</span><span><i class="sw sw-mrs"></i>middle-ring-small</span></span></div>
         <canvas class="task-traces" aria-hidden="true"></canvas>
       </figure>
       <div id="falcon-leaderboard" aria-live="polite"></div>
