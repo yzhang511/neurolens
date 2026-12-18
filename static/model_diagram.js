@@ -17,7 +17,7 @@
   var PARTS = [
     { id: "overview", label: "Overview", title: "The whole pipeline",
       groups: "all",
-      body: "(A) A day-adaptive encoder maps the spike counts of whatever neurons were recorded that day, one time bin at a time, into latent tokens in a space shared across days. An autoregressive predictor, also shared across days, predicts each latent from the ones before it. Training minimises the latent-prediction error plus a SIGReg term that prevents collapse. (B&ndash;C) Inside the encoder, each neuron's identity comes from calibration-trial signatures rather than a fixed ID, so the same cross-attention encoder adapts to populations it has never seen. For multi-unit Utah-array channels (switch above the diagram) the encoder is instead an MLP whose layers are re-scaled and shifted each day by a FiLM adapter generated from calibration statistics." },
+      body: "(A) A day-adaptive encoder maps the spike counts of whatever neurons were recorded that day, one time bin at a time, into latent tokens in a space shared across days. An autoregressive predictor, also shared across days, predicts each latent from the ones before it. Training minimises the latent-prediction error plus a SIGReg term that prevents collapse. (B&ndash;C) Inside the encoder, each neuron's identity comes from calibration-trial signatures rather than a fixed ID, so the same cross-attention encoder adapts to populations it has never seen. For multi-unit Utah-array channels (the two options in panel B) the encoder is instead an MLP whose layers are re-scaled and shifted each day by a FiLM adapter generated from calibration statistics." },
     { id: "input", label: "Neural activity", title: "Neural activity",
       groups: ["input"],
       body: "Spike counts <i>x<sub>t</sub></i> of the <i>N<sub>d</sub></i> neurons recorded on day <i>d</i>, binned at about 16.7&nbsp;ms. The population is different every day: neurons appear, disappear and drift, so both <i>N<sub>d</sub></i> and the identities behind the rows change. Each time bin is encoded on its own, which rules out temporal leakage in the encoder and leaves all temporal modelling to the predictor." },
@@ -124,7 +124,7 @@
     if (m === mode) return;
     mode = m;
     svg.classList.toggle("is-film", mode === "film");
-    Array.prototype.forEach.call(fig.querySelectorAll(".model-mode-btn"), function (b) {
+    Array.prototype.forEach.call(svg.querySelectorAll("g.mp-opt"), function (b) {
       var on = b.getAttribute("data-mode") === mode; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", on ? "true" : "false");
     });
     pills.forEach(function (b, k) { b.querySelector(".model-step-txt").textContent = txt(PARTS[k], "label"); });
@@ -132,8 +132,9 @@
     groups.forEach(function (g) { g.classList.remove("is-hover"); });
     if (current >= 0) select(current);
   }
-  Array.prototype.forEach.call(fig.querySelectorAll(".model-mode-btn"), function (b) {
+  Array.prototype.forEach.call(svg.querySelectorAll("g.mp-opt"), function (b) {
     b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); });
+    b.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setMode(b.getAttribute("data-mode")); } });
   });
   function select(i, focusPill) {
     if (i < 0) i = PARTS.length - 1; if (i >= PARTS.length) i = 0;

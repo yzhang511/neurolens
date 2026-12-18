@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/style.css?v=34">
+  <link rel="stylesheet" href="static/style.css?v=35">
 </head>
 <body>
 
@@ -193,15 +193,8 @@
 
   <section id="model">
     <h2>How NeuroLens works</h2>
-    <p class="model-intro">NeuroLens is a self-supervised model that learns task-relevant neural representations by predicting <em>future latent embeddings</em>, not future spikes. A day-adaptive encoder maps each day's changing population into a common latent space, and an autoregressive predictor shared across days extracts the temporally predictable structure. Click a component in the diagram, or step through the pills, to see what each part does. The switch above the diagram flips panels B and C between the two day-adaptation mechanisms in the paper: calibration-based neuron signatures for spike-sorted Neuropixels units, and a per-day FiLM adapter for multi-unit Utah-array channels. The layout follows Figure&nbsp;1 of the paper.</p>
+    <p class="model-intro">NeuroLens is a self-supervised model that learns task-relevant neural representations by predicting <em>future latent embeddings</em>, not future spikes. A day-adaptive encoder maps each day's changing population into a common latent space, and an autoregressive predictor shared across days extracts the temporally predictable structure. Click a component in the diagram, or step through the pills, to see what each part does. Panel B offers two clickable options for how calibration data adapts the model to a new day, and panel C follows: calibration-based neuron signatures for spike-sorted Neuropixels units, and a per-day FiLM adapter for multi-unit Utah-array channels. The layout follows Figure&nbsp;1 of the paper.</p>
     <figure class="model-figure" id="model-figure" aria-label="Interactive diagram of the NeuroLens architecture: (A) model overview, (B) calibration-based neuron signatures, (C) the day-adaptive cross-attention encoder.">
-      <div class="model-mode" role="group" aria-label="Which adaptation mechanism panels B and C show">
-        <span class="model-mode-label">Day adaptation for</span>
-        <div class="model-mode-seg">
-          <button type="button" class="model-mode-btn is-active" data-mode="neuron" aria-pressed="true">Spike-sorted neurons <span class="model-mode-sub">Neuropixels · neuron signatures</span></button>
-          <button type="button" class="model-mode-btn" data-mode="film" aria-pressed="false">Multi-unit channels <span class="model-mode-sub">Utah arrays · per-day FiLM</span></button>
-        </div>
-      </div>
       <div class="model-scroll-hint">Swipe sideways to see the whole diagram</div>
       <div class="model-scroll">
       <svg class="model-svg" viewBox="0 0 760 346" role="group" aria-label="NeuroLens architecture diagram">
@@ -307,8 +300,15 @@
         <!-- ================= Panel B: calibration ================= -->
         <rect class="mp-frame" x="4" y="140" width="366" height="202" rx="9"/>
         <text class="mp-panel" x="12" y="156">B</text>
-        <g class="mp-mode mp-mode-neuron">
         <rect class="mp-chip" x="24" y="146" width="56" height="14" rx="7"/><text class="mp-chiptxt" x="52" y="156" text-anchor="middle">Calibration</text>
+        <text class="mp-muted" x="231" y="155" text-anchor="end">adapts to</text>
+        <g class="mp-opt is-active" data-mode="neuron" tabindex="0" role="button" aria-pressed="true" aria-label="Show calibration-based neuron signatures (spike-sorted Neuropixels units)">
+          <rect x="236" y="144" width="50" height="16" rx="8"/><text x="261" y="155" text-anchor="middle">Neurons</text>
+        </g>
+        <g class="mp-opt" data-mode="film" tabindex="0" role="button" aria-pressed="false" aria-label="Show per-day FiLM channel-drift adaptation (multi-unit Utah-array channels)">
+          <rect x="290" y="144" width="74" height="16" rx="8"/><text x="327" y="155" text-anchor="middle">Channels · FiLM</text>
+        </g>
+        <g class="mp-mode mp-mode-neuron">
 
         <g class="mp" data-part="calib" tabindex="0" role="button" aria-label="Calibration trials and neuron signatures: firing-rate statistics, autocorrelogram, population coupling">
           <text class="mp-title" x="18" y="184">K calibration trials</text>
@@ -439,7 +439,6 @@
         <!-- ================= Channel-drift mode (Utah arrays): per-day FiLM ================= -->
         <g class="mp-mode mp-mode-film">
         <!-- Panel B, channel mode -->
-        <rect class="mp-chip" x="24" y="146" width="56" height="14" rx="7"/><text class="mp-chiptxt" x="52" y="156" text-anchor="middle">Calibration</text>
         <g class="mp" data-part="calib" tabindex="0" role="button" aria-label="Calibration trials and per-channel statistics">
           <text class="mp-title" x="18" y="184">K calibration trials</text>
           <text class="mp-muted" x="18" y="194">from day d</text>
@@ -544,7 +543,7 @@
         </div>
         <p class="model-card-body"></p>
       </div>
-      <figcaption>Redrawn from Figure&nbsp;1 of the paper: (A) model overview, (B) calibration, (C) the day-adaptive encoder. The switch picks the adaptation mechanism: neuron signatures feeding a cross-attention encoder for spike-sorted units, or per-day FiLM parameters modulating an MLP encoder for multi-unit channels. Hover or click a component, or use the pills, to highlight it and read what it does.</figcaption>
+      <figcaption>Redrawn from Figure&nbsp;1 of the paper: (A) model overview, (B) calibration, (C) the day-adaptive encoder. The two options in panel B pick the adaptation mechanism: neuron signatures feeding a cross-attention encoder for spike-sorted units, or per-day FiLM parameters modulating an MLP encoder for multi-unit channels. Hover or click a component, or use the pills, to highlight it and read what it does.</figcaption>
     </figure>
   </section>
 
@@ -569,6 +568,6 @@
 
 <script src="static/leaderboard.js?v=23" defer></script>
 <script src="static/falcon_task.js?v=18" defer></script>
-<script src="static/model_diagram.js?v=2" defer></script>
+<script src="static/model_diagram.js?v=3" defer></script>
 </body>
 </html>

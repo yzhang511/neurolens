@@ -11,8 +11,8 @@ page redeploys in about a minute. `.nojekyll` keeps Pages from running Jekyll on
 - `static/style.css` — all styles.
 - `static/model_diagram.js` — the interactive "How NeuroLens works" diagram (inline SVG in
   `index.html`, redrawn from the paper's Figure 1; the script fills the procedural insets and
-  drives the click-to-highlight component descriptions). A switch above the diagram flips
-  panels B/C between the two adaptation mechanisms: neuron signatures + cross-attention
+  drives the click-to-highlight component descriptions). Two clickable option chips in panel B's header
+  ("Neurons" / "Channels · FiLM") flip panels B/C between the two adaptation mechanisms: neuron signatures + cross-attention
   (Neuropixels units) and per-day FiLM + MLP encoder (Utah-array channels).
 - `static/falcon_task.js` — the animated FALCON finger-movement task panel. It loads
   `static/falcon_m2_clip.json` (a short real decoding clip) at runtime.
