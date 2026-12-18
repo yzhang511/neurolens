@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/style.css?v=12">
+  <link rel="stylesheet" href="static/style.css?v=13">
 </head>
 <body>
 
@@ -54,7 +54,7 @@
     <h2>FALCON benchmark</h2>
     <div class="lb-layout">
       <figure id="falcon-task" class="lb-task" data-clip="static/falcon_m2_clip.json?v=12" aria-label="The FALCON M2 task: a monkey moves its index finger and its middle-ring-small finger group to cued targets on a screen while a Utah array records motor cortex. Below, a 12-second clip of real recorded spikes from 96 channels and the measured finger positions replays in a loop.">
-        <div class="task-label"><span>M2 · finger movements</span><span>Utah array · 10×10 needles · 96 ch</span></div>
+        <div class="task-label"><span>M2 · finger movements</span></div>
         <svg viewBox="0 0 300 200" width="100%" role="img" aria-hidden="true">
           <defs>
             <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0d14"/><stop offset="1" stop-color="#05060a"/></linearGradient>
@@ -162,11 +162,10 @@
           <circle id="t-mrs" cx="268" cy="92" r="4" fill="none" stroke="#f47230" stroke-width="1.8"/>
         </g>
         </svg>
-        <div class="task-label"><span>neural activity</span><span>96 channels · threshold crossings</span></div>
+        <div class="task-label"><span>neural activity · 96 ch</span></div>
         <div class="task-raster-wrap"><canvas class="task-raster" aria-hidden="true"></canvas></div>
-        <div class="task-label"><span>finger position</span><span><i class="sw sw-idx"></i>index <i class="sw sw-mrs"></i>middle-ring-small</span></div>
+        <div class="task-label"><span>finger position</span><span><i class="sw sw-idx"></i>index <i class="sw sw-mrs"></i>MRS</span></div>
         <canvas class="task-traces" aria-hidden="true"></canvas>
-        <div class="task-label task-foot"><span>decoded target: 2-D finger velocity</span><span>real M2 data · held-out day</span></div>
       </figure>
       <div id="falcon-leaderboard" aria-live="polite"></div>
     </div>

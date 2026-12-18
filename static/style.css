@@ -63,14 +63,13 @@ footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; text-alig
 .lb-task { margin: 0; background: #0d0e12; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
 .lb-task .task-raster-wrap { flex: 1 1 auto; min-height: 72px; position: relative; }
 .lb-task .task-raster { position: absolute; inset: 0; width: 100%; height: 100%; }
-.lb-task .task-traces { flex: 0 0 auto; height: 76px; }
+.lb-task .task-traces { flex: 0 0 auto; height: 76px; margin-bottom: 8px; }
 .lb-task svg { display: block; width: 100%; height: auto; }
 .lb-task canvas { display: block; width: 100%; }
 .task-label { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px 3px; font-size: 0.66rem; letter-spacing: 0.02em; text-transform: uppercase; color: #8b8f9b; }
 .task-label span { white-space: nowrap; }
 .lb-task > .task-label:first-child { padding-top: 9px; padding-bottom: 6px; }
 .task-label span:last-child { text-transform: none; letter-spacing: 0; color: #6c707c; }
-.task-foot { padding: 7px 10px 8px; border-top: 1px solid var(--line); }
 .sw { display: inline-block; width: 10px; height: 3px; border-radius: 2px; vertical-align: middle; margin: 0 4px 0 6px; }
 .sw-idx { background: #7c9cff; } .sw-mrs { background: #f47230; }
 #falcon-leaderboard {
@@ -101,6 +100,7 @@ footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; text-alig
   border: 1px solid var(--lb-zero); justify-self: end;
 }
 .lb-rank.is-muted { color: var(--lb-ctx-2); border-style: dashed; }
+.lb-axis .lb-rank { visibility: hidden; }
 .lb-row.is-ours .lb-rank { background: var(--accent); border-color: var(--accent); color: #000; box-shadow: 0 0 14px rgba(124,156,255,0.45); }
 .lb-name { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; font-size: 0.93rem; line-height: 1.25; min-width: 0; }
 .lb-name-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--fg); }
