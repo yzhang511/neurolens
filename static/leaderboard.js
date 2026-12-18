@@ -103,76 +103,59 @@
   tip.addEventListener("mouseenter", function () { if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; } });
   tip.addEventListener("mouseleave", scheduleHide);
 
-  /* ---------- data-partition diagram (one per setting) ---------- */
-  function strip(kind, state, text) {
-    // kind: neural | beh ; state: on | off | input | scored
-    var d = el("div", "lb-pt-strip is-" + kind + " is-" + state);
-    if (text) d.appendChild(el("span", "lb-pt-strip-text", text));
-    return d;
-  }
-  function segment(cls, flex, strips) {
-    var sg = el("div", "lb-pt-seg " + cls);
-    sg.style.flex = flex + " 1 0";
-    strips.forEach(function (x) { sg.appendChild(x); });
-    return sg;
+  /* ---------- data-partition diagram (one compact row per setting) ---------- */
+  var GLYPH = {
+    // tiny raster (neural activity) and trace (finger-position labels) icons, 14x10 viewBox
+    neural: '<svg viewBox="0 0 14 10" aria-hidden="true"><path d="M1.5 1v8M4 3v6M6.5 1v8M9 4v5M11.5 2v7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>',
+    beh:    '<svg viewBox="0 0 14 10" aria-hidden="true"><path d="M1 7.5C3 7.5 3 2 5.5 2S8 8 10.5 8 12 4 13 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>'
+  };
+  function glyph(kind, on) {
+    var g = el("span", "lb-pt-glyph is-" + kind + (on ? " is-on" : " is-off"));
+    g.innerHTML = GLYPH[kind];
+    return g;
   }
   function renderPartition(setting) {
     var c = setting.calib, f = PARTITION.calibFrac;
+    var usedTxt = c.neural ? (c.beh ? "neural ✓ · labels ✓" : "neural ✓ · labels ✗") : "not used";
+
     var wrap = el("div", "lb-pt");
     wrap.setAttribute("role", "img");
+    wrap.title = setting.desc;
     wrap.setAttribute("aria-label", setting.long + ". " + setting.desc + " Held-in " + PARTITION.heldInDays +
-      ": neural activity and finger position both train the decoder. Held-out " + PARTITION.heldOutDays + ": the first " + f +
-      "% of each day is calibration (" + (c.neural ? (c.beh ? "neural activity and labels used" : "neural activity used, labels hidden") : "not used") +
-      "); the remaining " + (100 - f) + "% is evaluation, where neural activity is the input and finger position is scored by R².");
+      " train the decoder. Each held-out day (" + PARTITION.heldOutDays + "): the first " + f + "% is calibration (" +
+      (c.neural ? (c.beh ? "neural activity and labels used" : "neural activity used, labels hidden") : "not used") +
+      "); the remaining " + (100 - f) + "% is evaluation, where finger position is scored by R².");
 
-    var head = el("div", "lb-pt-head");
-    head.appendChild(el("b", null, setting.long));
-    head.appendChild(el("span", null, setting.desc));
-    wrap.appendChild(head);
+    var row = el("div", "lb-pt-row");
 
-    var grid = el("div", "lb-pt-grid");
+    var pill = el("div", "lb-pt-heldin");
+    pill.appendChild(el("b", null, "held-in"));
+    pill.appendChild(el("span", null, PARTITION.heldInDays + " · train"));
+    row.appendChild(pill);
 
-    // held-in days: everything trains the decoder, in every setting
-    var l1 = el("div", "lb-pt-label");
-    l1.appendChild(el("b", null, "Held-in"));
-    l1.appendChild(el("small", null, PARTITION.heldInDays));
-    grid.appendChild(l1);
-    var bar1 = el("div", "lb-pt-bar is-heldin");
-    bar1.appendChild(segment("is-train", 100, [strip("neural", "on", "neural activity"), strip("beh", "on", "finger position")]));
-    grid.appendChild(bar1);
-    var cap1 = el("div", "lb-pt-caps");
-    cap1.appendChild(el("span", "lb-pt-cap", "train decoder"));
-    grid.appendChild(el("div")); grid.appendChild(cap1);
+    row.appendChild(el("span", "lb-pt-arrow", "›"));
 
-    // held-out days: calibration slice (setting-dependent) + evaluation
-    var l2 = el("div", "lb-pt-label");
-    l2.appendChild(el("b", null, "Held-out"));
-    l2.appendChild(el("small", null, PARTITION.heldOutDays));
-    grid.appendChild(l2);
-    var bar2 = el("div", "lb-pt-bar is-heldout");
-    bar2.appendChild(segment("is-calib", f, [strip("neural", c.neural ? "on" : "off"), strip("beh", c.beh ? "on" : "off")]));
-    bar2.appendChild(segment("is-eval", 100 - f, [strip("neural", "input", "neural activity → decoder"), strip("beh", "scored", "finger position · scored (R²)")]));
-    grid.appendChild(bar2);
-    var cap2 = el("div", "lb-pt-caps");
-    var cc = el("span", "lb-pt-cap is-calib", f + "% calibration · " + (c.neural ? (c.beh ? "adapt with labels" : "adapt, no labels") : "not used"));
-    cc.style.left = "0";
-    cap2.appendChild(cc);
-    var ce = el("span", "lb-pt-cap is-eval", (100 - f) + "% evaluation");
-    cap2.appendChild(ce);
-    grid.appendChild(el("div")); grid.appendChild(cap2);
+    var bar = el("div", "lb-pt-bar");
+    var calib = el("div", "lb-pt-seg is-calib" + ((c.neural || c.beh) ? " is-used" : " is-unused"));
+    calib.style.flex = f + " 1 0";
+    calib.appendChild(glyph("neural", c.neural));
+    calib.appendChild(glyph("beh", c.beh));
+    bar.appendChild(calib);
+    var ev = el("div", "lb-pt-seg is-eval");
+    ev.style.flex = (100 - f) + " 1 0";
+    var evt = el("span", "lb-pt-seg-text");
+    evt.appendChild(el("b", null, "held-out"));
+    evt.appendChild(document.createTextNode(" " + PARTITION.heldOutDays + " · " + (100 - f) + "% evaluation · finger position scored (R²)"));
+    ev.appendChild(evt);
+    bar.appendChild(ev);
+    row.appendChild(bar);
+    wrap.appendChild(row);
 
-    wrap.appendChild(grid);
-
-    var leg = el("div", "lb-pt-legend");
-    [["is-neural is-on", "neural activity"], ["is-beh is-on", "finger-position labels"], ["is-neural is-off", "available, not used"], ["is-beh is-scored", "hidden, scored"]].forEach(function (it) {
-      var li = el("span", "lb-pt-leg");
-      li.appendChild(el("i", "lb-pt-strip " + it[0]));
-      li.appendChild(document.createTextNode(it[1]));
-      leg.appendChild(li);
-    });
-    var axis = el("span", "lb-pt-leg is-axis", "time within a day →");
-    leg.appendChild(axis);
-    wrap.appendChild(leg);
+    var caps = el("div", "lb-pt-caps");
+    caps.appendChild(el("span", "lb-pt-cap", f + "% calibration · " + usedTxt));
+    // align the caption with the start of the held-out bar
+    window.requestAnimationFrame(function () { caps.style.paddingLeft = (bar.offsetLeft - row.offsetLeft) + "px"; });
+    wrap.appendChild(caps);
     return wrap;
   }
 
