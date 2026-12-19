@@ -2,7 +2,7 @@
 // exported by LATTE/analysis/behavior_states/make_learning_figure.py --export_web (the same arrays the
 // paper's learning figure draws in panels A-E; mouse MM008, 40 sessions, 4 learning stages).
 //  - similarity: day x day cross-day similarity of task geometry (normalized by within-day split-half
-//    reliability), neural activity vs NeuroLens latents. Grey = unreliable day (split-half ceiling < 0.3).
+//    reliability) of NeuroLens latents (the neural-activity matrix in the JSON is not drawn). Grey = unreliable day (split-half ceiling < 0.3).
 //  - timeline: wheel-strategy mix (CPD fractions per half session), P(stimulus on left), P(correct) on easy
 //    trials, and the share of each contrast level per session.
 // Playback: once the figure is on screen a playhead sweeps the sessions; the timeline draws in and each
@@ -171,7 +171,7 @@
     behCv._g = g;
   }
 
-  function drawAll() { if (!data) return; drawSim(simCv[0], "neural"); drawSim(simCv[1], "latent"); drawBeh(); }
+  function drawAll() { if (!data) return; drawSim(simCv[0], "latent"); drawBeh(); }
 
   var lastSaid = "";
   function say() {
@@ -180,8 +180,8 @@
       var D = data.days, a = D[hover.a];
       if (hover.b === null) html = "<b>" + nice(a.date) + "</b> &middot; <span style=\"color:" + STAGE_COL[a.stage - 1] + "\">" + data.stages[a.stage - 1] +
         "</span> &middot; stimulus on left " + fmt(a.p_stimL) + " &middot; correct on easy trials " + fmt(a.acc_c1);
-      else html = "<b>" + nice(a.date) + "</b> vs <b>" + nice(D[hover.b].date) + "</b> &middot; similarity: neural activity " +
-        fmt(data.sim.neural[hover.a][hover.b]) + ", NeuroLens latents " + fmt(data.sim.latent[hover.a][hover.b]);
+      else html = "<b>" + nice(a.date) + "</b> vs <b>" + nice(D[hover.b].date) + "</b> &middot; similarity of NeuroLens latents " +
+        fmt(data.sim.latent[hover.a][hover.b]);
     } else if (K < n) {
       var d = data.days[Math.min(n - 1, Math.floor(K))];
       html = "<b>" + nice(d.date) + "</b> &middot; <span style=\"color:" + STAGE_COL[d.stage - 1] + "\">" + data.stages[d.stage - 1] + "</span>";
@@ -232,7 +232,7 @@
   fetch(root.getAttribute("data-src")).then(function (r) { return r.json(); }).then(function (d) {
     data = d; n = d.days.length;
     data.stages = data.stages.map(function (s) { return s.charAt(0) + s.slice(1).toLowerCase(); });   // "New Contrast" -> "New contrast"
-    ["neural", "latent"].forEach(function (key) {          // colours once, not per frame
+    ["latent"].forEach(function (key) {          // colours once, not per frame
       cols[key] = d.sim[key].map(function (row) { return row.map(function (v) {
         return v === null ? "#2a2c35" : v < d.sim.vmin ? "#2a0b3a" : viridis((v - d.sim.vmin) / (1 - d.sim.vmin)); }); });
     });
