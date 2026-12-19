@@ -72,7 +72,7 @@
         // Treat the teaser like a GIF: force muted (autoplay policies require it), keep it looping,
         // and retry play() if the browser deferred autoplay or paused it when the tab was hidden.
         (function () {
-          var v = document.currentScript.previousElementSibling;
+          var v = document.currentScript.parentElement.querySelector('video');
           v.muted = true; v.loop = true;
           var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
           v.addEventListener('loadeddata', play);
