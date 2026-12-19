@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/style.css?v=57">
+  <link rel="stylesheet" href="static/style.css?v=59">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -54,8 +54,8 @@
 
   <section class="teaser">
     <figure>
-      <video class="teaser-gif" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="NeuroLens explainer animation" poster="static/images/video_poster.jpg?v=3">
-        <source src="static/neurolens_video.mp4?v=3" type="video/mp4">
+      <video class="teaser-gif" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="NeuroLens explainer animation" poster="static/images/video_poster.jpg?v=4">
+        <source src="static/neurolens_video.mp4?v=4" type="video/mp4">
       </video>
       <script>
         // Treat the teaser like a GIF: force muted (autoplay policies require it), keep it looping,
@@ -71,6 +71,11 @@
         })();
       </script>
     </figure>
+  </section>
+
+  <section class="insight rise" aria-label="Key idea">
+    <p class="insight-problem"><span class="insight-tag">The problem</span>Neurons drift in and out across days.</p>
+    <p class="insight-answer"><span class="insight-tag">The idea</span>Learn the <span class="insight-hl">stable latents</span>, not the noisy single neurons.</p>
   </section>
 
   <section id="leaderboard" class="rise">
@@ -259,7 +264,7 @@ document.querySelector('.copy-btn').addEventListener('click', function () {
   if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.15 });
+  }, { threshold: 0, rootMargin: '0px 0px -18% 0px' });  // reveal once the section is well inside the viewport
   els.forEach(function (e) { io.observe(e); });
 })();
 </script>

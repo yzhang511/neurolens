@@ -77,9 +77,17 @@ figure { margin: 24px 0; }
 figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 10px; line-height: 1.5; }
 .teaser { padding: 0 0 8px; border-top: none; }
 .teaser figure { max-width: none; margin: 16px 0 24px; }
-.teaser video { width: 100%; height: auto; display: block; border: none; background: transparent; pointer-events: none; }
+.teaser video { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; border: none; background: transparent; pointer-events: none; }
 .teaser video::-webkit-media-controls { display: none !important; }
 .teaser figcaption { font-size: 0.86rem; }
+/* key-idea statements under the teaser: problem (quiet) then idea (large, highlighted) */
+section.insight { padding-top: clamp(32px, 4vw, 56px); text-align: center; max-width: 980px; margin: 0 auto; }
+.insight p { margin: 0; text-wrap: balance; }
+.insight-tag { display: block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.insight-problem { font-size: clamp(1.3rem, 1rem + 1.2vw, 1.85rem); line-height: 1.3; font-weight: 500; color: var(--muted); }
+.insight-answer { margin-top: clamp(36px, 5vw, 60px) !important; font-size: clamp(1.9rem, 1.2rem + 2.8vw, 3.2rem); line-height: 1.12; font-weight: 700; letter-spacing: -0.03em; color: var(--fg); }
+.insight-answer .insight-tag { color: var(--accent); }
+.insight-hl { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
