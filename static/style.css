@@ -354,28 +354,27 @@ footer .footer-title { font-weight: 700; color: var(--fg); font-size: 1rem; marg
 footer b { color: var(--fg); }
 
 /* ---------------- Tracking learning (static/learning.js) ---------------- */
-.ln-lead { color: var(--muted); font-size: 0.95rem; margin: 0 0 14px; }
-.ln-figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 12px; }
-.ln-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.8rem; color: var(--muted); margin-bottom: 10px; }
-.ln-chip::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c); margin-right: 6px; vertical-align: -1px; }
-.ln-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
-.ln-col-title { font-size: 0.86rem; font-weight: 600; margin-bottom: 6px; }
-.ln-sim-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); gap: 24px; justify-content: center; }
-.ln-sim-title { font-size: 0.78rem; color: var(--muted); font-weight: 500; margin: 0 0 2px 40px; }
-.ln-sim-cv { display: block; width: 100%; aspect-ratio: 1 / 0.93; cursor: crosshair; }
-.ln-beh-cv { display: block; width: 100%; height: 330px; cursor: crosshair; }
-.ln-cbar { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.72rem; color: var(--muted); margin: 4px 0 0; }
-.ln-cbar i { display: inline-block; width: 90px; height: 7px; border-radius: 2px; background: linear-gradient(90deg, #440154, #3b518b, #21918d, #5cc863, #fde725); }
-.ln-cbar em { font-style: normal; margin-left: 4px; }
-.ln-con-legend { font-size: 0.72rem; color: var(--muted); margin: 4px 0 0 112px; }
-.ln-con-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; background: var(--c); margin: 0 4px 0 8px; vertical-align: -1px; }
-.ln-readout { margin: 10px 0 0; padding-top: 9px; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--muted); min-height: 1.5em; }
+.ln-lead { color: var(--muted); font-size: 0.95rem; margin: 0 0 12px; }
+.ln-figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px 10px; }
+.ln-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 0.74rem; color: var(--muted); margin-bottom: 8px; }
+.ln-chip::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 3px; background: var(--c); margin-right: 5px; vertical-align: -1px; }
+.ln-legend-r { margin-left: auto; display: inline-flex; flex-wrap: wrap; gap: 4px 14px; }
+.ln-cbar { display: inline-flex; align-items: center; gap: 4px; }
+.ln-cbar i { display: inline-block; width: 54px; height: 6px; border-radius: 2px; background: linear-gradient(90deg, #440154, #3b518b, #21918d, #5cc863, #fde725); }
+.ln-con i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: var(--c); margin: 0 3px 0 6px; vertical-align: -1px; }
+.ln-grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 14px; align-items: end; }
+.ln-sim { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ln-sim-title { font-size: 0.72rem; color: var(--muted); font-weight: 600; margin: 0 0 2px 36px; }
+.ln-beh-title { margin-left: 104px; }
+.ln-sim-cv { display: block; width: 100%; aspect-ratio: 1 / 1.02; cursor: crosshair; }
+.ln-beh-cv { display: block; width: 100%; height: 206px; cursor: crosshair; }
+.ln-readout { margin: 8px 0 0; padding-top: 7px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); min-height: 1.5em; }
 .ln-readout b { color: var(--fg); font-weight: 600; }
-@media (max-width: 640px) {
-  .ln-sim-pair { gap: 10px; }
-  .ln-sim-title { margin-left: 30px; }
-  .ln-beh-cv { height: 300px; }
-  .ln-con-legend { margin-left: 0; }
+@media (max-width: 760px) {
+  .ln-grid { grid-template-columns: 1fr; }
+  .ln-legend-r { margin-left: 0; }
+  .ln-beh-cv { height: 220px; }
+  .ln-beh-title { margin-left: 84px; }
 }
 
 /* part 2: one-line intuition per adaptation; the active recording type is highlighted */
