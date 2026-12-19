@@ -11,6 +11,8 @@
   <meta property="og:description" content="Learning latent embeddings of neural semantics from chronic recordings.">
   <meta property="og:image" content="https://yzhang511.github.io/neurolens/static/images/video_poster.jpg">
   <meta property="og:type" content="website">
+  <link rel="icon" href="static/images/favicon.svg?v=1" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="static/style.css?v=44">
@@ -220,7 +222,7 @@
     <div class="model-part model-part-model">
       <div class="model-eyebrow"><span class="model-eyebrow-n">2</span>The model</div>
       <h3>One latent space shared across days, with a day-adaptive encoder for each case</h3>
-      <p class="model-part-lead">NeuroLens predicts <em>future latents</em> rather than future spikes. Click a component or step through the pills; the two options in panel&nbsp;B match the two cases above.</p>
+      <p class="model-part-lead">NeuroLens predicts <em>future latents</em> rather than future spikes. Click a component or step through the pills; clicking either recording type above switches how the encoder adapts.</p>
     <figure class="model-figure" id="model-figure" aria-label="Interactive diagram of the NeuroLens architecture: (A) model overview, (B) calibration, (C) the day-adaptive encoder.">
       <div class="model-scroll-hint">Swipe sideways to see the whole diagram</div>
       <div class="model-scroll">
@@ -234,8 +236,8 @@
           <clipPath id="mp-clip-frs"><rect x="104" y="152" width="60" height="30" rx="2"/></clipPath>
         </defs>
 
-        <!-- ================= Panel A: model overview ================= -->
-        <text class="mp-panel" x="8" y="16">A</text><text class="mp-paneltitle" x="22" y="16">Model overview</text>
+        <!-- ================= model overview (top) ================= -->
+        <text class="mp-paneltitle" x="8" y="16">Model overview</text>
 
         <g class="mp" data-part="input" tabindex="0" role="button" aria-label="Neural activity: spike counts of the neurons recorded on day d">
           <text class="mp-title" x="30" y="40">Neural activity</text>
@@ -303,17 +305,9 @@
           <text class="mp-boxtxt" x="671" y="118" text-anchor="middle">SIGReg (anti-collapse)</text>
         </g>
 
-        <!-- ================= Panel B: calibration ================= -->
+        <!-- ================= calibration (bottom left) ================= -->
         <rect class="mp-frame" x="4" y="142" width="366" height="182" rx="9"/>
-        <text class="mp-panel" x="12" y="158">B</text>
-        <rect class="mp-chip" x="24" y="148" width="56" height="14" rx="7"/><text class="mp-chiptxt" x="52" y="158" text-anchor="middle">Calibration</text>
-        <text class="mp-muted" x="231" y="157" text-anchor="end">adapts to</text>
-        <g class="mp-opt is-active" data-mode="neuron" tabindex="0" role="button" aria-pressed="true" aria-label="Show calibration-based neuron signatures (spike-sorted units)">
-          <rect x="236" y="146" width="50" height="16" rx="8"/><text x="261" y="157" text-anchor="middle">Neurons</text>
-        </g>
-        <g class="mp-opt" data-mode="film" tabindex="0" role="button" aria-pressed="false" aria-label="Show per-day FiLM channel-drift adaptation (multi-unit channels)">
-          <rect x="290" y="146" width="74" height="16" rx="8"/><text x="327" y="157" text-anchor="middle">Channels · FiLM</text>
-        </g>
+        <rect class="mp-chip" x="12" y="148" width="56" height="14" rx="7"/><text class="mp-chiptxt" x="40" y="158" text-anchor="middle">Calibration</text>
 
         <!-- B, neuron mode -->
         <g class="mp-mode mp-mode-neuron">
@@ -367,13 +361,12 @@
         </g>
         </g>
 
-        <!-- ================= Panel C: encoder ================= -->
+        <!-- ================= encoder (bottom right) ================= -->
         <rect class="mp-frame" x="382" y="142" width="374" height="182" rx="9"/>
-        <text class="mp-panel" x="390" y="158">C</text>
 
         <!-- C, neuron mode -->
         <g class="mp-mode mp-mode-neuron">
-        <rect class="mp-chip" x="402" y="148" width="104" height="14" rx="7"/><text class="mp-chiptxt" x="454" y="158" text-anchor="middle">Day-adaptive encoder</text>
+        <rect class="mp-chip" x="390" y="148" width="104" height="14" rx="7"/><text class="mp-chiptxt" x="442" y="158" text-anchor="middle">Day-adaptive encoder</text>
         <g class="mp" data-part="input" tabindex="-1" aria-hidden="true">
           <rect class="mp-raster mp-raster-col" data-seed="41" x="400" y="200" width="12" height="72" rx="1.5"/>
           <text class="mp-step" x="406" y="284" text-anchor="middle">one bin</text>
@@ -441,7 +434,7 @@
           <path class="mp-dash mp-dash-sage" d="M338 290 V 308 H 470 V 278"/>
           <path class="mp-dash mp-dash-sage" d="M470 308 H 566 V 278"/>
         </g>
-        <rect class="mp-chip" x="402" y="148" width="112" height="14" rx="7"/><text class="mp-chiptxt" x="458" y="158" text-anchor="middle">MLP encoder · per-day FiLM</text>
+        <rect class="mp-chip" x="390" y="148" width="112" height="14" rx="7"/><text class="mp-chiptxt" x="446" y="158" text-anchor="middle">MLP encoder · per-day FiLM</text>
         <g class="mp" data-part="input" tabindex="-1" aria-hidden="true">
           <rect class="mp-raster mp-raster-col" data-seed="61" x="400" y="200" width="12" height="72" rx="1.5"/>
           <text class="mp-step" x="406" y="284" text-anchor="middle">one bin</text>
@@ -479,7 +472,6 @@
         </div>
         <p class="model-card-body"></p>
       </div>
-      <figcaption>Redrawn from Figure&nbsp;1 of the paper. The two options in panel&nbsp;B switch between neuron signatures with a cross-attention encoder (spike-sorted units) and per-day FiLM with an MLP encoder (multi-unit channels).</figcaption>
     </figure>
     </div>
   </section>
@@ -520,7 +512,7 @@ document.querySelector('.copy-btn').addEventListener('click', function () {
 </script>
 <script src="static/leaderboard.js?v=23" defer></script>
 <script src="static/falcon_task.js?v=18" defer></script>
-<script src="static/model_diagram.js?v=9" defer></script>
+<script src="static/model_diagram.js?v=10" defer></script>
 <script src="static/problem_anim.js?v=10" defer></script>
 </body>
 </html>
