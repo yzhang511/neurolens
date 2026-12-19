@@ -56,6 +56,10 @@ section h2 { font-size: 1.6rem; margin: 0 0 16px; letter-spacing: -0.01em; }
 .sec-head p { color: var(--muted); font-size: clamp(1.02rem, 0.96rem + 0.3vw, 1.18rem); line-height: 1.5; margin: 12px 0 0; text-wrap: pretty; }
 .sec-head .h2-link svg { width: 22px; height: 22px; }
 /* full-bleed band inside the centred .wrap: paint past the column with a spread shadow, clip vertically */
+/* One section per screen: each content section is at least a viewport tall with its content
+   centred, so the next one only comes into view once you scroll (taller sections just grow). */
+#leaderboard, #learning { min-height: 100vh; min-height: 100svh; box-sizing: border-box;
+  display: flex; flex-direction: column; justify-content: center; padding: clamp(56px, 7vw, 88px) 0; }
 section.band { margin-top: clamp(72px, 10vw, 128px); padding: clamp(48px, 7vw, 80px) 0; background: var(--bg-2);
   box-shadow: 0 0 0 100vmax var(--bg-2); clip-path: inset(0 -100vmax); border: 0; position: relative; }
 section.band pre { background: var(--bg); }
