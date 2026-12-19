@@ -197,7 +197,7 @@
       <div class="model-eyebrow"><span class="model-eyebrow-n">1</span>The problem</div>
       <h3>Chronic recordings change from day to day, in two different ways</h3>
       <p class="model-part-lead">Electrodes pick up whichever neurons sit nearby, and that changes between days. <em>How</em> it changes depends on the recording. Click a setting to see how the encoder adapts.</p>
-      <div class="model-lanes" id="problem-anim" data-src="static/problem_data.json?v=1">
+      <div class="model-lanes" id="problem-anim" data-src="static/problem_data.json?v=4">
         <button type="button" class="model-scn model-lane is-active" data-mode="neuron" aria-pressed="true" aria-label="Real spikes from a chronically implanted Neuropixels probe in a mouse, plotted by depth over 3 seconds on each of 8 consecutive days. Units are coloured kept, lost or new between days.">
           <div class="model-lane-plot"><svg class="model-lane-dev" viewBox="0 0 40 96" aria-hidden="true">
             <defs><linearGradient id="dev-shank" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eef1f7"/><stop offset="0.5" stop-color="#aeb6c6"/><stop offset="1" stop-color="#4e5563"/></linearGradient></defs>
@@ -210,9 +210,9 @@
           </svg><canvas class="model-lane-canvas" data-lane="neuron" aria-hidden="true"></canvas></div>
           <div class="model-scn-txt"><b>Spike-sorted units &middot; Neuropixels</b><span>Units come and go between days: <span class="sc-legend"><i class="sc-dot sc-k"></i>kept <i class="sc-dot sc-l"></i>lost <i class="sc-dot sc-n"></i>new</span></span><span class="model-scn-link">Neuron signatures</span></div>
         </button>
-        <button type="button" class="model-scn model-lane" data-mode="film" aria-pressed="false" aria-label="Real threshold crossings from a Utah array in a monkey, 96 channels over 3 seconds on each of 8 sessions spanning 37 days, coloured by each channel's mean rate that session relative to the first.">
+        <button type="button" class="model-scn model-lane" data-mode="film" aria-pressed="false" aria-label="Firing rates from a Utah array in a monkey: 96 threshold-crossing channels over 40 seconds on each of 8 sessions spanning 37 days, plus a second Day-1 window as a control, coloured by each channel's rate relative to its Day-1 mean.">
           <div class="model-lane-plot"><img class="model-lane-dev model-lane-dev-img" src="static/utah_array.png" alt="" width="360" height="237"><canvas class="model-lane-canvas" data-lane="film" aria-hidden="true"></canvas></div>
-          <div class="model-scn-txt"><b>Unsorted channels &middot; Utah array</b><span>Same channels, shifting activity: <span class="sc-legend">rate vs Day 1 <i class="sc-dot sc-dn"></i>lower <i class="sc-dot sc-up"></i>higher</span></span><span class="model-scn-link">Per-day FiLM</span></div>
+          <div class="model-scn-txt"><b>Unsorted channels &middot; Utah array</b><span>Same channels, shifting firing rates: <span class="sc-legend">vs Day 1 <i class="sc-dot sc-dn"></i>lower <i class="sc-dot sc-up"></i>higher</span></span><span class="model-scn-link">Per-day FiLM</span></div>
         </button>
       </div>
     </div>
@@ -504,6 +504,6 @@
 <script src="static/leaderboard.js?v=23" defer></script>
 <script src="static/falcon_task.js?v=18" defer></script>
 <script src="static/model_diagram.js?v=8" defer></script>
-<script src="static/problem_anim.js?v=6" defer></script>
+<script src="static/problem_anim.js?v=8" defer></script>
 </body>
 </html>

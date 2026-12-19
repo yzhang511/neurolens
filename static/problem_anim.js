@@ -4,8 +4,10 @@
 //  - neuron lane: IBL mouse MM008, Neuropixels 1.0, pykilosort; 8 consecutive recording days, 3 s each.
 //    Spikes of good units are coloured kept / lost / new (unit matched on the neighbouring day by depth
 //    and amplitude); other spikes are faint.
-//  - film lane: FALCON M2 (Monkey N), Utah array, 96 threshold-crossing channels; 8 sessions over 37 days,
-//    3 s each; strip + spike colour = each channel's session mean rate relative to Day 1 (blue lower, amber higher).
+//  - film lane: FALCON M2 (Monkey N), Utah array, 96 threshold-crossing channels; 8 sessions over 37 days.
+//    Each day is a FIRING-RATE heatmap (40 s from the session start, 1 s bins, smoothed, colour saturates at 2x), coloured by each channel's rate relative to
+//    its own Day-1 session mean (blue lower, amber higher); the strip is the whole-session mean on the same scale.
+//    A "Day 1 · later" control panel (another 40 s of Day 1) shows how much a channel varies within a day.
 (function () {
   var root = document.getElementById("problem-anim");
   if (!root) return;
@@ -24,8 +26,8 @@
 
   function mix(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; }
   var DOWN = [110, 150, 255], MID = [58, 62, 82], UP = [255, 176, 72];
-  function dvg(x) {    // diverging: log2 rate ratio vs Day 1, clipped at 3x either way (blue = lower, amber = higher)
-    var u = Math.max(-1, Math.min(1, x / Math.log2(3)));
+  function dvg(x, cap) {    // diverging: log2 rate ratio vs Day 1, clipped at `cap`x either way (default 3; blue = lower, amber = higher)
+    var u = Math.max(-1, Math.min(1, x / Math.log2(cap || 3)));
     return u < 0 ? mix(MID, DOWN, -u) : mix(MID, UP, u);
   }
 
@@ -40,9 +42,10 @@
   function prep(d) {
     // Utah drift: each channel's rate on each day relative to Day 1 (log2 ratio). Absolute rates differ ~10x across
     // channels, which swamps the day-to-day change, so the strip and the spikes show the change instead.
-    var ref = d.utah.days[0].rate;
+    var ref = d.utah.days[0].rate, sc = d.utah.fr_scale || 20;
     d.utah.days.forEach(function (day) {
       day.col = day.rate.map(function (r, c) { return dvg(Math.log2((r + 0.1) / (ref[c] + 0.1))); });
+      day.frc = day.fr ? day.fr.map(function (row) { return row.map(function (q) { return "rgb(" + dvg(q / sc, 2) + ")"; }); }) : null;
     });
     // one fixed channel order for every day: sorted by Day-1 rate, so later days show up as departures from it
     var r0 = d.utah.days[0].rate, order = r0.map(function (_, c) { return c; }).sort(function (a, b) { return r0[b] - r0[a]; });
@@ -65,7 +68,7 @@
     ctx.font = "600 8px " + font; ctx.fillStyle = "#7d818f";
     ctx.save(); ctx.translate(7, TOP + plotH / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.fillText(film ? "channels" : "neurons", 0, 0); ctx.restore();
-    ctx.textAlign = "right"; ctx.textBaseline = "alphabetic"; ctx.fillText("3 s per day \u2192", W - 6, H - 3);
+    ctx.textAlign = "right"; ctx.textBaseline = "alphabetic"; ctx.fillText((film ? data.utah.fr_win_s + " s" : "3 s") + " per day \u2192", W - 6, H - 3);
 
     ctx.save(); ctx.beginPath(); ctx.rect(PADL, 0, W - PADL, H); ctx.clip();
     var x0 = PADL - t * PITCH, first = Math.floor((PADL - x0) / PITCH) - 1, last = Math.floor((W - x0) / PITCH) + 1;
@@ -75,14 +78,14 @@
       var day = days[((k % n) + n) % n], s = day.s;
       ctx.fillStyle = "rgba(255,255,255,0.035)"; ctx.fillRect(sx, TOP - 2, DAYW, plotH + 4);
       ctx.fillStyle = "#c7cad4"; ctx.font = "600 8.5px " + font; ctx.textAlign = "center";
-      ctx.fillText("Day " + day.day, sx + DAYW / 2, 9.5);
+      ctx.fillText("Day " + day.day + (day.ctrl ? " \u00b7 later" : ""), sx + DAYW / 2, 9.5);
       if (film) {
         var nc = data.utah.n_ch, rh = plotH / nc, px0 = sx + STRIP + 2, pw = DAYW - STRIP - 3;
         for (var c = 0; c < nc; c++) { var q = day.col[c]; ctx.fillStyle = "rgb(" + q + ")"; ctx.fillRect(sx, TOP + data.utah.row[c] * rh, STRIP, rh + 0.3); }
-        for (var i = 0; i < s.length; i += 2) {         // spikes take their channel's colour, lifted toward white
-          var qq = mix(day.col[s[i + 1]], [236, 241, 255], 0.35);
-          ctx.fillStyle = "rgba(" + qq + ",0.9)";
-          ctx.fillRect(px0 + s[i] / win * pw - 0.4, TOP + (data.utah.row[s[i + 1]] + 0.5) * rh - 0.4, 0.9, 0.9);
+        var fr = day.frc, nt = fr[0].length, cw = pw / nt;   // firing-rate heatmap, one cell per channel per second
+        for (var c2 = 0; c2 < nc; c2++) {
+          var y0 = TOP + data.utah.row[c2] * rh, rowc = fr[c2];
+          for (var b = 0; b < nt; b++) { ctx.fillStyle = rowc[b]; ctx.fillRect(px0 + b * cw, y0, cw + 0.3, rh + 0.3); }
         }
       } else {
         var lo = data.np.lo, span = data.np.hi - data.np.lo;
