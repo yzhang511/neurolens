@@ -1,7 +1,7 @@
 :root {
   color-scheme: dark;
   --bg: #000000; --fg: #ececf1; --muted: #9b9fab; --line: #222430;
-  --accent: #7c9cff; --accent-2: #b4c6ff; --accent-soft: #141c38; --card: #0d0e12; --card-2: #15161c;
+  --accent: #7c9cff; --accent-2: #b4c6ff; --accent-soft: #141c38; --card: #0d0e12; --card-2: #15161c; --bg-2: #101117;
   --maxw: 960px;
   /* leaderboard */
   --lb-bar: #7c9cff; --lb-bar-2: #b4c6ff; --lb-ctx: #3b3e4a; --lb-ctx-2: #4a4e5c; --lb-grid: #1a1b21; --lb-zero: #3a3d48;
@@ -12,6 +12,7 @@ body {
   margin: 0; background: var(--bg); color: var(--fg);
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  overflow-x: clip;  /* the full-bleed band paints past .wrap; never let it add a horizontal scroll */
 }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -47,8 +48,20 @@ header.hero { padding: 72px 0 32px; text-align: center; }
 .h2-link svg { width: 18px; height: 18px; fill: currentColor; }
 .h2-link:hover { color: var(--accent); text-decoration: none; }
 
-section { padding: 36px 0; border-top: 1px solid var(--line); }
+/* Section transitions: generous whitespace instead of rules, a centred header per section, one tinted full-bleed band */
+section { padding: clamp(72px, 10vw, 128px) 0 0; }
 section h2 { font-size: 1.6rem; margin: 0 0 16px; letter-spacing: -0.01em; }
+.sec-head { text-align: center; max-width: 720px; margin: 0 auto clamp(24px, 3.5vw, 40px); }
+.sec-head h2 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem); line-height: 1.12; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
+.sec-head p { color: var(--muted); font-size: clamp(1.02rem, 0.96rem + 0.3vw, 1.18rem); line-height: 1.5; margin: 12px 0 0; text-wrap: pretty; }
+.sec-head .h2-link svg { width: 22px; height: 22px; }
+/* full-bleed band inside the centred .wrap: paint past the column with a spread shadow, clip vertically */
+section.band { margin-top: clamp(72px, 10vw, 128px); padding: clamp(48px, 7vw, 80px) 0; background: var(--bg-2);
+  box-shadow: 0 0 0 100vmax var(--bg-2); clip-path: inset(0 -100vmax); border: 0; position: relative; }
+section.band pre { background: var(--bg); }
+section.band::before, section.band::after { content: ""; position: absolute; left: -100vmax; right: -100vmax; height: 1px; background: var(--line); }
+section.band::before { top: 0; } section.band::after { bottom: 0; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 section h3 { font-size: 1.15rem; margin: 24px 0 8px; }
 p { margin: 0 0 14px; }
 
@@ -67,7 +80,7 @@ figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 10px; line-hei
 pre { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto; font-size: 0.85rem; line-height: 1.5; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
-footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; text-align: center; border-top: 1px solid var(--line); }
+footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; text-align: center; }
 .todo { color: #fbbf24; background: #2a1d0b; border: 1px dashed #b45309; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
 
 /* ---------- FALCON leaderboard ---------- */
@@ -222,7 +235,6 @@ footer .footer-title { font-weight: 700; color: var(--fg); font-size: 1rem; marg
 footer b { color: var(--fg); }
 
 /* ---------------- Tracking learning (static/learning.js) ---------------- */
-.ln-lead { color: var(--muted); font-size: 0.95rem; margin: 0 0 12px; }
 .ln-figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px 10px; }
 .ln-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 0.74rem; color: var(--muted); margin-bottom: 8px; }
 .ln-chip::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 3px; background: var(--c); margin-right: 5px; vertical-align: -1px; }

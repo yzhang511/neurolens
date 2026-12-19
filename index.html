@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/style.css?v=52">
+  <link rel="stylesheet" href="static/style.css?v=53">
 </head>
 <body>
 
@@ -73,7 +73,9 @@
   </section>
 
   <section id="leaderboard">
-    <h2>FALCON benchmark (BCI decoding) <a class="h2-link" href="https://eval.ai/web/challenges/challenge-page/2319/leaderboard" target="_blank" rel="noopener" title="Official FALCON leaderboard on EvalAI" aria-label="Official FALCON leaderboard on EvalAI"><svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14zM5 5h6v2H5v12h12v-6h2v8H3V5z"/></svg></a></h2>
+    <div class="sec-head">
+      <h2>FALCON benchmark (BCI decoding) <a class="h2-link" href="https://eval.ai/web/challenges/challenge-page/2319/leaderboard" target="_blank" rel="noopener" title="Official FALCON leaderboard on EvalAI" aria-label="Official FALCON leaderboard on EvalAI"><svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14zM5 5h6v2H5v12h12v-6h2v8H3V5z"/></svg></a></h2>
+    </div>
     <div class="lb-layout">
       <figure id="falcon-task" class="lb-task" data-clip="static/falcon_m2_clip.json?v=12" aria-label="The FALCON M2 task: a monkey moves its index finger and its middle-ring-small finger group to cued targets on a screen while a Utah array records motor cortex. Below, a 12-second clip of real recorded spikes from 96 channels and the measured finger positions replays in a loop.">
         <div class="task-label"><span>Finger movement decoding</span></div>
@@ -194,8 +196,10 @@
   </section>
 
   <section id="learning">
-    <h2>Tracking learning</h2>
-    <p class="ln-lead">A mouse learned a visual decision task over twelve weeks. NeuroLens latents reveal brain states that change in stages, following its behavior.</p>
+    <div class="sec-head">
+      <h2>Tracking learning</h2>
+      <p>A mouse learned a visual decision task over twelve weeks. NeuroLens latents reveal brain states that change in stages, following its behavior.</p>
+    </div>
     <figure class="ln-figure" id="learning-fig" data-src="static/learning_data.json?v=1" aria-label="Animated learning figure: day-to-day similarity of NeuroLens latents, next to the mouse's behavior across 40 sessions and four learning stages.">
       <div class="ln-legend">
         <span class="ln-chip" style="--c:#c2a8dd">Debiasing</span><span class="ln-chip" style="--c:#eab26b">Novice</span><span class="ln-chip" style="--c:#90bca8">Expert</span><span class="ln-chip" style="--c:#e8a6b4">New contrast</span>
@@ -211,8 +215,10 @@
     </figure>
   </section>
 
-  <section id="bibtex">
-    <h2>Cite our work</h2>
+  <section id="bibtex" class="band">
+    <div class="sec-head">
+      <h2>Cite our work</h2>
+    </div>
 <div class="bib-wrap">
 <button class="copy-btn" type="button" aria-label="Copy BibTeX"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11z"/></svg><span>Copy</span></button>
 <pre><code id="bibtex-code">@inproceedings{lyu2027neurolens,
