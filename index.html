@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/style.css?v=75">
+  <link rel="stylesheet" href="static/style.css?v=76">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -82,7 +82,7 @@
           // Phones: tap the teaser to open it full screen, where it can be viewed in landscape.
           // iOS Safari only allows full screen on the <video> itself (webkitEnterFullscreen);
           // elsewhere use the standard API and try to lock landscape (Android Chrome honors it).
-          var touch = window.matchMedia('(hover: none) and (pointer: coarse)');
+          var touch = window.matchMedia('(hover: none), (pointer: coarse), (max-width: 860px)');
           v.parentElement.addEventListener('click', function () {
             if (!touch.matches) return;
             if (v.webkitEnterFullscreen) { v.webkitEnterFullscreen(); return; }
