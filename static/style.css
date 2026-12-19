@@ -228,6 +228,7 @@ footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; text-alig
 .model-svg .mp-var { font-size: 8.4px; font-style: italic; font-weight: 500; fill: #c9cdd8; }
 .model-svg .mp-fn { font-style: italic; }
 .model-svg .mp-sub { font-size: 6px; font-style: italic; }
+.model-svg .mp-step { fill: var(--muted); font-size: 6.6px; font-weight: 500; }
 .model-svg .mp-dots { fill: var(--muted); font-size: 9px; }
 .model-svg .mp-plus { fill: var(--fg); font-size: 12px; font-weight: 600; }
 .model-svg .mp-boxtxt { font-size: 8.4px; font-weight: 600; fill: var(--fg); }
@@ -346,3 +347,13 @@ button.model-scn:hover { border-color: #3a3d48; }
 @media (prefers-reduced-motion: reduce) {
   .model-svg .mp, .model-svg .mp-box { transition: none; } .model-card.is-fresh .model-card-body, .model-card.is-fresh .model-card-title { animation: none; }
 }
+
+/* Cite section */
+.bib-wrap { position: relative; }
+.bib-wrap pre { padding-right: 96px; }
+.copy-btn { position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; font: inherit; font-size: 0.8rem; font-weight: 600; color: var(--fg); background: transparent; border: 1px solid #3a3d48; border-radius: 7px; cursor: pointer; transition: border-color .15s, color .15s; }
+.copy-btn:hover { border-color: var(--muted); }
+.copy-btn svg { width: 14px; height: 14px; fill: currentColor; }
+.copy-btn.copied { color: #7ee2a8; border-color: #7ee2a8; }
+footer .footer-title { font-weight: 700; color: var(--fg); font-size: 1rem; margin-bottom: 4px; }
+footer b { color: var(--fg); }

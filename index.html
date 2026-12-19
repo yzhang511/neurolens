@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/style.css?v=42">
+  <link rel="stylesheet" href="static/style.css?v=44">
 </head>
 <body>
 
@@ -42,7 +42,7 @@
     <div class="links">
       <a class="btn" href="https://arxiv.org/abs/2610.02864" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 2.5L18.5 9H14zM8 13h8v2H8zm0 4h8v2H8zm0-8h3v2H8z"/></svg> Paper</a>
       <span class="btn secondary is-soon" data-tip="coming soon" role="link" aria-disabled="true" tabindex="0"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.84c.85 0 1.71.11 2.5.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2"/></svg> Code</span>
-      <span class="btn secondary is-soon" data-tip="coming soon" role="link" aria-disabled="true" tabindex="0"><svg viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zm0 1.8a7.7 7.7 0 1 1 0 15.4 7.7 7.7 0 0 1 0-15.4z"/><circle cx="8.6" cy="9.6" r="1.35"/><circle cx="15.4" cy="9.6" r="1.35"/><path d="M7.3 12.6c.9 3 2.5 4.4 4.7 4.4s3.8-1.4 4.7-4.4c-1.4.9-3 1.3-4.7 1.3s-3.3-.4-4.7-1.3z"/></svg> Hugging Face</span>
+      <a class="btn secondary" href="#bibtex"><svg viewBox="0 0 24 24"><path d="M7.2 6C4.9 6 3 7.9 3 10.2V18h7v-7H6.1c0-1.6 1.3-2.9 2.9-2.9V6zm10 0c-2.3 0-4.2 1.9-4.2 4.2V18h7v-7h-3.9c0-1.6 1.3-2.9 2.9-2.9V6z"/></svg> Cite</a>
     </div>
   </div>
 </header>
@@ -243,7 +243,7 @@
           <rect class="mp-raster" data-seed="12" x="30" y="63" width="84" height="12" rx="1.5"/>
           <rect class="mp-raster" data-seed="13" x="30" y="78" width="84" height="12" rx="1.5"/>
           <rect class="mp-raster" data-seed="14" x="30" y="93" width="84" height="12" rx="1.5"/>
-          <text class="mp-var" x="72" y="120" text-anchor="middle">x<tspan class="mp-sub" dy="2.5">t</tspan><tspan class="mp-muted" dy="-2.5" font-style="normal">  ·  N<tspan class="mp-sub" dy="2">d</tspan><tspan dy="-2"> neurons</tspan></tspan></text>
+          <text class="mp-muted" x="72" y="120" text-anchor="middle">spike counts per time bin</text>
         </g>
 
         <g class="mp" data-part="encoder" tabindex="0" role="button" aria-label="Day-adaptive encoder">
@@ -261,7 +261,10 @@
           <rect class="mp-tok" x="320" y="78" width="10" height="10"/>
           <text class="mp-dots" x="321" y="101">⋮</text>
           <rect class="mp-tok" x="320" y="108" width="10" height="10"/>
-          <text class="mp-var" x="316" y="116" text-anchor="end">z<tspan class="mp-sub" dy="2.5">t</tspan></text>
+          <text class="mp-step" x="317" y="55.5" text-anchor="end">bin 1</text>
+          <text class="mp-step" x="317" y="70.5" text-anchor="end">bin 2</text>
+          <text class="mp-step" x="317" y="85.5" text-anchor="end">bin 3</text>
+          <text class="mp-step" x="317" y="115.5" text-anchor="end">current bin</text>
         </g>
 
         <g class="mp" data-part="predictor" tabindex="0" role="button" aria-label="Shared autoregressive predictor">
@@ -273,7 +276,7 @@
           <rect class="mp-tok" x="386" y="64" width="10" height="10"/>
           <text class="mp-dots" x="401" y="73">…</text>
           <rect class="mp-tok" x="414" y="64" width="10" height="10"/>
-          <text class="mp-var" x="398" y="90" text-anchor="middle">z<tspan class="mp-sub" dy="2.5">1</tspan><tspan dy="-2.5"> … z</tspan><tspan class="mp-sub" dy="2.5">t−1</tspan></text>
+          <text class="mp-step" x="398" y="88" text-anchor="middle">earlier bins</text>
           <path class="mp-arrow" d="M426 69 H444"/>
           <rect class="mp-box" x="446" y="50" width="104" height="38" rx="7"/>
           <text class="mp-boxtxt" x="498" y="66" text-anchor="middle">Shared</text>
@@ -281,13 +284,13 @@
           <path class="mp-arrow" d="M552 69 H574"/>
           <text class="mp-title" x="584" y="52" text-anchor="middle">Predicted</text>
           <rect class="mp-tok mp-tok-pred" x="579" y="64" width="10" height="10"/>
-          <text class="mp-var" x="584" y="90" text-anchor="middle">ẑ<tspan class="mp-sub" dy="2.5">t</tspan></text>
+          <text class="mp-step" x="590" y="85" text-anchor="end">current bin</text>
         </g>
 
         <g class="mp" data-part="latents" tabindex="-1" aria-hidden="true">
           <path class="mp-dash mp-dash-acc" d="M332 113 H576"/>
           <rect class="mp-tok" x="579" y="108" width="10" height="10"/>
-          <text class="mp-muted" x="584" y="130" text-anchor="middle">target z<tspan class="mp-sub" dy="2">t</tspan></text>
+          <text class="mp-step" x="584" y="129" text-anchor="middle">actual, current bin</text>
         </g>
 
         <g class="mp" data-part="losses" tabindex="0" role="button" aria-label="Training objectives: latent prediction loss and SIGReg">
@@ -346,7 +349,7 @@
           <text class="mp-boxtxt" x="230" y="248" text-anchor="middle">network</text>
           <path class="mp-arrow" d="M264 238 H282"/>
           <rect class="mp-tok mp-tok-rose" x="285" y="233" width="10" height="10"/>
-          <text class="mp-var" x="290" y="259" text-anchor="middle">e<tspan class="mp-sub" dy="2.5">n</tspan></text>
+          
           <g class="mp-brain" transform="translate(246,176)">
             <path d="M3 14 C 2 6, 10 1, 18 2 C 26 1, 34 5, 35 12 C 36 19, 30 24, 22 24 L 10 24 C 5 23, 3 19, 3 14 Z" fill="#15161c" stroke="#3a3d48" stroke-width="1"/>
             <ellipse cx="13" cy="12" rx="6" ry="5" fill="#7c9cff" opacity="0.8"/>
@@ -373,7 +376,7 @@
         <rect class="mp-chip" x="402" y="148" width="104" height="14" rx="7"/><text class="mp-chiptxt" x="454" y="158" text-anchor="middle">Day-adaptive encoder</text>
         <g class="mp" data-part="input" tabindex="-1" aria-hidden="true">
           <rect class="mp-raster mp-raster-col" data-seed="41" x="400" y="200" width="12" height="72" rx="1.5"/>
-          <text class="mp-var" x="406" y="288" text-anchor="middle">x<tspan class="mp-sub" dy="2.5">t</tspan></text>
+          <text class="mp-step" x="406" y="284" text-anchor="middle">one bin</text>
         </g>
         <g class="mp" data-part="encoder" tabindex="-1" aria-hidden="true">
           <path class="mp-arrow" d="M414 236 H432"/>
@@ -397,7 +400,7 @@
         <g class="mp" data-part="latents" tabindex="-1" aria-hidden="true">
           <path class="mp-arrow" d="M686 236 H716"/>
           <rect class="mp-tok" x="719" y="231" width="10" height="10"/>
-          <text class="mp-var" x="724" y="258" text-anchor="middle">z<tspan class="mp-sub" dy="2.5">t</tspan></text>
+          <text class="mp-step" x="724" y="256" text-anchor="middle">latent</text>
         </g>
         </g>
 
@@ -426,8 +429,7 @@
           <path class="mp-dash" d="M268 230 H284"/>
           <path class="mp-dash" d="M268 262 L284 236"/>
           <rect class="mp-tok mp-tok-rose" x="287" y="228" width="10" height="10"/>
-          <text class="mp-var" x="292" y="253" text-anchor="middle">c<tspan class="mp-sup" dy="-3.5">(d)</tspan></text>
-          <text class="mp-muted" x="292" y="264" text-anchor="middle">day context</text>
+          <text class="mp-muted" x="292" y="258" text-anchor="middle">day context</text>
           <path class="mp-arrow" d="M299 233 H310"/>
           <rect class="mp-box" x="312" y="216" width="52" height="34" rx="7"/>
           <text class="mp-boxtxt" x="338" y="230" text-anchor="middle">Hyper-</text>
@@ -442,7 +444,7 @@
         <rect class="mp-chip" x="402" y="148" width="112" height="14" rx="7"/><text class="mp-chiptxt" x="458" y="158" text-anchor="middle">MLP encoder · per-day FiLM</text>
         <g class="mp" data-part="input" tabindex="-1" aria-hidden="true">
           <rect class="mp-raster mp-raster-col" data-seed="61" x="400" y="200" width="12" height="72" rx="1.5"/>
-          <text class="mp-var" x="406" y="288" text-anchor="middle">x<tspan class="mp-sub" dy="2.5">t</tspan></text>
+          <text class="mp-step" x="406" y="284" text-anchor="middle">one bin</text>
         </g>
         <g class="mp" data-part="encoder" tabindex="-1" aria-hidden="true">
           <text class="mp-title" x="518" y="190" text-anchor="middle"><tspan class="mp-fn">h̃</tspan> = (1 + <tspan class="mp-fn">γ</tspan>) ⊙ <tspan class="mp-fn">h</tspan> + <tspan class="mp-fn">β</tspan></text>
@@ -460,7 +462,7 @@
         <g class="mp" data-part="latents" tabindex="-1" aria-hidden="true">
           <path class="mp-arrow" d="M604 236 H664"/>
           <rect class="mp-tok" x="667" y="231" width="10" height="10"/>
-          <text class="mp-var" x="672" y="258" text-anchor="middle">z<tspan class="mp-sub" dy="2.5">t</tspan></text>
+          <text class="mp-step" x="672" y="256" text-anchor="middle">latent</text>
         </g>
         </g>
       </svg>
@@ -483,27 +485,42 @@
   </section>
 
   <section id="bibtex">
-    <h2>BibTeX</h2>
-<pre><code>@inproceedings{lyu2027neurolens,
+    <h2>Cite our work</h2>
+<div class="bib-wrap">
+<button class="copy-btn" type="button" aria-label="Copy BibTeX"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11z"/></svg><span>Copy</span></button>
+<pre><code id="bibtex-code">@inproceedings{lyu2027neurolens,
   title     = {NeuroLens: Learning Latent Embeddings of Neural Semantics from Chronic Recordings},
   author    = {Lyu, Hanrui and Chen, Baiyuan and Tan, Tianshu and Whiteway, Matthew R. and Melin, Maxwell D.
                and Xia, Ji and He, Linyang and Stadie, Bradly C. and Churchland, Anne and Paninski, Liam and Zhang, Yizi},
   booktitle = {International Conference on Learning Representations (ICLR)},
   year      = {2027}
 }</code></pre>
+</div>
   </section>
 
 </main>
 
 <footer>
   <div class="wrap">
-    Page source on <a href="https://github.com/yzhang511/neurolens">GitHub</a>.
+    <div class="footer-title">NeuroLens</div>
+    <div>Learning <b>L</b>atent <b>E</b>mbeddings of <b>N</b>eural <b>S</b>emantics from Chronic Recordings</div>
   </div>
 </footer>
 
+<script>
+document.querySelector('.copy-btn').addEventListener('click', function () {
+  var btn = this, label = btn.querySelector('span');
+  var text = document.getElementById('bibtex-code').textContent;
+  var done = function () { label.textContent = 'Copied!'; btn.classList.add('copied');
+    setTimeout(function () { label.textContent = 'Copy'; btn.classList.remove('copied'); }, 1600); };
+  if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done); }
+  else { var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} ta.remove(); }
+});
+</script>
 <script src="static/leaderboard.js?v=23" defer></script>
 <script src="static/falcon_task.js?v=18" defer></script>
-<script src="static/model_diagram.js?v=8" defer></script>
+<script src="static/model_diagram.js?v=9" defer></script>
 <script src="static/problem_anim.js?v=10" defer></script>
 </body>
 </html>
