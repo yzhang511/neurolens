@@ -16,7 +16,7 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var dpr = Math.min(2, window.devicePixelRatio || 1);
 
-  var SPEED = 0.16;                       // days per second
+  var SPEED = 0.4;                        // days per second (~2.5 s per day)
   var DAYW = 84, GAP = 12, PITCH = DAYW + GAP, STRIP = 9;
   var PADL = 16, TOP = 15, BOT = 11;
   var COL = ["230,233,240", "232,112,122", "126,216,164", "120,126,145"];   // kept, lost, new, other
