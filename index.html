@@ -15,7 +15,8 @@
   <link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/style.css?v=54">
+  <link rel="stylesheet" href="static/style.css?v=55">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
@@ -72,7 +73,7 @@
     </figure>
   </section>
 
-  <section id="leaderboard">
+  <section id="leaderboard" class="rise">
     <div class="sec-head">
       <h2>FALCON benchmark (BCI decoding) <a class="h2-link" href="https://eval.ai/web/challenges/challenge-page/2319/leaderboard" target="_blank" rel="noopener" title="Official FALCON leaderboard on EvalAI" aria-label="Official FALCON leaderboard on EvalAI"><svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14zM5 5h6v2H5v12h12v-6h2v8H3V5z"/></svg></a></h2>
     </div>
@@ -195,7 +196,7 @@
     </div>
   </section>
 
-  <section id="learning">
+  <section id="learning" class="rise">
     <div class="sec-head">
       <h2>Tracking learning</h2>
       <p>A mouse learned a visual decision task over twelve weeks. NeuroLens latents reveal brain states that change in stages, following its behavior.</p>
@@ -215,7 +216,7 @@
     </figure>
   </section>
 
-  <section id="bibtex" class="band">
+  <section id="bibtex" class="band rise">
     <div class="sec-head">
       <h2>Cite our work</h2>
     </div>
@@ -250,6 +251,17 @@ document.querySelector('.copy-btn').addEventListener('click', function () {
   else { var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
     document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} ta.remove(); }
 });
+</script>
+<script>
+// Float each section up as it enters the viewport (one-shot; no IntersectionObserver -> show all).
+(function () {
+  var els = document.querySelectorAll('.rise');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  els.forEach(function (e) { io.observe(e); });
+})();
 </script>
 <script src="static/leaderboard.js?v=23" defer></script>
 <script src="static/falcon_task.js?v=18" defer></script>
