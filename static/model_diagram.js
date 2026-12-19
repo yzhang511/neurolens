@@ -27,11 +27,11 @@
     { id: "identity", label: "Neuron identity", title: "Identity network", groups: ["identity"],
       body: "An identity network maps each signature to a per-neuron embedding, which is added to that neuron's token. This is how the model tells neurons apart on any day.",
       film: { label: "FiLM hypernetwork", title: "Day context and FiLM hypernetwork",
-        body: "Channel statistics are embedded and averaged into a day context vector. A shared hypernetwork turns it into a scale <i>γ</i> and shift <i>β</i> for each encoder layer." } },
+        body: "Channel statistics are embedded and averaged into a day context vector. A shared hypernetwork turns it into a per-unit scale and shift for each encoder layer." } },
     { id: "encoder", label: "Day-adaptive encoder", title: "Cross-attention encoder", groups: ["encoder"],
       body: "Each spike count becomes a token; learned query tokens cross-attend over all neuron tokens to give a fixed-length latent for that bin. Attention pools a set of any size, so any population maps into the same space.",
       film: { label: "FiLM-modulated encoder", title: "MLP encoder with per-day FiLM",
-        body: "An MLP maps the channel features to the latent. After each layer, FiLM applies the day's correction <i>h̃</i> = (1 + <i>γ</i>) ⊙ <i>h</i> + <i>β</i>, while the weights stay shared across days." } },
+        body: "An MLP maps the channel features to the latent. After each layer, FiLM multiplies every unit's output by that day's scale and adds that day's shift, an affine correction per day, while the weights stay shared across days." } },
     { id: "latents", label: "Latent tokens", title: "Neural latent tokens", groups: ["latents"],
       body: "One latent per time bin, in a space shared across days. The predictor forecasts them, and a linear readout decodes behavior from them." },
     { id: "predictor", label: "AR predictor", title: "Shared autoregressive predictor", groups: ["predictor"],
@@ -41,7 +41,7 @@
     { id: "adapt", label: "New day", title: "An unseen day", groups: ["calib", "identity", "encoder"],
       body: "Compute signatures from a few calibration trials and run the frozen model: the new population lands in the learned space with no gradient steps. With more data, only the read-in layers are updated.",
       film: { label: "New day", title: "An unseen day",
-        body: "Compute the channel statistics and day context; the frozen hypernetwork produces that day's <i>γ</i>, <i>β</i>. No weights change. For speech decoding the whole model is fine-tuned instead." } }
+        body: "Compute the channel statistics and day context; the frozen hypernetwork produces that day's scale and shift. No weights change. For speech decoding the whole model is fine-tuned instead." } }
   ];
 
   /* ---------- procedural insets ---------- */
