@@ -378,13 +378,8 @@ footer b { color: var(--fg); }
   .ln-con-legend { margin-left: 0; }
 }
 
-/* part 3: intuition behind the two adaptations (cards share .model-scn so they sync with the mode toggle) */
-.model-why { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-.model-why-card { gap: 6px; padding: 14px 16px 15px; }
-.why-tag { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-2); }
-.why-handles { font-size: 0.84rem; color: var(--muted); }
-.why-handles b { color: var(--fg); font-weight: 600; }
-.why-big { font-size: 1.06rem; font-weight: 600; line-height: 1.35; color: var(--fg); margin: 4px 0 2px; }
-.why-body { font-size: 0.88rem; line-height: 1.55; color: var(--muted); }
-.why-note { color: var(--muted); font-size: 0.84rem; line-height: 1.55; margin: 12px 2px 0; }
-.why-note b { color: var(--fg); font-weight: 600; }
+/* part 2: one-line intuition per adaptation; the active recording type is highlighted */
+.model-intuition { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 12px; margin: -4px 0 14px; }
+.model-intuition .mi { margin: 0; padding: 8px 12px; border-left: 2px solid var(--line); color: var(--muted); font-size: 0.88rem; line-height: 1.45; transition: border-color .15s, color .15s; }
+.model-intuition .mi b { display: block; color: var(--accent-2); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 2px; }
+#model:not(.is-film) .mi-neuron, #model.is-film .mi-film { border-left-color: var(--accent); color: var(--fg); }

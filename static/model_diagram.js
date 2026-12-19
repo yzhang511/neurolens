@@ -127,6 +127,7 @@
     if (m === mode) return;
     mode = m;
     svg.classList.toggle("is-film", mode === "film");
+    sec.classList.toggle("is-film", mode === "film");     // highlights the matching intuition line
     Array.prototype.forEach.call(sec.querySelectorAll(".model-scn"), function (b) {
       var on = b.getAttribute("data-mode") === mode; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", on ? "true" : "false");
     });

@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/style.css?v=48">
+  <link rel="stylesheet" href="static/style.css?v=49">
 </head>
 <body>
 
@@ -223,6 +223,10 @@
       <div class="model-eyebrow"><span class="model-eyebrow-n">2</span>The model</div>
       <h3>One latent space shared across days, with a day-adaptive encoder for each case</h3>
       <p class="model-part-lead">NeuroLens predicts <em>future latents</em> rather than future spikes. Click a component or step through the pills.</p>
+      <div class="model-intuition">
+        <p class="mi mi-neuron"><b>Neuron signatures</b> Neurons that fire alike get similar tags, so new neurons are matched by how they behave.</p>
+        <p class="mi mi-film"><b>Per-day FiLM</b> The channels stay the same but drift; the model learns how days drift and corrects each new day.</p>
+      </div>
     <figure class="model-figure" id="model-figure" aria-label="Interactive diagram of the NeuroLens architecture: model overview, calibration, and the day-adaptive encoder.">
       <div class="model-scroll-hint">Swipe sideways to see the whole diagram</div>
       <div class="model-scroll">
@@ -462,26 +466,6 @@
     </figure>
     </div>
 
-    <div class="model-part model-part-why">
-      <div class="model-eyebrow"><span class="model-eyebrow-n">3</span>Why two adaptations</div>
-      <h3>Same goal, two different sources of change</h3>
-      <p class="model-part-lead">Both let the model handle a day it has never seen. They differ in <em>what</em> changed: which neurons were recorded, or how the same channels drifted.</p>
-      <div class="model-why">
-        <button type="button" class="model-scn model-why-card is-active" data-mode="neuron" aria-pressed="true">
-          <span class="why-tag">Neuron signatures &middot; spike-sorted units</span>
-          <span class="why-handles">Handles: <b>different neurons</b> on each day</span>
-          <span class="why-big">Match neurons by how they behave, not by who they are.</span>
-          <span class="why-body">Each neuron's firing-rate statistics, autocorrelogram and population coupling form a fingerprint. Fingerprints are embedded into one shared token space, so neurons that fire alike land in similar places, even neurons the model has never seen.</span>
-        </button>
-        <button type="button" class="model-scn model-why-card" data-mode="film" aria-pressed="false">
-          <span class="why-tag">Per-day FiLM &middot; Utah-array channels</span>
-          <span class="why-handles">Handles: <b>the same channels, drifting</b> from day to day</span>
-          <span class="why-big">Learn how days drift, then infer the correction for a new one.</span>
-          <span class="why-body">A hypernetwork reads the day's channel statistics and predicts a scale and shift for every encoder layer, a nonlinear extension of the per-day affine transforms common in human BCIs. On a new day it infers the correction from the drift patterns it saw in training.</span>
-        </button>
-      </div>
-      <p class="why-note"><b>Why not signatures for Utah arrays?</b> Each channel mixes several units, which blurs the fingerprint; signatures also do worse in our ablation (Appendix&nbsp;J, Table&nbsp;7); and per-day transforms are the established way to model drift in Utah-array BCIs.</p>
-    </div>
   </section>
 
   <section id="learning">
@@ -546,7 +530,7 @@ document.querySelector('.copy-btn').addEventListener('click', function () {
 </script>
 <script src="static/leaderboard.js?v=23" defer></script>
 <script src="static/falcon_task.js?v=18" defer></script>
-<script src="static/model_diagram.js?v=14" defer></script>
+<script src="static/model_diagram.js?v=15" defer></script>
 <script src="static/problem_anim.js?v=10" defer></script>
 <script src="static/learning.js?v=1" defer></script>
 </body>
