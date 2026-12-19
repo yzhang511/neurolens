@@ -28,12 +28,8 @@ header.hero > .wrap { position: relative; z-index: 1; }
 .hero h1 { font-size: clamp(2.1rem, 4.8vw, 3.3rem); line-height: 1.05; margin: 0; letter-spacing: -0.03em; color: #B9A6FF; }
 .hero .subtitle { font-size: clamp(1.1rem, 0.9rem + 0.9vw, 1.55rem); font-weight: 600; color: var(--fg); margin: 0 0 18px; text-wrap: balance; }
 .hero .affil { display: inline-block; margin: 0 0.55em; white-space: nowrap; }
-/* float-up: opacity 0 -> 1 and 36px -> 0 over 1.1 s (smoothstep-like ease), each element after its own --d; pure CSS */
-.hero .cr { animation: cr-rise 1.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) var(--d, 0s) both; }
-.hero .hero-lens.cr { animation-duration: 1.4s; }
+/* hero is static: the title, authors and affiliations no longer float up (the lens canvas still animates) */
 .hero .authors .cr, .hero .affils .cr { display: inline-block; }
-@keyframes cr-rise { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .hero .cr { animation: none; } }
 .authors .author { white-space: nowrap; }
 .hero .venue { display: inline-block; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 12px; border-radius: 999px; font-size: 0.95rem; margin-bottom: 24px; }
 .authors { font-size: 1.05rem; margin: 0 0 8px; }
@@ -71,7 +67,8 @@ section h2 { font-size: 1.6rem; margin: 0 0 16px; letter-spacing: -0.01em; }
    below the teaser video, and content that floats up as it scrolls into view. */
 main.wrap { max-width: 1240px; }
 section { padding-top: clamp(56px, 7vw, 96px); }
-#leaderboard { padding-top: clamp(44px, 5vw, 76px); }
+#leaderboard { padding-top: clamp(80px, 10vw, 136px); }   /* video -> BCI section */
+#learning { padding-top: clamp(104px, 12vw, 168px); }      /* BCI section -> learning section */
 #leaderboard .sec-head, #learning .sec-head { margin-bottom: clamp(28px, 4vw, 52px); }
 #leaderboard .sec-head h2, #learning .sec-head h2 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem); }
 /* float up: only hidden once JS has marked the page, so content never stays invisible without it */
