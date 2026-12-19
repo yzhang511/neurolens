@@ -289,16 +289,18 @@ footer b { color: var(--fg); }
 .ln-legend-main { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding-left: 116px; }
 .ln-chip::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 3px; background: var(--c); margin-right: 5px; vertical-align: -1px; }
 .ln-legend-main .ln-con { margin-left: auto; }
-.ln-cbar { display: flex; align-items: center; gap: 4px; font-size: 0.72rem; color: var(--muted); margin: 0 0 4px 36px; }
+.ln-cbar { grid-column: 1; display: flex; align-items: center; gap: 4px; padding-left: 36px; }
 .ln-cbar i { display: inline-block; width: 54px; height: 6px; border-radius: 2px; background: linear-gradient(90deg, #440154, #3b518b, #21918d, #5cc863, #fde725); }
 .ln-con i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: var(--c); margin: 0 3px 0 6px; vertical-align: -1px; }
-.ln-grid { display: grid; grid-template-columns: minmax(0, 0.5fr) minmax(0, 1.5fr); gap: 14px; align-items: end; }
+/* both panels share the row height (set by the square heatmap), so the two titles sit on one line and the behaviour canvas fills the rest */
+.ln-grid { display: grid; grid-template-columns: minmax(0, 0.5fr) minmax(0, 1.5fr); gap: 14px; align-items: stretch; }
+.ln-beh { display: flex; flex-direction: column; }
 .ln-sim { display: grid; grid-template-columns: 1fr; }
 .ln-sim-title { font-size: 0.72rem; color: var(--muted); font-weight: 600; margin: 0 0 2px 36px; }
 .ln-beh-title { margin-left: 116px; }
 .ln-legend-lbl { color: var(--fg); font-weight: 600; }
 .ln-sim-cv { display: block; width: 100%; aspect-ratio: 1 / 1.02; cursor: crosshair; }
-.ln-beh-cv { display: block; width: 100%; height: clamp(206px, 22vw, 290px); cursor: crosshair; }
+.ln-beh-cv { display: block; width: 100%; flex: 1 1 0; height: 0; min-height: 206px; cursor: crosshair; }
 .ln-readout { margin: 8px 0 0; padding-top: 7px; font-size: 0.82rem; color: var(--muted); min-height: 1.5em; }
 .ln-readout b { color: var(--fg); font-weight: 600; }
 @media (max-width: 760px) {
@@ -306,7 +308,8 @@ footer b { color: var(--fg); }
   .ln-sim { max-width: 300px; }
   .ln-legend { grid-template-columns: 1fr; }
   .ln-legend-main { grid-column: 1; padding-left: 0; }
+  .ln-cbar { padding-left: 0; }
   .ln-legend-main .ln-con { margin-left: 0; }
-  .ln-beh-cv { height: 220px; }
+  .ln-beh-cv { flex: none; height: 220px; }
   .ln-beh-title { margin-left: 96px; }
 }
