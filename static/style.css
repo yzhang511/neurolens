@@ -251,6 +251,9 @@ footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; text-alig
 .model-svg .mp-dash-acc { stroke: #7c9cff; marker-end: url(#mp-ar-acc); }
 .model-svg .mp-dash-warm { stroke: #f47230; marker-end: url(#mp-ar-warm); }
 .model-svg .mp-dash-sage { stroke: #a9cdb0; marker-end: url(#mp-ar-sage); }
+.model-svg .mp-nohead { marker-end: none; }
+.model-svg .mp-line { fill: none; stroke: #7d818f; stroke-width: 1.1; }
+.model-svg .mp-axis { fill: none; stroke: #5a5e6b; stroke-width: 0.8; marker-end: url(#mp-ar); }
 .model-svg .mp-sup { font-size: 6px; font-style: italic; }
 .model-svg .mp-tok-warm { fill: #f0b36a; }
 .model-svg .mp-film { fill: #122017; stroke: #3f6a48; stroke-width: 0.8; }

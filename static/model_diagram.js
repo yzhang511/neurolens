@@ -19,13 +19,13 @@
     { id: "overview", label: "Overview", title: "The whole pipeline", groups: "all",
       body: "An encoder maps each day's population, one time bin at a time, into a shared latent space; a predictor shared across days forecasts the next latent. Training minimises the prediction error plus SIGReg, which prevents collapse. Clicking a recording type above switches how calibration data adapts the encoder to a new day." },
     { id: "input", label: "Neural activity", title: "Neural activity", groups: ["input"],
-      body: "Spike counts of the neurons recorded that day, one time bin at a time. The population changes from day to day, and each time bin is encoded on its own." },
+      body: "Spike counts of the neurons recorded that day (neurons along x, time bins along y), one time bin at a time. The population changes from day to day, and each time bin is encoded on its own." },
     { id: "calib", label: "Calibration signatures", title: "Neuron signatures from calibration trials", groups: ["calib"],
       body: "A few calibration trials per day give every neuron a signature: firing-rate statistics, autocorrelogram and population coupling. Unlike a fixed neuron ID, these exist for neurons the model has never seen.",
       film: { label: "Channel statistics", title: "Channel statistics from calibration trials",
         body: "Utah-array channels mix several units, so per-unit signatures are unreliable. Each channel instead gets five summary statistics from the day's calibration trials." } },
-    { id: "identity", label: "Neuron identity", title: "Identity network and region embedding", groups: ["identity"],
-      body: "An identity network maps each signature to a per-neuron embedding, joined with a brain-region embedding and added to that neuron's token. This is how the model tells neurons apart on any day.",
+    { id: "identity", label: "Neuron identity", title: "Identity network", groups: ["identity"],
+      body: "An identity network maps each signature to a per-neuron embedding, which is added to that neuron's token. This is how the model tells neurons apart on any day.",
       film: { label: "FiLM hypernetwork", title: "Day context and FiLM hypernetwork",
         body: "Channel statistics are embedded and averaged into a day context vector. A shared hypernetwork turns it into a scale <i>γ</i> and shift <i>β</i> for each encoder layer." } },
     { id: "encoder", label: "Day-adaptive encoder", title: "Cross-attention encoder", groups: ["encoder"],
@@ -51,6 +51,15 @@
     var x = +rect.getAttribute("x"), y = +rect.getAttribute("y"), w = +rect.getAttribute("width"), h = +rect.getAttribute("height");
     var r = rng(+rect.getAttribute("data-seed") || 1);
     var g = el("g", { "class": "mp-dots-g" });
+    if (rect.classList.contains("mp-raster-bin")) {      // one time bin: spike count per neuron along x
+      var nc = 21, cw = w / nc;
+      for (var c = 0; c < nc; c++) {
+        var v = r(); v = v * v;
+        if (v > 0.06) g.appendChild(el("rect", { x: (x + c * cw + 0.5).toFixed(2), y: (y + 1.6).toFixed(2), width: (cw - 1).toFixed(2), height: (h - 3.2).toFixed(2), rx: 0.6, fill: "#d6d9e2", opacity: (0.15 + 0.85 * v).toFixed(2) }));
+      }
+      rect.parentNode.insertBefore(g, rect.nextSibling);
+      return;
+    }
     var rows = Math.max(3, Math.round(h / 3.2)), rowH = h / rows;
     for (var i = 0; i < rows; i++) {
       var rate = 0.05 + r() * 0.16;                   // each "neuron" has its own rate
