@@ -92,7 +92,8 @@
     var cw = lensCv.width, s = cw / 3.2;                  // unit = lens radius; the drawing spans [-1.6, 1.6]
     lctx.setTransform(s, 0, 0, s, cw / 2 + 0.25 * s, cw / 2 - 0.25 * s);   // centre the magnifier + handle in the box
     lctx.clearRect(-3, -3, 6, 6);
-    var ink = "#C4B4FF", px = 1 / s * dpr;
+    var k = Math.max(0.45, Math.min(1, cw / dpr / 170));   // dots and strokes scale with the icon (designed at 170 px)
+    var ink = "#C4B4FF", px = 1 / s * dpr, dpx = px * k, spx = px * Math.max(0.65, k);
     lctx.save();
     lctx.beginPath(); lctx.arc(0, 0, 0.97, 0, 6.283); lctx.fillStyle = "rgba(16,15,32,0.9)"; lctx.fill(); lctx.clip();
     for (var k = 0; k < lensE.length; k++) {
@@ -102,27 +103,27 @@
       var f = Math.exp(-(((L.age / e.per) + e.ph) % 1) / 0.18), x = e.x + e.vx * L.age, y = e.y + e.vy * L.age;
       var c = [e.col[0] * 0.6 + 0.4 * f, e.col[1] * 0.6 + 0.4 * f, e.col[2] * 0.6 + 0.4 * f];
       lctx.fillStyle = rgba(c, L.env * (0.45 + 0.55 * f));
-      lctx.beginPath(); lctx.arc(x, y, (2.2 + 2.2 * f) * px, 0, 6.283); lctx.fill();
+      lctx.beginPath(); lctx.arc(x, y, (2.2 + 2.2 * f) * dpx, 0, 6.283); lctx.fill();
       if (f > 0.45) {                                     // a flashing neuron gets a quick pen circle
-        lctx.strokeStyle = rgba(e.col, L.env * f * 0.8); lctx.lineWidth = 1.3 * px;
-        lctx.beginPath(); lctx.arc(x, y, 8 * f * px, 0, 6.283); lctx.stroke();
+        lctx.strokeStyle = rgba(e.col, L.env * f * 0.8); lctx.lineWidth = 1.3 * dpx;
+        lctx.beginPath(); lctx.arc(x, y, 8 * f * dpx, 0, 6.283); lctx.stroke();
       }
     }
     lctx.restore();
     var th0 = -0.4, th1 = -0.4 + 2 * Math.PI * 1.04;      // slightly over-closed, as a hand-drawn circle is
-    stroke(lctx, arcPts(1.0, th0, th1, 140), "r1", 0.025, 4.2 * px, ink);
-    stroke(lctx, arcPts(1.0, th0, th1, 140), "r2", 0.025, 2.5 * px, "rgba(196,180,255,0.55)");
-    stroke(lctx, arcPts(0.86, th0, th0 + 4.8, 100), "r3", 0.02, 1.3 * px, "rgba(196,180,255,0.45)");
+    stroke(lctx, arcPts(1.0, th0, th1, 140), "r1", 0.025, 4.2 * spx, ink);
+    stroke(lctx, arcPts(1.0, th0, th1, 140), "r2", 0.025, 2.5 * spx, "rgba(196,180,255,0.55)");
+    stroke(lctx, arcPts(0.86, th0, th0 + 4.8, 100), "r3", 0.02, 1.3 * spx, "rgba(196,180,255,0.45)");
     var ang = 225 * Math.PI / 180, d = [Math.cos(ang), -Math.sin(ang)], nr = [Math.sin(ang), Math.cos(ang)];
     [-1, 1].forEach(function (sd, k) {
       var p0 = [1.0 * d[0] + sd * 0.11 * nr[0], 1.0 * d[1] + sd * 0.11 * nr[1]], p1 = [1.72 * d[0] + sd * 0.13 * nr[0], 1.72 * d[1] + sd * 0.13 * nr[1]];
       var pts = []; for (var j = 0; j < 30; j++) pts.push([p0[0] + (p1[0] - p0[0]) * j / 29, p0[1] + (p1[1] - p0[1]) * j / 29]);
-      stroke(lctx, pts, "h" + k, 0.006, 3.6 * px, ink);
+      stroke(lctx, pts, "h" + k, 0.006, 3.6 * spx, ink);
     });
-    lctx.strokeStyle = ink; lctx.lineWidth = 3.6 * px; lctx.beginPath();   // rounded end cap
+    lctx.strokeStyle = ink; lctx.lineWidth = 3.6 * spx; lctx.beginPath();   // rounded end cap
     var ca = Math.atan2(d[1], d[0]); lctx.arc(1.72 * d[0], 1.72 * d[1], 0.13, ca - Math.PI / 2, ca + Math.PI / 2); lctx.stroke();
-    stroke(lctx, arcPts(0.74, 2.05, 2.55, 20), "g0", 0.01, 2.6 * px, "rgba(255,255,255,0.55)");
-    stroke(lctx, arcPts(0.74, 2.68, 2.82, 10), "g1", 0.01, 2.6 * px, "rgba(255,255,255,0.55)");
+    stroke(lctx, arcPts(0.74, 2.05, 2.55, 20), "g0", 0.01, 2.6 * spx, "rgba(255,255,255,0.55)");
+    stroke(lctx, arcPts(0.74, 2.68, 2.82, 10), "g1", 0.01, 2.6 * spx, "rgba(255,255,255,0.55)");
   }
 
   var running = false, visible = true, raf = null;
