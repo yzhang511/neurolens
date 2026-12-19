@@ -51,11 +51,13 @@
     var x = +rect.getAttribute("x"), y = +rect.getAttribute("y"), w = +rect.getAttribute("width"), h = +rect.getAttribute("height");
     var r = rng(+rect.getAttribute("data-seed") || 1);
     var g = el("g", { "class": "mp-dots-g" });
-    if (rect.classList.contains("mp-raster-bin")) {      // one time bin: spike count per neuron along x
-      var nc = 21, cw = w / nc;
-      for (var c = 0; c < nc; c++) {
-        var v = r(); v = v * v;
-        if (v > 0.06) g.appendChild(el("rect", { x: (x + c * cw + 0.5).toFixed(2), y: (y + 1.6).toFixed(2), width: (cw - 1).toFixed(2), height: (h - 3.2).toFixed(2), rx: 0.6, fill: "#d6d9e2", opacity: (0.15 + 0.85 * v).toFixed(2) }));
+    if (rect.classList.contains("mp-raster-t")) {        // same tick raster, transposed: neurons along x, time down y
+      var cols = Math.max(3, Math.round(w / 3.2)), colW = w / cols;
+      for (var ci = 0; ci < cols; ci++) {
+        var rt = 0.05 + r() * 0.16;
+        for (var py = y + 0.6; py < y + h - 0.8; py += 1.1) {
+          if (r() < rt) g.appendChild(el("rect", { x: (x + ci * colW + colW * 0.2).toFixed(1), y: py.toFixed(1), width: (colW * 0.6).toFixed(1), height: 0.8, fill: "#d6d9e2", opacity: (0.55 + r() * 0.45).toFixed(2) }));
+        }
       }
       rect.parentNode.insertBefore(g, rect.nextSibling);
       return;
