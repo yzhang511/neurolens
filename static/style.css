@@ -64,7 +64,7 @@ header.hero > .wrap { position: relative; z-index: 1; }
 /* Section transitions: generous whitespace instead of rules, a left-aligned header per section */
 section h2 { font-size: 1.6rem; margin: 0 0 16px; letter-spacing: -0.01em; }
 .sec-head { text-align: left; margin: 0 0 clamp(24px, 3.5vw, 40px); }
-.sec-head h2 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem); line-height: 1.12; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
+.sec-head h2 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem); line-height: 1.12; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
 .sec-head p { color: var(--muted); font-size: clamp(1.02rem, 0.96rem + 0.3vw, 1.18rem); line-height: 1.5; margin: 12px 0 0; max-width: 46em; text-wrap: pretty; }
 .sec-head .h2-link svg { width: 22px; height: 22px; }
 /* Sections: one black background throughout, moderate spacing between sections, a larger gap
@@ -73,7 +73,7 @@ main.wrap { max-width: 1240px; }
 section { padding-top: clamp(56px, 7vw, 96px); }
 #leaderboard { padding-top: clamp(44px, 5vw, 76px); }
 #leaderboard .sec-head, #learning .sec-head { margin-bottom: clamp(28px, 4vw, 52px); }
-#leaderboard .sec-head h2, #learning .sec-head h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.1rem); }
+#leaderboard .sec-head h2, #learning .sec-head h2 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem); }
 /* float up: only hidden once JS has marked the page, so content never stays invisible without it */
 .js .rise > * { opacity: 0; transform: translateY(56px); transition: opacity 0.9s ease, transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .js .rise > :nth-child(2) { transition-delay: 0.12s; }
