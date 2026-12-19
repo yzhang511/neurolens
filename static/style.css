@@ -241,6 +241,7 @@ footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; text-alig
 .model-svg .mp-tok-sage { fill: #4f8a5b; }
 .model-svg .mp-tok-sagelight { fill: #a9cdb0; }
 .model-svg .mp-raster { fill: #07080b; stroke: #2c2f3a; stroke-width: 0.6; }
+.model-svg .mp-raster-t { stroke: #6b7080; stroke-width: 0.9; }
 .model-svg .mp-stack { fill: #0d0e12; stroke: #2c2f3a; stroke-width: 0.6; }
 .model-svg .mp-inset { fill: #0d0e12; stroke: #2c2f3a; stroke-width: 0.6; }
 .model-svg .mp-acgrows { fill: none; }
