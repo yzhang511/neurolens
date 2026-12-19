@@ -97,7 +97,6 @@ figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 10px; line-hei
 section.insight { padding-top: clamp(8px, 1.5vw, 20px); display: flex; align-items: stretch; justify-content: space-between; gap: clamp(24px, 4vw, 56px); }
 .insight p { margin: 0; flex: 0 1 auto; max-width: 30em; padding: 2px 0 2px 14px; border-left: 3px solid #a78bfa; font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.3rem); line-height: 1.35; font-weight: 400; color: var(--fg); text-align: left; text-wrap: balance; }
 @media (max-width: 640px) { section.insight { flex-direction: column; gap: 12px; } }
-.insight-hl { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
