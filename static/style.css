@@ -71,7 +71,7 @@ section h2 { font-size: 1.6rem; margin: 0 0 16px; letter-spacing: -0.01em; }
    below the teaser video, and content that floats up as it scrolls into view. */
 main.wrap { max-width: 1240px; }
 section { padding-top: clamp(56px, 7vw, 96px); }
-#leaderboard { padding-top: clamp(104px, 13vw, 176px); }
+#leaderboard { padding-top: clamp(44px, 5vw, 76px); }
 #leaderboard .sec-head, #learning .sec-head { margin-bottom: clamp(28px, 4vw, 52px); }
 #leaderboard .sec-head h2, #learning .sec-head h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.1rem); }
 /* float up: only hidden once JS has marked the page, so content never stays invisible without it */
