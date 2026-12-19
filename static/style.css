@@ -61,11 +61,11 @@ header.hero > .wrap { position: relative; z-index: 1; }
 .h2-link svg { width: 18px; height: 18px; fill: currentColor; }
 .h2-link:hover { color: var(--accent); text-decoration: none; }
 
-/* Section transitions: generous whitespace instead of rules, a centred header per section */
+/* Section transitions: generous whitespace instead of rules, a left-aligned header per section */
 section h2 { font-size: 1.6rem; margin: 0 0 16px; letter-spacing: -0.01em; }
-.sec-head { text-align: center; max-width: 720px; margin: 0 auto clamp(24px, 3.5vw, 40px); }
+.sec-head { text-align: left; margin: 0 0 clamp(24px, 3.5vw, 40px); }
 .sec-head h2 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem); line-height: 1.12; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
-.sec-head p { color: var(--muted); font-size: clamp(1.02rem, 0.96rem + 0.3vw, 1.18rem); line-height: 1.5; margin: 12px 0 0; text-wrap: pretty; }
+.sec-head p { color: var(--muted); font-size: clamp(1.02rem, 0.96rem + 0.3vw, 1.18rem); line-height: 1.5; margin: 12px 0 0; max-width: 46em; text-wrap: pretty; }
 .sec-head .h2-link svg { width: 22px; height: 22px; }
 /* Sections: one black background throughout, moderate spacing between sections, a larger gap
    below the teaser video, and content that floats up as it scrolls into view. */
