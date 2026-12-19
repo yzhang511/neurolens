@@ -80,13 +80,11 @@ figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 10px; line-hei
 .teaser video { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; border: none; background: transparent; pointer-events: none; }
 .teaser video::-webkit-media-controls { display: none !important; }
 .teaser figcaption { font-size: 0.86rem; }
-/* key-idea statements under the teaser: problem (quiet) then idea (large, highlighted) */
-section.insight { padding-top: clamp(32px, 4vw, 56px); text-align: center; max-width: 980px; margin: 0 auto; }
-.insight p { margin: 0; text-wrap: balance; }
-.insight-tag { display: block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
-.insight-problem { font-size: clamp(1.3rem, 1rem + 1.2vw, 1.85rem); line-height: 1.3; font-weight: 500; color: var(--muted); }
-.insight-answer { margin-top: clamp(36px, 5vw, 60px) !important; font-size: clamp(1.9rem, 1.2rem + 2.8vw, 3.2rem); line-height: 1.12; font-weight: 700; letter-spacing: -0.03em; color: var(--fg); }
-.insight-answer .insight-tag { color: var(--accent); }
+/* key-idea statements under the teaser: two short lines side by side, same size, stacked on phones */
+section.insight { padding-top: clamp(8px, 1.5vw, 20px); display: flex; align-items: center; justify-content: center; gap: clamp(16px, 3vw, 36px); max-width: 1000px; margin: 0 auto; text-align: center; }
+.insight p { margin: 0; flex: 1 1 0; font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.3rem); line-height: 1.35; font-weight: 600; color: var(--fg); text-wrap: balance; }
+.insight-arrow { flex: none; font-size: 1.4rem; color: var(--muted); }
+@media (max-width: 640px) { section.insight { flex-direction: column; gap: 6px; } .insight-arrow { transform: rotate(90deg); } }
 .insight-hl { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
