@@ -210,9 +210,9 @@
           </svg><canvas class="model-lane-canvas" data-lane="neuron" aria-hidden="true"></canvas></div>
           <div class="model-scn-txt"><b>Spike-sorted units &middot; Neuropixels</b><span>Units come and go between days: <span class="sc-legend"><i class="sc-dot sc-k"></i>kept <i class="sc-dot sc-l"></i>lost <i class="sc-dot sc-n"></i>new</span></span><span class="model-scn-link">Neuron signatures</span></div>
         </button>
-        <button type="button" class="model-scn model-lane" data-mode="film" aria-pressed="false" aria-label="Real threshold crossings from a Utah array in a monkey, 96 channels over 3 seconds on each of 8 sessions spanning 37 days, with a strip showing each channel's mean rate that session.">
+        <button type="button" class="model-scn model-lane" data-mode="film" aria-pressed="false" aria-label="Real threshold crossings from a Utah array in a monkey, 96 channels over 3 seconds on each of 8 sessions spanning 37 days, coloured by each channel's mean rate that session relative to the first.">
           <div class="model-lane-plot"><img class="model-lane-dev model-lane-dev-img" src="static/utah_array.png" alt="" width="360" height="237"><canvas class="model-lane-canvas" data-lane="film" aria-hidden="true"></canvas></div>
-          <div class="model-scn-txt"><b>Unsorted channels &middot; Utah array</b><span>Same channels, shifting activity: <span class="sc-legend"><i class="sc-strip"></i>rate per channel</span></span><span class="model-scn-link">Per-day FiLM</span></div>
+          <div class="model-scn-txt"><b>Unsorted channels &middot; Utah array</b><span>Same channels, shifting activity: <span class="sc-legend">rate vs Day 1 <i class="sc-dot sc-dn"></i>lower <i class="sc-dot sc-up"></i>higher</span></span><span class="model-scn-link">Per-day FiLM</span></div>
         </button>
       </div>
     </div>
@@ -504,6 +504,6 @@
 <script src="static/leaderboard.js?v=23" defer></script>
 <script src="static/falcon_task.js?v=18" defer></script>
 <script src="static/model_diagram.js?v=8" defer></script>
-<script src="static/problem_anim.js?v=5" defer></script>
+<script src="static/problem_anim.js?v=6" defer></script>
 </body>
 </html>

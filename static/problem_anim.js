@@ -5,7 +5,7 @@
 //    Spikes of good units are coloured kept / lost / new (unit matched on the neighbouring day by depth
 //    and amplitude); other spikes are faint.
 //  - film lane: FALCON M2 (Monkey N), Utah array, 96 threshold-crossing channels; 8 sessions over 37 days,
-//    3 s each, with a strip showing each channel's mean rate over the whole session.
+//    3 s each; strip + spike colour = each channel's session mean rate relative to Day 1 (blue lower, amber higher).
 (function () {
   var root = document.getElementById("problem-anim");
   if (!root) return;
@@ -15,15 +15,18 @@
   var dpr = Math.min(2, window.devicePixelRatio || 1);
 
   var SPEED = 0.16;                       // days per second
-  var DAYW = 84, GAP = 12, PITCH = DAYW + GAP, STRIP = 6;
+  var DAYW = 84, GAP = 12, PITCH = DAYW + GAP, STRIP = 9;
   var PADL = 16, TOP = 15, BOT = 11;
   var COL = ["230,233,240", "232,112,122", "126,216,164", "120,126,145"];   // kept, lost, new, other
   var data = null;
 
   function lerp(a, b, t) { return Math.round(a + (b - a) * t); }
-  function ramp(t) {   // dark navy -> accent -> near-white, the site's sequential ramp
-    var s = [[38, 46, 84], [62, 80, 168], [124, 156, 255], [236, 241, 255]], k = Math.min(2, Math.floor(t * 3)), u = t * 3 - k;
-    return "rgb(" + lerp(s[k][0], s[k + 1][0], u) + "," + lerp(s[k][1], s[k + 1][1], u) + "," + lerp(s[k][2], s[k + 1][2], u) + ")";
+
+  function mix(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; }
+  var DOWN = [110, 150, 255], MID = [58, 62, 82], UP = [255, 176, 72];
+  function dvg(x) {    // diverging: log2 rate ratio vs Day 1, clipped at 3x either way (blue = lower, amber = higher)
+    var u = Math.max(-1, Math.min(1, x / Math.log2(3)));
+    return u < 0 ? mix(MID, DOWN, -u) : mix(MID, UP, u);
   }
 
   var lanes = canvases.map(function (cv) { return { cv: cv, ctx: cv.getContext("2d"), kind: cv.getAttribute("data-lane"), W: 0, H: 0 }; });
@@ -35,10 +38,12 @@
   }
 
   function prep(d) {
-    // per-day log-rate normalisation for the Utah strip, shared across days so changes are comparable
-    var mx = 0;
-    d.utah.days.forEach(function (day) { day.rate.forEach(function (r) { mx = Math.max(mx, Math.log1p(r)); }); });
-    d.utah.lmax = mx || 1;
+    // Utah drift: each channel's rate on each day relative to Day 1 (log2 ratio). Absolute rates differ ~10x across
+    // channels, which swamps the day-to-day change, so the strip and the spikes show the change instead.
+    var ref = d.utah.days[0].rate;
+    d.utah.days.forEach(function (day) {
+      day.col = day.rate.map(function (r, c) { return dvg(Math.log2((r + 0.1) / (ref[c] + 0.1))); });
+    });
     // one fixed channel order for every day: sorted by Day-1 rate, so later days show up as departures from it
     var r0 = d.utah.days[0].rate, order = r0.map(function (_, c) { return c; }).sort(function (a, b) { return r0[b] - r0[a]; });
     d.utah.row = []; order.forEach(function (c, i) { d.utah.row[c] = i; });
@@ -73,9 +78,12 @@
       ctx.fillText("Day " + day.day, sx + DAYW / 2, 9.5);
       if (film) {
         var nc = data.utah.n_ch, rh = plotH / nc, px0 = sx + STRIP + 2, pw = DAYW - STRIP - 3;
-        for (var c = 0; c < nc; c++) { ctx.fillStyle = ramp(Math.log1p(day.rate[c]) / data.utah.lmax); ctx.fillRect(sx, TOP + data.utah.row[c] * rh, STRIP, rh + 0.3); }
-        ctx.fillStyle = "rgba(196,208,255,0.85)";
-        for (var i = 0; i < s.length; i += 2) ctx.fillRect(px0 + s[i] / win * pw - 0.35, TOP + (data.utah.row[s[i + 1]] + 0.5) * rh - 0.35, 0.8, 0.8);
+        for (var c = 0; c < nc; c++) { var q = day.col[c]; ctx.fillStyle = "rgb(" + q + ")"; ctx.fillRect(sx, TOP + data.utah.row[c] * rh, STRIP, rh + 0.3); }
+        for (var i = 0; i < s.length; i += 2) {         // spikes take their channel's colour, lifted toward white
+          var qq = mix(day.col[s[i + 1]], [236, 241, 255], 0.35);
+          ctx.fillStyle = "rgba(" + qq + ",0.9)";
+          ctx.fillRect(px0 + s[i] / win * pw - 0.4, TOP + (data.utah.row[s[i + 1]] + 0.5) * rh - 0.4, 0.9, 0.9);
+        }
       } else {
         var lo = data.np.lo, span = data.np.hi - data.np.lo;
         for (var pass = 0; pass < 2; pass++) {          // faint background spikes first, unit spikes on top
