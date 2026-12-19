@@ -297,7 +297,7 @@ footer b { color: var(--fg); }
 .ln-beh-title { margin-left: 104px; }
 .ln-sim-cv { display: block; width: 100%; aspect-ratio: 1 / 1.02; cursor: crosshair; }
 .ln-beh-cv { display: block; width: 100%; height: clamp(206px, 22vw, 290px); cursor: crosshair; }
-.ln-readout { margin: 8px 0 0; padding-top: 7px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); min-height: 1.5em; }
+.ln-readout { margin: 8px 0 0; padding-top: 7px; font-size: 0.82rem; color: var(--muted); min-height: 1.5em; }
 .ln-readout b { color: var(--fg); font-weight: 600; }
 @media (max-width: 760px) {
   .ln-grid { grid-template-columns: 1fr; }
