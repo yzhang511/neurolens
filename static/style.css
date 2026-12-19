@@ -377,8 +377,10 @@ footer b { color: var(--fg); }
   .ln-beh-title { margin-left: 84px; }
 }
 
-/* part 2: one-line intuition per adaptation; the active recording type is highlighted */
-.model-intuition { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 12px; margin: -4px 0 14px; }
-.model-intuition .mi { margin: 0; padding: 8px 12px; border-left: 2px solid var(--line); color: var(--muted); font-size: 0.88rem; line-height: 1.45; transition: border-color .15s, color .15s; }
+/* part 2: one-line intuition for the selected recording type (only one shows; the tiles in part 1 switch it) */
+.model-intuition { margin: -4px 0 14px; }
+.model-intuition .mi { margin: 0; padding: 8px 12px; border-left: 2px solid var(--accent); color: var(--fg); font-size: 0.9rem; line-height: 1.45; animation: mi-in .25s ease; }
 .model-intuition .mi b { display: block; color: var(--accent-2); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 2px; }
-#model:not(.is-film) .mi-neuron, #model.is-film .mi-film { border-left-color: var(--accent); color: var(--fg); }
+#model:not(.is-film) .mi-film, #model.is-film .mi-neuron { display: none; }
+@keyframes mi-in { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .model-intuition .mi { animation: none; } }

@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/style.css?v=51">
+  <link rel="stylesheet" href="static/style.css?v=52">
 </head>
 <body>
 
@@ -399,10 +399,18 @@
           <rect class="mp-stack" x="30" y="208" width="54" height="54" rx="2"/>
           <rect class="mp-stack" x="26" y="212" width="54" height="54" rx="2"/>
           <rect class="mp-raster mp-raster-tall" data-seed="51" x="22" y="216" width="54" height="54" rx="2"/>
-          <path class="mp-arrow" d="M80 240 H98"/>
-          <text class="mp-title" x="100" y="200">Channel statistics</text>
-          <g class="mp-grid" data-x="100" data-y="206" data-rows="9" data-cols="5" data-cw="10" data-ch="6" data-seed="52"></g>
-          <rect class="mp-inset-outline" x="100" y="206" width="50" height="54" rx="2"/>
+          <path class="mp-arrow" d="M80 233 H98"/>
+          <text class="mp-title" x="125" y="214" text-anchor="middle">Channel statistics</text>
+          <!-- same firing-rate-statistics icon as the neuron-signature panel, narrowed to 50 wide -->
+          <g transform="translate(100,220) scale(0.8333,1) translate(-104,-184)">
+            <rect class="mp-inset" x="104" y="184" width="60" height="26" rx="2"/>
+            <g clip-path="url(#mp-clip-frs)" transform="translate(0,30)" fill="none" stroke-width="1.3">
+              <path d="M104 181 C 112 181, 114 158, 120 158 S 128 181, 136 181" stroke="#7c9cff"/>
+              <path d="M112 181 C 122 181, 124 161, 131 161 S 140 181, 150 181" stroke="#a9cdb0"/>
+              <path d="M122 181 C 132 181, 134 165, 142 165 S 152 181, 164 181" stroke="#f47230"/>
+              <path d="M130 181 C 140 181, 143 170, 150 170 S 158 181, 164 181" stroke="#c9b7ff"/>
+            </g>
+          </g>
         </g>
         <g class="mp" data-part="identity" tabindex="0" role="button" aria-label="Day context vector and FiLM hypernetwork">
           <path class="mp-arrow" d="M152 233 H166"/>
