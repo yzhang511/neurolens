@@ -280,7 +280,8 @@ footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; text-alig
 .copy-btn:hover { border-color: var(--muted); }
 .copy-btn svg { width: 14px; height: 14px; fill: currentColor; }
 .copy-btn.copied { color: #7ee2a8; border-color: #7ee2a8; }
-footer .footer-title { font-weight: 700; color: var(--fg); font-size: 1rem; margin-bottom: 4px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 12px; }
+footer .footer-title { font-weight: 700; color: var(--fg); font-size: 1rem; }
 footer b { color: var(--fg); }
 
 /* ---------------- Tracking learning (static/learning.js) ---------------- */
@@ -294,7 +295,8 @@ footer b { color: var(--fg); }
 .ln-grid { display: grid; grid-template-columns: minmax(0, 0.5fr) minmax(0, 1.5fr); gap: 14px; align-items: end; }
 .ln-sim { display: grid; grid-template-columns: 1fr; }
 .ln-sim-title { font-size: 0.72rem; color: var(--muted); font-weight: 600; margin: 0 0 2px 36px; }
-.ln-beh-title { margin-left: 104px; }
+.ln-beh-title { margin-left: 116px; }
+.ln-legend-lbl { color: var(--fg); font-weight: 600; }
 .ln-sim-cv { display: block; width: 100%; aspect-ratio: 1 / 1.02; cursor: crosshair; }
 .ln-beh-cv { display: block; width: 100%; height: clamp(206px, 22vw, 290px); cursor: crosshair; }
 .ln-readout { margin: 8px 0 0; padding-top: 7px; font-size: 0.82rem; color: var(--muted); min-height: 1.5em; }
@@ -304,5 +306,5 @@ footer b { color: var(--fg); }
   .ln-sim { max-width: 300px; }
   .ln-legend-r { margin-left: 0; }
   .ln-beh-cv { height: 220px; }
-  .ln-beh-title { margin-left: 84px; }
+  .ln-beh-title { margin-left: 96px; }
 }

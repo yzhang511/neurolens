@@ -86,10 +86,10 @@
   }
 
   // ---------------- behaviour timeline ----------------
-  var ROWS = [["cpd", "Wheel strategy", 1.15], ["p_stimL", "Stimulus on left", 0.9],
-              ["acc_c1", "Correct, easy trials", 0.9], ["contrast", "Contrast levels", 0.75]];
+  var ROWS = [["cpd", "Wheel strategy", 1.15], ["p_stimL", "P(Stimulus on left)", 0.9],
+              ["acc_c1", "P(Correct choice)", 0.9], ["contrast", "Contrast levels", 0.75]];
   function behGeom(W, H) {
-    var l = W < 420 ? 84 : 104, t = 16, b = 16, gap = 6;
+    var l = W < 420 ? 96 : 116, t = 16, b = 16, gap = 6;
     var tot = ROWS.reduce(function (s, r) { return s + r[2]; }, 0);
     var unit = (H - t - b - gap * (ROWS.length - 1)) / tot, y = t, rows = {};
     ROWS.forEach(function (r) { rows[r[0]] = { y: y, h: unit * r[2] }; y += unit * r[2] + gap; });
@@ -179,7 +179,7 @@
     if (hover) {
       var D = data.days, a = D[hover.a];
       if (hover.b === null) html = "<b>" + nice(a.date) + "</b> &middot; <span style=\"color:" + STAGE_COL[a.stage - 1] + "\">" + data.stages[a.stage - 1] +
-        "</span> &middot; stimulus on left " + fmt(a.p_stimL) + " &middot; correct on easy trials " + fmt(a.acc_c1);
+        "</span> &middot; P(stimulus on left) " + fmt(a.p_stimL) + " &middot; P(correct choice) " + fmt(a.acc_c1);
       else html = "<b>" + nice(a.date) + "</b> vs <b>" + nice(D[hover.b].date) + "</b> &middot; similarity of NeuroLens latents " +
         fmt(data.sim.latent[hover.a][hover.b]);
     } else if (K < n) {

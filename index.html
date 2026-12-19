@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/style.css?v=66">
+  <link rel="stylesheet" href="static/style.css?v=67">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -218,14 +218,14 @@
     </div>
     <figure class="ln-figure" id="learning-fig" data-src="static/learning_data.json?v=1" aria-label="Animated learning figure: day-to-day similarity of NeuroLens latents, next to the mouse's behavior across 40 sessions and four learning stages.">
       <div class="ln-legend">
-        <span class="ln-chip" style="--c:#c2a8dd">Debiasing</span><span class="ln-chip" style="--c:#eab26b">Novice</span><span class="ln-chip" style="--c:#90bca8">Expert</span><span class="ln-chip" style="--c:#e8a6b4">New contrast</span>
+        <span class="ln-legend-lbl">Learning stages:</span><span class="ln-chip" style="--c:#c2a8dd">Debiasing</span><span class="ln-chip" style="--c:#eab26b">Novice</span><span class="ln-chip" style="--c:#90bca8">Expert</span><span class="ln-chip" style="--c:#e8a6b4">New contrast</span>
         <span class="ln-legend-r"><span class="ln-cbar">similarity <span>0.4</span><i></i><span>1</span></span><span class="ln-con">contrast <i style="--c:#eb6834"></i>100% <i style="--c:#7a6af0"></i>50% <i style="--c:#3aa655"></i>25%</span></span>
       </div>
       <div class="ln-grid">
         <div class="ln-sim">
           <div class="ln-sim-one"><div class="ln-sim-title">NeuroLens latents</div><canvas class="ln-sim-cv" aria-hidden="true"></canvas></div>
         </div>
-        <div class="ln-beh"><div class="ln-sim-title ln-beh-title">Behavior</div><canvas class="ln-beh-cv" aria-hidden="true"></canvas></div>
+        <div class="ln-beh"><div class="ln-sim-title ln-beh-title">Task stimulus and animal behavior</div><canvas class="ln-beh-cv" aria-hidden="true"></canvas></div>
       </div>
       <p class="ln-readout" aria-live="off" data-idle=""></p>
     </figure>
@@ -280,7 +280,7 @@ document.querySelector('.copy-btn').addEventListener('click', function () {
 </script>
 <script src="static/leaderboard.js?v=23" defer></script>
 <script src="static/falcon_task.js?v=18" defer></script>
-<script src="static/learning.js?v=3" defer></script>
+<script src="static/learning.js?v=4" defer></script>
 <script src="static/hero.js?v=2" defer></script>
 </body>
 </html>
