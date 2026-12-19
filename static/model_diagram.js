@@ -17,7 +17,7 @@
   /* ---------- component descriptions (order = reading order of the pipeline) ---------- */
   var PARTS = [
     { id: "overview", label: "Overview", title: "The whole pipeline", groups: "all",
-      body: "An encoder maps each day's population, one time bin at a time, into a shared latent space; a predictor shared across days forecasts the next latent. Training minimises the prediction error plus SIGReg, which prevents collapse. Panel B chooses how calibration data adapts the encoder to a new day." },
+      body: "An encoder maps each day's population, one time bin at a time, into a shared latent space; a predictor shared across days forecasts the next latent. Training minimises the prediction error plus SIGReg, which prevents collapse. Clicking a recording type above switches how calibration data adapts the encoder to a new day." },
     { id: "input", label: "Neural activity", title: "Neural activity", groups: ["input"],
       body: "Spike counts of the neurons recorded that day, one time bin at a time. The population changes from day to day, and each time bin is encoded on its own." },
     { id: "calib", label: "Calibration signatures", title: "Neuron signatures from calibration trials", groups: ["calib"],
@@ -116,9 +116,6 @@
     if (m === mode) return;
     mode = m;
     svg.classList.toggle("is-film", mode === "film");
-    Array.prototype.forEach.call(svg.querySelectorAll("g.mp-opt"), function (b) {
-      var on = b.getAttribute("data-mode") === mode; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", on ? "true" : "false");
-    });
     Array.prototype.forEach.call(sec.querySelectorAll(".model-scn"), function (b) {
       var on = b.getAttribute("data-mode") === mode; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", on ? "true" : "false");
     });
@@ -129,10 +126,6 @@
   }
   Array.prototype.forEach.call(sec.querySelectorAll(".model-scn"), function (b) {
     b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); });
-  });
-  Array.prototype.forEach.call(svg.querySelectorAll("g.mp-opt"), function (b) {
-    b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); });
-    b.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setMode(b.getAttribute("data-mode")); } });
   });
   function select(i, focusPill) {
     if (i < 0) i = PARTS.length - 1; if (i >= PARTS.length) i = 0;

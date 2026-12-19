@@ -218,7 +218,6 @@ footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; text-alig
 .model-scroll-hint { display: none; color: var(--muted); font-size: 0.74rem; margin: 0 0 6px; }
 .model-svg { display: block; width: 100%; min-width: 720px; height: auto; font-family: inherit; }
 .model-svg text { fill: var(--fg); font-size: 8.6px; font-weight: 500; }
-.model-svg .mp-panel { font-size: 12px; font-weight: 700; }
 .model-svg .mp-paneltitle, .model-svg .mp-chiptxt { fill: var(--muted); font-size: 8.4px; font-weight: 600; }
 .model-svg .mp-chip { fill: var(--card-2); stroke: var(--line); }
 .model-svg .mp-chiptxt { fill: var(--fg); font-size: 7.6px; }
@@ -260,14 +259,6 @@ footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; text-alig
 .model-svg .mp-mode-film { display: none; }
 .model-svg.is-film .mp-mode-neuron { display: none; }
 .model-svg.is-film .mp-mode-film { display: inline; }
-.model-svg .mp-opt { cursor: pointer; outline: none; }
-.model-svg .mp-opt rect { fill: var(--card-2); stroke: var(--line); stroke-width: 1; transition: fill .15s, stroke .15s; }
-.model-svg .mp-opt text { fill: var(--muted); font-size: 7.6px; font-weight: 600; }
-.model-svg .mp-opt:hover text { fill: var(--fg); }
-.model-svg .mp-opt:hover rect { stroke: #3a3d48; }
-.model-svg .mp-opt.is-active rect { fill: var(--fg); stroke: var(--fg); }
-.model-svg .mp-opt.is-active text { fill: var(--bg); }
-.model-svg .mp-opt:focus-visible rect { stroke: var(--accent); stroke-width: 1.5; }
 .model-svg .mp.is-on .mp-film, .model-svg .mp.is-hover .mp-film { stroke: #a9cdb0; filter: drop-shadow(0 0 4px rgba(169,205,176,0.55)); }
 /* "How NeuroLens works" is two labelled parts: 1 the problem (small tiles), 2 the model (the big diagram). */
 .model-part { margin: 0 0 8px; }
