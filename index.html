@@ -233,7 +233,7 @@
           <marker id="mp-ar-warm" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0.6 L8 4 L0 7.4 Z" fill="#f47230"/></marker>
           <marker id="mp-ar-sage" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0.6 L8 4 L0 7.4 Z" fill="#a9cdb0"/></marker>
           <linearGradient id="mp-acg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#101322"/><stop offset="0.38" stop-color="#1b2550"/><stop offset="0.5" stop-color="#7c9cff"/><stop offset="0.62" stop-color="#1b2550"/><stop offset="1" stop-color="#101322"/></linearGradient>
-          <clipPath id="mp-clip-frs"><rect x="104" y="152" width="60" height="30" rx="2"/></clipPath>
+          <clipPath id="mp-clip-frs"><rect x="104" y="154" width="60" height="26" rx="2"/></clipPath>
         </defs>
 
         <!-- ================= model overview (top) ================= -->
@@ -312,40 +312,40 @@
         <!-- B, neuron mode -->
         <g class="mp-mode mp-mode-neuron">
         <g class="mp" data-part="calib" tabindex="0" role="button" aria-label="Calibration trials and neuron signatures">
-          <text class="mp-title" x="18" y="190">Calibration trials</text>
-          <rect class="mp-stack" x="30" y="208" width="54" height="54" rx="2"/>
-          <rect class="mp-stack" x="26" y="212" width="54" height="54" rx="2"/>
-          <rect class="mp-raster mp-raster-tall" data-seed="21" x="22" y="216" width="54" height="54" rx="2"/>
-          <path class="mp-line" d="M86 243 H92 M92 193 V297"/>
-          <path class="mp-arrow" d="M92 193 H101"/>
-          <path class="mp-arrow" d="M92 243 H101"/>
-          <path class="mp-arrow" d="M92 297 H101"/>
-          <text class="mp-title" x="104" y="176">Firing-rate statistics</text>
-          <rect class="mp-inset" x="104" y="180" width="60" height="26" rx="2"/>
-          <g clip-path="url(#mp-clip-frs)" transform="translate(0,26)" fill="none" stroke-width="1.3">
+          <text class="mp-title" x="53" y="200" text-anchor="middle">Calibration trials</text>
+          <rect class="mp-stack" x="30" y="212" width="54" height="54" rx="2"/>
+          <rect class="mp-stack" x="26" y="216" width="54" height="54" rx="2"/>
+          <rect class="mp-raster mp-raster-tall" data-seed="21" x="22" y="220" width="54" height="54" rx="2"/>
+          <path class="mp-line" d="M86 247 H92 M92 197 V299"/>
+          <path class="mp-arrow" d="M92 197 H101"/>
+          <path class="mp-arrow" d="M92 247 H101"/>
+          <path class="mp-arrow" d="M92 299 H116"/>
+          <text class="mp-title" x="134" y="180" text-anchor="middle">Firing-rate statistics</text>
+          <rect class="mp-inset" x="104" y="184" width="60" height="26" rx="2"/>
+          <g clip-path="url(#mp-clip-frs)" transform="translate(0,30)" fill="none" stroke-width="1.3">
             <path d="M104 181 C 112 181, 114 158, 120 158 S 128 181, 136 181" stroke="#7c9cff"/>
             <path d="M112 181 C 122 181, 124 161, 131 161 S 140 181, 150 181" stroke="#a9cdb0"/>
             <path d="M122 181 C 132 181, 134 165, 142 165 S 152 181, 164 181" stroke="#f47230"/>
             <path d="M130 181 C 140 181, 143 170, 150 170 S 158 181, 164 181" stroke="#c9b7ff"/>
           </g>
-          <text class="mp-title" x="104" y="226">Autocorrelogram</text>
-          <rect class="mp-acg" x="104" y="230" width="60" height="26" rx="2"/>
-          <rect class="mp-acgrows" x="104" y="230" width="60" height="26" rx="2"/>
-          <text class="mp-title" x="104" y="276">Population coupling</text>
-          <g class="mp-pc" data-x="104" data-y="280" data-n="10" data-size="34" data-seed="31"></g>
-          <rect class="mp-inset-outline" x="104" y="280" width="34" height="34" rx="2"/>
+          <text class="mp-title" x="134" y="230" text-anchor="middle">Autocorrelogram</text>
+          <rect class="mp-acg" x="104" y="234" width="60" height="26" rx="2"/>
+          <rect class="mp-acgrows" x="104" y="234" width="60" height="26" rx="2"/>
+          <text class="mp-title" x="134" y="280" text-anchor="middle">Population coupling</text>
+          <g class="mp-pc" data-x="119" data-y="284" data-n="10" data-size="30" data-seed="31"></g>
+          <rect class="mp-inset-outline" x="119" y="284" width="30" height="30" rx="2"/>
         </g>
         <g class="mp" data-part="identity" tabindex="0" role="button" aria-label="Identity network and per-neuron embedding">
-          <path class="mp-arrow" d="M167 193 H230 V217"/>
-          <path class="mp-arrow" d="M167 238 H195"/>
-          <path class="mp-arrow" d="M141 297 H230 V259"/>
-          <rect class="mp-box" x="198" y="220" width="64" height="36" rx="7"/>
-          <text class="mp-boxtxt" x="230" y="235" text-anchor="middle">Identity</text>
-          <text class="mp-boxtxt" x="230" y="248" text-anchor="middle">network</text>
-          <path class="mp-arrow" d="M264 238 H310"/>
-          <rect class="mp-tok mp-tok-sage" x="313" y="233" width="10" height="10"/>
-          <text class="mp-title" x="318" y="258" text-anchor="middle">Per-neuron</text>
-          <text class="mp-title" x="318" y="268" text-anchor="middle">embedding</text>
+          <path class="mp-arrow" d="M167 197 H230 V227"/>
+          <path class="mp-arrow" d="M167 247 H195"/>
+          <path class="mp-arrow" d="M152 299 H230 V267"/>
+          <rect class="mp-box" x="198" y="229" width="64" height="36" rx="7"/>
+          <text class="mp-boxtxt" x="230" y="244" text-anchor="middle">Identity</text>
+          <text class="mp-boxtxt" x="230" y="257" text-anchor="middle">network</text>
+          <path class="mp-arrow" d="M264 247 H310"/>
+          <rect class="mp-tok mp-tok-sage" x="313" y="242" width="10" height="10"/>
+          <text class="mp-title" x="318" y="267" text-anchor="middle">Per-neuron</text>
+          <text class="mp-title" x="318" y="277" text-anchor="middle">embedding</text>
         </g>
         </g>
 
