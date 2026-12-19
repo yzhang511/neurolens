@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/style.css?v=74">
+  <link rel="stylesheet" href="static/style.css?v=75">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -67,6 +67,7 @@
       <video class="teaser-gif" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="NeuroLens explainer animation" poster="static/images/video_poster.jpg?v=7">
         <source src="static/neurolens_video.mp4?v=8" type="video/mp4">
       </video>
+      <span class="expand-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5v2H6v3zm11-5h5v5h-2V6h-3zM6 15v3h3v2H4v-5zm12 3v-3h2v5h-5v-2z"/></svg>Tap to enlarge</span>
       <script>
         // Treat the teaser like a GIF: force muted (autoplay policies require it), keep it looping,
         // and retry play() if the browser deferred autoplay or paused it when the tab was hidden.
@@ -78,6 +79,19 @@
           v.addEventListener('pause', function () { if (!v.ended) play(); });
           document.addEventListener('visibilitychange', function () { if (!document.hidden) play(); });
           play();
+          // Phones: tap the teaser to open it full screen, where it can be viewed in landscape.
+          // iOS Safari only allows full screen on the <video> itself (webkitEnterFullscreen);
+          // elsewhere use the standard API and try to lock landscape (Android Chrome honors it).
+          var touch = window.matchMedia('(hover: none) and (pointer: coarse)');
+          v.parentElement.addEventListener('click', function () {
+            if (!touch.matches) return;
+            if (v.webkitEnterFullscreen) { v.webkitEnterFullscreen(); return; }
+            if (v.requestFullscreen) {
+              v.requestFullscreen().then(function () {
+                if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {});
+              }).catch(function () {});
+            }
+          });
         })();
       </script>
     </figure>

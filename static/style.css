@@ -89,6 +89,17 @@ figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 10px; line-hei
 .teaser figure { max-width: none; margin: 16px 0 24px; }
 .teaser video { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; border: none; background: transparent; pointer-events: none; }
 .teaser video::-webkit-media-controls { display: none !important; }
+/* phones: the teaser is small in portrait, so tapping it opens full screen (handler in index.html) */
+.teaser .expand-hint { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .teaser figure { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .teaser .expand-hint { display: inline-flex; align-items: center; gap: 5px; position: absolute; right: 8px; bottom: 8px; padding: 4px 9px; border-radius: 999px; background: rgba(0, 0, 0, 0.55); color: #fff; font-size: 0.72rem; line-height: 1; pointer-events: none; }
+  .teaser .expand-hint svg { width: 12px; height: 12px; fill: currentColor; }
+}
+/* in full screen show the whole frame, with native controls */
+.teaser video:fullscreen { pointer-events: auto; object-fit: contain; background: #000; }
+.teaser video:-webkit-full-screen { pointer-events: auto; object-fit: contain; background: #000; }
+.teaser video:fullscreen::-webkit-media-controls, .teaser video:-webkit-full-screen::-webkit-media-controls { display: flex !important; }
 .teaser figcaption { font-size: 0.86rem; }
 /* key-idea statements under the teaser: each led by a purple bar; the first flush with the video's left edge, the second with its right edge */
 section.insight { padding-top: clamp(8px, 1.5vw, 20px); display: flex; align-items: stretch; justify-content: space-between; gap: clamp(24px, 4vw, 56px); }
